@@ -7,7 +7,6 @@ import { HealthClient } from "./api/resources/health/client/Client.js";
 import { OcpiClient } from "./api/resources/ocpi/client/Client.js";
 import { OcppClient } from "./api/resources/ocpp/client/Client.js";
 import { ProxyClient } from "./api/resources/proxy/client/Client.js";
-import { WebhooksClient } from "./api/resources/webhooks/client/Client.js";
 import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "./BaseClient.js";
 import * as core from "./core/index.js";
@@ -27,7 +26,6 @@ export class EvcloudClient {
     protected _ocpi: OcpiClient | undefined;
     protected _ocpp: OcppClient | undefined;
     protected _proxy: ProxyClient | undefined;
-    protected _webhooks: WebhooksClient | undefined;
 
     constructor(options: EvcloudClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -59,10 +57,6 @@ export class EvcloudClient {
 
     public get proxy(): ProxyClient {
         return (this._proxy ??= new ProxyClient(this._options));
-    }
-
-    public get webhooks(): WebhooksClient {
-        return (this._webhooks ??= new WebhooksClient(this._options));
     }
 
     /**

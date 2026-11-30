@@ -12,7 +12,7 @@ export interface HealthReadyResponse {
     status: HealthReadyResponse.Status;
     /** Core gateways whose credential is not set; empty when ready. */
     missing: string[];
-    /** Optional gateways (energy, webhook) this deployment does not run; their routes answer 503. */
+    /** Optional gateways (energy) this deployment does not run; their routes answer 503. */
     disabled?: string[] | undefined;
 }
 
