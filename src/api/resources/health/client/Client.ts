@@ -7,6 +7,7 @@ import * as core from "../../../../core/index.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
+import * as Evcloud from "../../../index.js";
 
 export declare namespace HealthClient {
     export type Options = BaseClientOptions;
@@ -69,5 +70,118 @@ export class HealthClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/health");
+    }
+
+    /**
+     * Liveness probe under the Kubernetes-style path (same answer as ``/health``).
+     *
+     * @param {HealthClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.health.live()
+     */
+    public live(requestOptions?: HealthClient.RequestOptions): core.HttpResponsePromise<Record<string, string>> {
+        return core.HttpResponsePromise.fromPromise(this.__live(requestOptions));
+    }
+
+    private async __live(
+        requestOptions?: HealthClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Record<string, string>>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                "health/live",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Record<string, string>, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.EvcloudError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/health/live");
+    }
+
+    /**
+     * Readiness probe: 503 with the core gateways whose credential is not set.
+     *
+     * Optional gateways without a credential are not run by this deployment: they
+     * are listed in ``disabled`` and do not make it unready. It does not call the
+     * gateways, so a monitor can poll it often. Names only, no values.
+     *
+     * @param {HealthClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.ServiceUnavailableError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.health.ready()
+     */
+    public ready(requestOptions?: HealthClient.RequestOptions): core.HttpResponsePromise<Evcloud.HealthReadyResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__ready(requestOptions));
+    }
+
+    private async __ready(
+        requestOptions?: HealthClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.HealthReadyResponse>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                "health/ready",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.HealthReadyResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(
+                        _response.error.body as Evcloud.HealthReadyResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/health/ready");
     }
 }

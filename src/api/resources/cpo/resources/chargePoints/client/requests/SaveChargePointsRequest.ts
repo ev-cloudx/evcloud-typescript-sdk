@@ -6,23 +6,23 @@ import type * as Evcloud from "../../../../../../index.js";
  * @example
  *     {
  *         charge_point_id: "CP-AMS-001",
- *         charge_point: {
- *             is_roaming: true
- *         },
- *         connectors: [{
- *                 id: 34,
- *                 patch: {
- *                     max_amperage: 32
- *                 }
- *             }]
+ *         body: {
+ *             charge_point: {
+ *                 is_roaming: true
+ *             },
+ *             connectors: [{
+ *                     id: 34,
+ *                     patch: {
+ *                         max_amperage: 32
+ *                     }
+ *                 }]
+ *         }
  *     }
  */
-export interface ChargerSaveRequest {
+export interface SaveChargePointsRequest {
     /** The charger's OCPP identity. */
     charge_point_id: string;
     /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
     "Idempotency-Key"?: string | null;
-    charge_point?: Evcloud.ChargePointUpdate | null;
-    evses?: Evcloud.EvseSavePatch[] | null;
-    connectors?: Evcloud.ConnectorSavePatch[] | null;
+    body: Evcloud.ChargerSaveRequest;
 }

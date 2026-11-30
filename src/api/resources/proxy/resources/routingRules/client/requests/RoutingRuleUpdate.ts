@@ -15,4 +15,5 @@ export interface RoutingRuleUpdate {
     enabled?: boolean | null;
     priority?: number | null;
     downlink_actions?: string[] | null;
+    charge_point_id?: string | null;
 }

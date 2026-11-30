@@ -1,3 +1,5 @@
+export * from "./authProviders/client/requests/index.js";
+export * as authProviders from "./authProviders/index.js";
 export * from "./cdrs/client/requests/index.js";
 export * as cdrs from "./cdrs/index.js";
 export * from "./chargePoints/client/requests/index.js";

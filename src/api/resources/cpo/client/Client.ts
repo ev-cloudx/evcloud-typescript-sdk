@@ -2,6 +2,7 @@
 
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
+import { AuthProvidersClient } from "../resources/authProviders/client/Client.js";
 import { CdrsClient } from "../resources/cdrs/client/Client.js";
 import { ChargePointsClient } from "../resources/chargePoints/client/Client.js";
 import { ConnectorsClient } from "../resources/connectors/client/Client.js";
@@ -18,6 +19,7 @@ export declare namespace CpoClient {
 
 export class CpoClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CpoClient.Options>;
+    protected _authProviders: AuthProvidersClient | undefined;
     protected _cdrs: CdrsClient | undefined;
     protected _chargePoints: ChargePointsClient | undefined;
     protected _connectors: ConnectorsClient | undefined;
@@ -30,6 +32,10 @@ export class CpoClient {
 
     constructor(options: CpoClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get authProviders(): AuthProvidersClient {
+        return (this._authProviders ??= new AuthProvidersClient(this._options));
     }
 
     public get cdrs(): CdrsClient {

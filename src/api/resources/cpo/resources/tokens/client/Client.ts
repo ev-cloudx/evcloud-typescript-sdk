@@ -26,7 +26,7 @@ export class TokensClient {
     /**
      * Admin only. Adds a card or idTag the chargers of this workspace accept.
      *
-     * @param {Evcloud.cpo.TokenCreate} request
+     * @param {Evcloud.cpo.CreateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -40,21 +40,23 @@ export class TokensClient {
      *
      * @example
      *     await client.cpo.tokens.create({
-     *         id_token: "ABC123"
+     *         body: {
+     *             id_token: "ABC123"
+     *         }
      *     })
      */
     public create(
-        request: Evcloud.cpo.TokenCreate,
+        request: Evcloud.cpo.CreateTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.GatewayToken> {
         return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
 
     private async __create(
-        request: Evcloud.cpo.TokenCreate,
+        request: Evcloud.cpo.CreateTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -127,6 +129,129 @@ export class TokensClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/cpo/tokens");
+    }
+
+    /**
+     * Admin only. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
+     *
+     * @param {Evcloud.cpo.LookupTokensRequest} request
+     * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.cpo.tokens.lookup({
+     *         card_number: "NL-OCP-000123"
+     *     })
+     */
+    public lookup(
+        request: Evcloud.cpo.LookupTokensRequest = {},
+        requestOptions?: TokensClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.GatewayToken> {
+        return core.HttpResponsePromise.fromPromise(this.__lookup(request, requestOptions));
+    }
+
+    private async __lookup(
+        request: Evcloud.cpo.LookupTokensRequest = {},
+        requestOptions?: TokensClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
+        const {
+            id_token: idToken,
+            id_token_type: idTokenType,
+            card_number: cardNumber,
+            include_deleted: includeDeleted,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            id_token: idToken,
+            id_token_type: idTokenType,
+            card_number: cardNumber,
+            include_deleted: includeDeleted,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                "cpo/token-lookup",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.GatewayToken, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/cpo/token-lookup");
     }
 
     /**
@@ -356,7 +481,7 @@ export class TokensClient {
     /**
      * Admin only. Changes only the fields sent.
      *
-     * @param {Evcloud.cpo.TokenUpdate} request
+     * @param {Evcloud.cpo.UpdateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -373,21 +498,23 @@ export class TokensClient {
      * @example
      *     await client.cpo.tokens.update({
      *         token_id: 1,
-     *         description: "Depot"
+     *         body: {
+     *             description: "Depot"
+     *         }
      *     })
      */
     public update(
-        request: Evcloud.cpo.TokenUpdate,
+        request: Evcloud.cpo.UpdateTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.GatewayToken> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
-        request: Evcloud.cpo.TokenUpdate,
+        request: Evcloud.cpo.UpdateTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
-        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -475,7 +602,7 @@ export class TokensClient {
     /**
      * Admin only. Makes an unused card usable, optionally until ``valid_until``.
      *
-     * @param {Evcloud.cpo.TokenActivate} request
+     * @param {Evcloud.cpo.ActivateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -491,21 +618,22 @@ export class TokensClient {
      *
      * @example
      *     await client.cpo.tokens.activate({
-     *         token_id: 1
+     *         token_id: 1,
+     *         body: {}
      *     })
      */
     public activate(
-        request: Evcloud.cpo.TokenActivate,
+        request: Evcloud.cpo.ActivateTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.GatewayToken> {
         return core.HttpResponsePromise.fromPromise(this.__activate(request, requestOptions));
     }
 
     private async __activate(
-        request: Evcloud.cpo.TokenActivate,
+        request: Evcloud.cpo.ActivateTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
-        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -598,7 +726,7 @@ export class TokensClient {
     /**
      * Admin only. Chargers refuse the card from now on; ``reason`` is recorded.
      *
-     * @param {Evcloud.cpo.TokenBlock} request
+     * @param {Evcloud.cpo.BlockTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -615,21 +743,23 @@ export class TokensClient {
      * @example
      *     await client.cpo.tokens.block({
      *         token_id: 1,
-     *         reason: "lost"
+     *         body: {
+     *             reason: "lost"
+     *         }
      *     })
      */
     public block(
-        request: Evcloud.cpo.TokenBlock,
+        request: Evcloud.cpo.BlockTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.GatewayToken> {
         return core.HttpResponsePromise.fromPromise(this.__block(request, requestOptions));
     }
 
     private async __block(
-        request: Evcloud.cpo.TokenBlock,
+        request: Evcloud.cpo.BlockTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
-        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -717,7 +847,7 @@ export class TokensClient {
     /**
      * Admin only. Chargers accept the card again.
      *
-     * @param {Evcloud.cpo.TokenUnblock} request
+     * @param {Evcloud.cpo.UnblockTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -733,21 +863,22 @@ export class TokensClient {
      *
      * @example
      *     await client.cpo.tokens.unblock({
-     *         token_id: 1
+     *         token_id: 1,
+     *         body: {}
      *     })
      */
     public unblock(
-        request: Evcloud.cpo.TokenUnblock,
+        request: Evcloud.cpo.UnblockTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.GatewayToken> {
         return core.HttpResponsePromise.fromPromise(this.__unblock(request, requestOptions));
     }
 
     private async __unblock(
-        request: Evcloud.cpo.TokenUnblock,
+        request: Evcloud.cpo.UnblockTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
-        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -840,7 +971,7 @@ export class TokensClient {
     /**
      * Admin only. Puts a new ``id_token`` on the same token, for a lost or reissued card.
      *
-     * @param {Evcloud.cpo.TokenReprovision} request
+     * @param {Evcloud.cpo.ReprovisionTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -857,21 +988,23 @@ export class TokensClient {
      * @example
      *     await client.cpo.tokens.reprovision({
      *         token_id: 1,
-     *         id_token: "DEF456"
+     *         body: {
+     *             id_token: "DEF456"
+     *         }
      *     })
      */
     public reprovision(
-        request: Evcloud.cpo.TokenReprovision,
+        request: Evcloud.cpo.ReprovisionTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.GatewayToken> {
         return core.HttpResponsePromise.fromPromise(this.__reprovision(request, requestOptions));
     }
 
     private async __reprovision(
-        request: Evcloud.cpo.TokenReprovision,
+        request: Evcloud.cpo.ReprovisionTokensRequest,
         requestOptions?: TokensClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.GatewayToken>> {
-        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { token_id: tokenId, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,

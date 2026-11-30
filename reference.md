@@ -55,6 +55,401 @@ await client.health.check();
 </dl>
 </details>
 
+<details><summary><code>client.health.<a href="/src/api/resources/health/client/Client.ts">live</a>() -> Record&lt;string, string&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Liveness probe under the Kubernetes-style path (same answer as ``/health``).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.health.live();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `HealthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.health.<a href="/src/api/resources/health/client/Client.ts">ready</a>() -> Evcloud.HealthReadyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Readiness probe: 503 with the core gateways whose credential is not set.
+
+Optional gateways without a credential are not run by this deployment: they
+are listed in ``disabled`` and do not make it unready. It does not call the
+gateways, so a monitor can poll it often. Names only, no values.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.health.ready();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `HealthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Cpo AuthProviders
+<details><summary><code>client.cpo.authProviders.<a href="/src/api/resources/cpo/resources/authProviders/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.AuthProviderOut, Evcloud.AuthProviderPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.cpo.authProviders.list({
+    offset: 0,
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.cpo.authProviders.list({
+    offset: 0,
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.ListAuthProvidersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.authProviders.<a href="/src/api/resources/cpo/resources/authProviders/client/Client.ts">create</a>({ ...params }) -> Evcloud.AuthProviderOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.authProviders.create({
+    provider_slug: "hubject",
+    name: "Hubject (lab)",
+    kind: "roaming",
+    realtime_url: "https://partner.example/realtime"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.AuthProviderCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.authProviders.<a href="/src/api/resources/cpo/resources/authProviders/client/Client.ts">get</a>({ ...params }) -> Evcloud.AuthProviderOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. One partner by ``id``, soft-deleted included.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.authProviders.get({
+    provider_id: 3
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.GetAuthProvidersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.authProviders.<a href="/src/api/resources/cpo/resources/authProviders/client/Client.ts">update</a>({ ...params }) -> Evcloud.AuthProviderOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Enable or disable it, change its ``realtime_url``, or soft-delete it with ``deleted_at``. Tokens of a disabled or deleted partner answer Invalid.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.authProviders.update({
+    provider_id: 3,
+    enabled: false
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.AuthProviderUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Cpo Cdrs
 <details><summary><code>client.cpo.cdrs.<a href="/src/api/resources/cpo/resources/cdrs/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.CdrOut, Evcloud.CdrPage&gt;</code></summary>
 <dl>
@@ -594,15 +989,17 @@ Admin only. Applies the charger, its EVSEs and its connectors in one transaction
 ```typescript
 await client.cpo.chargePoints.save({
     charge_point_id: "CP-AMS-001",
-    charge_point: {
-        is_roaming: true
-    },
-    connectors: [{
-            id: 34,
-            patch: {
-                max_amperage: 32
-            }
-        }]
+    body: {
+        charge_point: {
+            is_roaming: true
+        },
+        connectors: [{
+                id: 34,
+                patch: {
+                    max_amperage: 32
+                }
+            }]
+    }
 });
 
 ```
@@ -619,7 +1016,93 @@ await client.cpo.chargePoints.save({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.ChargerSaveRequest` 
+**request:** `Evcloud.cpo.SaveChargePointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargePointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">saveSetup</a>({ ...params }) -> Evcloud.ChargerSaveOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.chargePoints.saveSetup({
+    charge_point_id: "CP-AMS-001",
+    body: {
+        charge_point: {
+            location_id: 12,
+            access_mode: "PUBLIC",
+            pricing: "TARIFF",
+            is_roaming: true
+        },
+        evses: [{
+                id: 101,
+                patch: {
+                    location_id: "LOC-AMS-01"
+                }
+            }],
+        connectors: [{
+                id: 201,
+                patch: {
+                    max_voltage: 400,
+                    max_amperage: 32
+                }
+            }]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.SaveSetupChargePointsRequest` 
     
 </dd>
 </dl>
@@ -2929,7 +3412,9 @@ Admin only. Adds a card or idTag the chargers of this workspace accept.
 
 ```typescript
 await client.cpo.tokens.create({
-    id_token: "ABC123"
+    body: {
+        id_token: "ABC123"
+    }
 });
 
 ```
@@ -2946,7 +3431,72 @@ await client.cpo.tokens.create({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.TokenCreate` 
+**request:** `Evcloud.cpo.CreateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.tokens.<a href="/src/api/resources/cpo/resources/tokens/client/Client.ts">lookup</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.tokens.lookup({
+    card_number: "NL-OCP-000123"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.LookupTokensRequest` 
     
 </dd>
 </dl>
@@ -3125,7 +3675,9 @@ Admin only. Changes only the fields sent.
 ```typescript
 await client.cpo.tokens.update({
     token_id: 1,
-    description: "Depot"
+    body: {
+        description: "Depot"
+    }
 });
 
 ```
@@ -3142,7 +3694,7 @@ await client.cpo.tokens.update({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.TokenUpdate` 
+**request:** `Evcloud.cpo.UpdateTokensRequest` 
     
 </dd>
 </dl>
@@ -3190,7 +3742,8 @@ Admin only. Makes an unused card usable, optionally until ``valid_until``.
 
 ```typescript
 await client.cpo.tokens.activate({
-    token_id: 1
+    token_id: 1,
+    body: {}
 });
 
 ```
@@ -3207,7 +3760,7 @@ await client.cpo.tokens.activate({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.TokenActivate` 
+**request:** `Evcloud.cpo.ActivateTokensRequest` 
     
 </dd>
 </dl>
@@ -3256,7 +3809,9 @@ Admin only. Chargers refuse the card from now on; ``reason`` is recorded.
 ```typescript
 await client.cpo.tokens.block({
     token_id: 1,
-    reason: "lost"
+    body: {
+        reason: "lost"
+    }
 });
 
 ```
@@ -3273,7 +3828,7 @@ await client.cpo.tokens.block({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.TokenBlock` 
+**request:** `Evcloud.cpo.BlockTokensRequest` 
     
 </dd>
 </dl>
@@ -3321,7 +3876,8 @@ Admin only. Chargers accept the card again.
 
 ```typescript
 await client.cpo.tokens.unblock({
-    token_id: 1
+    token_id: 1,
+    body: {}
 });
 
 ```
@@ -3338,7 +3894,7 @@ await client.cpo.tokens.unblock({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.TokenUnblock` 
+**request:** `Evcloud.cpo.UnblockTokensRequest` 
     
 </dd>
 </dl>
@@ -3387,7 +3943,9 @@ Admin only. Puts a new ``id_token`` on the same token, for a lost or reissued ca
 ```typescript
 await client.cpo.tokens.reprovision({
     token_id: 1,
-    id_token: "DEF456"
+    body: {
+        id_token: "DEF456"
+    }
 });
 
 ```
@@ -3404,7 +3962,7 @@ await client.cpo.tokens.reprovision({
 <dl>
 <dd>
 
-**request:** `Evcloud.cpo.TokenReprovision` 
+**request:** `Evcloud.cpo.ReprovisionTokensRequest` 
     
 </dd>
 </dl>
@@ -5395,6 +5953,711 @@ await client.emsp.cdrs.get({
 <dd>
 
 **requestOptions:** `CdrsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Emsp Tokens
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.EmspTokenOut, Evcloud.EmspTokenPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Tokens you issued, filtered by status, type or text in uid, contract id or printed number.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.emsp.tokens.list({
+    status: "ACTIVE",
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.emsp.tokens.list({
+    status: "ACTIVE",
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">provision</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Creates the token as PROVISIONED; with ``auto_activate`` it is pushed to roaming partners and stored ACTIVE. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.provision({
+    body: {
+        uid: "ABC123",
+        type: "RFID",
+        contract_id: "NLSPIC00000001",
+        issuer: "Spirii",
+        country_code: "NL",
+        party_id: "SPI",
+        visual_number: "NL-SPI-000123"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ProvisionTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">bulkProvision</a>({ ...params }) -> Evcloud.EmspTokenBulkOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. The batch is validated and created as a whole. With ``auto_activate`` each token is pushed in turn; a failed push is listed and that token stays PROVISIONED.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.bulkProvision({
+    tokens: [{
+            uid: "ABC123",
+            type: "RFID",
+            contract_id: "NLSPIC00000001",
+            issuer: "Spirii",
+            country_code: "NL",
+            party_id: "SPI"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.EmspTokenBulkCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">get</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. One token you issued.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.get({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">update</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Only the fields sent change. ACTIVE and SUSPENDED tokens are pushed to partners again before the change is saved. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.update({
+    token_id: 1,
+    visual_number: "NL-SPI-000124"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.EmspTokenUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">activate</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. PROVISIONED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.activate({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ActivateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">history</a>({ ...params }) -> core.Page&lt;Evcloud.EmspTokenEventOut, Evcloud.EmspTokenEventPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Lifecycle changes of the token, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.emsp.tokens.history({
+    token_id: 1,
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.emsp.tokens.history({
+    token_id: 1,
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.HistoryTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">reactivate</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. SUSPENDED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.reactivate({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ReactivateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">revoke</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Final: any status except REVOKED. A token partners already have is pushed with ``valid: false`` first. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.revoke({
+    token_id: 1,
+    body: {
+        reason: "Card lost"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.RevokeTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">suspend</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. ACTIVE → SUSPENDED: pushed to partners with ``valid: false``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.suspend({
+    token_id: 1,
+    body: {
+        reason: "Unpaid invoice"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.SuspendTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -11561,6 +12824,898 @@ await client.proxy.configuration.update({
 <dd>
 
 **requestOptions:** `ConfigurationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Proxy Tokens
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.GatewayToken, Evcloud.GatewayTokenPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.proxy.tokens.list({
+    status: "Blocked",
+    offset: 0,
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.proxy.tokens.list({
+    status: "Blocked",
+    offset: 0,
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ListTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">create</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.create({
+    body: {
+        id_token: "ABC123"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.CreateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">getByIdTag</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.getByIdTag({
+    id_token: "ABC123"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetByIdTagTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">getByCardNumber</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.getByCardNumber({
+    card_number: "NL-SPI-000123"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetByCardNumberTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">get</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.get({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.delete({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.DeleteTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">update</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.update({
+    token_id: 1,
+    body: {
+        description: "Depot",
+        expected_revision: 1
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.UpdateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">activate</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.activate({
+    token_id: 1,
+    body: {
+        valid_until: "2027-12-31T23:59:59Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ActivateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">block</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Status becomes Blocked and ``reason`` is recorded.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.block({
+    token_id: 1,
+    body: {
+        reason: "lost"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.BlockTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">unblock</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. A Blocked token goes back to Accepted. The body is optional.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.unblock({
+    token_id: 1,
+    body: {}
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.UnblockTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">reprovision</a>({ ...params }) -> Evcloud.GatewayToken</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.tokens.reprovision({
+    token_id: 1,
+    body: {
+        id_token: "DEF456"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ReprovisionTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Proxy Commands
+<details><summary><code>client.proxy.commands.<a href="/src/api/resources/proxy/resources/commands/client/Client.ts">sendOcpi</a>({ ...params }) -> Evcloud.OcpiCommandResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.commands.sendOcpi({
+    command: "START_SESSION",
+    ocpi_version: "v221",
+    country_code: "NL",
+    party_id: "EVC",
+    payload: {
+        "token": {
+            "uid": "04A2B3C4D5E6F7",
+            "type": "RFID"
+        },
+        "location_id": "LOC-AMS-1",
+        "evse_uid": "EVSE-AMS-1-1"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.SendOcpiCommand` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.commands.<a href="/src/api/resources/proxy/resources/commands/client/Client.ts">getOcpiResult</a>({ ...params }) -> Evcloud.OcpiCommandResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The OCPI CommandResult of a command sent with ``POST /proxy/ocpi/commands/{command}``: ``result`` is null while the charger has not answered, then ACCEPTED, REJECTED, TIMEOUT, …. Pass ``charge_point_id`` when two chargers may have used the same message id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.commands.getOcpiResult({
+    tracking_id: "4f1c9a2e-7b3d-4e8a-9c5f-2d6b8e0a1c3f"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetOcpiResultCommandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
     
 </dd>
 </dl>

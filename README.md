@@ -45,15 +45,11 @@ Instantiate and use the client with the following:
 import { EvcloudClient } from "evcloud";
 
 const client = new EvcloudClient({ token: "YOUR_TOKEN" });
-await client.cpo.chargePoints.create({
-    charge_point_id: "CP-AMS-001",
-    ocpp_version: "ocpp2.0.1",
-    charge_point_vendor: "ABB",
-    charge_point_model: "Terra AC W22",
-    location_id: 12,
-    max_power_kw: 22,
-    connector_count: 2,
-    is_roaming: true
+await client.cpo.authProviders.create({
+    provider_slug: "hubject",
+    name: "Hubject (lab)",
+    kind: "roaming",
+    realtime_url: "https://partner.example/realtime"
 });
 ```
 
@@ -77,7 +73,7 @@ following namespace:
 ```typescript
 import { Evcloud } from "evcloud";
 
-const request: Evcloud.ListCdrsRequest = {
+const request: Evcloud.ListAuthProvidersRequest = {
     ...
 };
 ```
@@ -91,7 +87,7 @@ will be thrown.
 import { EvcloudError } from "evcloud";
 
 try {
-    await client.cpo.chargePoints.create(...);
+    await client.cpo.authProviders.create(...);
 } catch (err) {
     if (err instanceof EvcloudError) {
         console.log(err.statusCode);
@@ -110,24 +106,18 @@ List endpoints are paginated. The SDK provides an iterator so that you can simpl
 import { EvcloudClient } from "evcloud";
 
 const client = new EvcloudClient({ token: "YOUR_TOKEN" });
-const pageableResponse = await client.cpo.cdrs.list({
-    charge_point_id: "CP-AMS-001",
-    date_from: "2026-09-30T00:00:00Z",
-    date_to: "2026-10-01T00:00:00Z",
-    limit: 50,
-    offset: 0
+const pageableResponse = await client.cpo.authProviders.list({
+    offset: 0,
+    limit: 50
 });
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.cpo.cdrs.list({
-    charge_point_id: "CP-AMS-001",
-    date_from: "2026-09-30T00:00:00Z",
-    date_to: "2026-10-01T00:00:00Z",
-    limit: 50,
-    offset: 0
+let page = await client.cpo.authProviders.list({
+    offset: 0,
+    limit: 50
 });
 while (page.hasNextPage()) {
     page = page.getNextPage();
@@ -163,7 +153,7 @@ const client = new EvcloudClient({
     }
 });
 
-const response = await client.cpo.chargePoints.create(..., {
+const response = await client.cpo.authProviders.create(..., {
     headers: {
         'X-Custom-Header': 'custom value'
     }
@@ -175,7 +165,7 @@ const response = await client.cpo.chargePoints.create(..., {
 If you would like to send additional query string parameters as part of the request, use the `queryParams` request option.
 
 ```typescript
-const response = await client.cpo.chargePoints.create(..., {
+const response = await client.cpo.authProviders.create(..., {
     queryParams: {
         'customQueryParamKey': 'custom query param value'
     }
@@ -205,7 +195,7 @@ Which status codes are retried depends on the `retryStatusCodes` generator confi
 Use the `maxRetries` request option to configure this behavior.
 
 ```typescript
-const response = await client.cpo.chargePoints.create(..., {
+const response = await client.cpo.authProviders.create(..., {
     maxRetries: 0 // override maxRetries at the request level
 });
 ```
@@ -215,7 +205,7 @@ const response = await client.cpo.chargePoints.create(..., {
 The SDK defaults to a 60 second timeout. Use the `timeoutInSeconds` option to configure this behavior.
 
 ```typescript
-const response = await client.cpo.chargePoints.create(..., {
+const response = await client.cpo.authProviders.create(..., {
     timeoutInSeconds: 30 // override timeout to 30s
 });
 ```
@@ -226,7 +216,7 @@ The SDK allows users to abort requests at any point by passing in an abort signa
 
 ```typescript
 const controller = new AbortController();
-const response = await client.cpo.chargePoints.create(..., {
+const response = await client.cpo.authProviders.create(..., {
     abortSignal: controller.signal
 });
 controller.abort(); // aborts the request
@@ -238,7 +228,7 @@ The SDK provides access to raw response data, including headers, through the `.w
 The `.withRawResponse()` method returns a promise that results to an object with a `data` and a `rawResponse` property.
 
 ```typescript
-const { data, rawResponse } = await client.cpo.chargePoints.create(...).withRawResponse();
+const { data, rawResponse } = await client.cpo.authProviders.create(...).withRawResponse();
 
 console.log(data);
 console.log(rawResponse.headers['X-My-Header']);

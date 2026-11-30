@@ -607,7 +607,7 @@ export class ChargePointsClient {
     /**
      * Admin only. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
      *
-     * @param {Evcloud.cpo.ChargerSaveRequest} request
+     * @param {Evcloud.cpo.SaveChargePointsRequest} request
      * @param {ChargePointsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
@@ -624,29 +624,31 @@ export class ChargePointsClient {
      * @example
      *     await client.cpo.chargePoints.save({
      *         charge_point_id: "CP-AMS-001",
-     *         charge_point: {
-     *             is_roaming: true
-     *         },
-     *         connectors: [{
-     *                 id: 34,
-     *                 patch: {
-     *                     max_amperage: 32
-     *                 }
-     *             }]
+     *         body: {
+     *             charge_point: {
+     *                 is_roaming: true
+     *             },
+     *             connectors: [{
+     *                     id: 34,
+     *                     patch: {
+     *                         max_amperage: 32
+     *                     }
+     *                 }]
+     *         }
      *     })
      */
     public save(
-        request: Evcloud.cpo.ChargerSaveRequest,
+        request: Evcloud.cpo.SaveChargePointsRequest,
         requestOptions?: ChargePointsClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.ChargerSaveOut> {
         return core.HttpResponsePromise.fromPromise(this.__save(request, requestOptions));
     }
 
     private async __save(
-        request: Evcloud.cpo.ChargerSaveRequest,
+        request: Evcloud.cpo.SaveChargePointsRequest,
         requestOptions?: ChargePointsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.ChargerSaveOut>> {
-        const { charge_point_id: chargePointId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { charge_point_id: chargePointId, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -733,6 +735,150 @@ export class ChargePointsClient {
             _response.rawResponse,
             "POST",
             "/cpo/charge-points/{charge_point_id}/save",
+        );
+    }
+
+    /**
+     * Admin only. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
+     *
+     * @param {Evcloud.cpo.SaveSetupChargePointsRequest} request
+     * @param {ChargePointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.cpo.chargePoints.saveSetup({
+     *         charge_point_id: "CP-AMS-001",
+     *         body: {
+     *             charge_point: {
+     *                 location_id: 12,
+     *                 access_mode: "PUBLIC",
+     *                 pricing: "TARIFF",
+     *                 is_roaming: true
+     *             },
+     *             evses: [{
+     *                     id: 101,
+     *                     patch: {
+     *                         location_id: "LOC-AMS-01"
+     *                     }
+     *                 }],
+     *             connectors: [{
+     *                     id: 201,
+     *                     patch: {
+     *                         max_voltage: 400,
+     *                         max_amperage: 32
+     *                     }
+     *                 }]
+     *         }
+     *     })
+     */
+    public saveSetup(
+        request: Evcloud.cpo.SaveSetupChargePointsRequest,
+        requestOptions?: ChargePointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.ChargerSaveOut> {
+        return core.HttpResponsePromise.fromPromise(this.__saveSetup(request, requestOptions));
+    }
+
+    private async __saveSetup(
+        request: Evcloud.cpo.SaveSetupChargePointsRequest,
+        requestOptions?: ChargePointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.ChargerSaveOut>> {
+        const { charge_point_id: chargePointId, "Idempotency-Key": idempotencyKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `cpo/charge-points/${core.url.encodePathParam(chargePointId)}/setup`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.ChargerSaveOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Evcloud.ConflictError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/cpo/charge-points/{charge_point_id}/setup",
         );
     }
 

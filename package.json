@@ -1,6 +1,6 @@
 {
     "name": "evcloud",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "private": false,
     "repository": {
         "type": "git",
@@ -43,6 +43,17 @@
                 "default": "./dist/cjs/api/resources/cpo/exports.js"
             },
             "default": "./dist/cjs/api/resources/cpo/exports.js"
+        },
+        "./cpo/authProviders": {
+            "import": {
+                "types": "./dist/esm/api/resources/cpo/resources/authProviders/exports.d.mts",
+                "default": "./dist/esm/api/resources/cpo/resources/authProviders/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/cpo/resources/authProviders/exports.d.ts",
+                "default": "./dist/cjs/api/resources/cpo/resources/authProviders/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/cpo/resources/authProviders/exports.js"
         },
         "./cpo/cdrs": {
             "import": {
@@ -230,6 +241,17 @@
                 "default": "./dist/cjs/api/resources/emsp/resources/cdrs/exports.js"
             },
             "default": "./dist/cjs/api/resources/emsp/resources/cdrs/exports.js"
+        },
+        "./emsp/tokens": {
+            "import": {
+                "types": "./dist/esm/api/resources/emsp/resources/tokens/exports.d.mts",
+                "default": "./dist/esm/api/resources/emsp/resources/tokens/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/emsp/resources/tokens/exports.d.ts",
+                "default": "./dist/cjs/api/resources/emsp/resources/tokens/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/emsp/resources/tokens/exports.js"
         },
         "./energy": {
             "import": {
@@ -505,6 +527,28 @@
                 "default": "./dist/cjs/api/resources/proxy/resources/configuration/exports.js"
             },
             "default": "./dist/cjs/api/resources/proxy/resources/configuration/exports.js"
+        },
+        "./proxy/tokens": {
+            "import": {
+                "types": "./dist/esm/api/resources/proxy/resources/tokens/exports.d.mts",
+                "default": "./dist/esm/api/resources/proxy/resources/tokens/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/proxy/resources/tokens/exports.d.ts",
+                "default": "./dist/cjs/api/resources/proxy/resources/tokens/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/proxy/resources/tokens/exports.js"
+        },
+        "./proxy/commands": {
+            "import": {
+                "types": "./dist/esm/api/resources/proxy/resources/commands/exports.d.mts",
+                "default": "./dist/esm/api/resources/proxy/resources/commands/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/proxy/resources/commands/exports.d.ts",
+                "default": "./dist/cjs/api/resources/proxy/resources/commands/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/proxy/resources/commands/exports.js"
         },
         "./webhooks": {
             "import": {

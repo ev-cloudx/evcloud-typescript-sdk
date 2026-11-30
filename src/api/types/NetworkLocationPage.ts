@@ -3,7 +3,7 @@
 import type * as Evcloud from "../index.js";
 
 /**
- * One cursor page of partner locations. The cursor is country_code:party_id:location_id.
+ * One cursor page of own and partner locations. The cursor is country_code:party_id:location_id.
  */
 export interface NetworkLocationPage {
     data: Evcloud.NetworkLocationOut[];

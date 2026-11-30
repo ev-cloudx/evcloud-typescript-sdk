@@ -29,7 +29,9 @@ describe("TokensClient", () => {
             .build();
 
         const response = await client.cpo.tokens.create({
-            id_token: "ABC123",
+            body: {
+                id_token: "ABC123",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -51,7 +53,9 @@ describe("TokensClient", () => {
 
         await expect(async () => {
             return await client.cpo.tokens.create({
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -73,7 +77,9 @@ describe("TokensClient", () => {
 
         await expect(async () => {
             return await client.cpo.tokens.create({
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -95,7 +101,9 @@ describe("TokensClient", () => {
 
         await expect(async () => {
             return await client.cpo.tokens.create({
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -117,7 +125,9 @@ describe("TokensClient", () => {
 
         await expect(async () => {
             return await client.cpo.tokens.create({
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -139,7 +149,9 @@ describe("TokensClient", () => {
 
         await expect(async () => {
             return await client.cpo.tokens.create({
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -161,8 +173,124 @@ describe("TokensClient", () => {
 
         await expect(async () => {
             return await client.cpo.tokens.create({
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("lookup (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            id: 1,
+            workspace_id: "550e8400-e29b-41d4-a716-446655440000",
+            id_token: "ABC123",
+            id_token_type: "ISO14443",
+            status: "Accepted",
+            description: "Depot",
+            revision: 2,
+            card_number: "NL-OCP-000123",
+        };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.cpo.tokens.lookup({
+            card_number: "NL-OCP-000123",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("lookup (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("lookup (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("lookup (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("lookup (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("lookup (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("lookup (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(502).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("lookup (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server.mockEndpoint().get("/cpo/token-lookup").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.lookup();
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
 
@@ -435,7 +563,9 @@ describe("TokensClient", () => {
 
         const response = await client.cpo.tokens.update({
             token_id: 1,
-            description: "Depot",
+            body: {
+                description: "Depot",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -458,6 +588,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -480,6 +611,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -502,6 +634,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -524,6 +657,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.ConflictError);
     });
@@ -546,6 +680,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -568,6 +703,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -590,6 +726,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -612,6 +749,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.update({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -641,6 +779,7 @@ describe("TokensClient", () => {
 
         const response = await client.cpo.tokens.activate({
             token_id: 1,
+            body: {},
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -663,6 +802,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -685,6 +825,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -707,6 +848,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -729,6 +871,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.ConflictError);
     });
@@ -751,6 +894,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -773,6 +917,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -795,6 +940,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -817,6 +963,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.activate({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -847,7 +994,9 @@ describe("TokensClient", () => {
 
         const response = await client.cpo.tokens.block({
             token_id: 1,
-            reason: "lost",
+            body: {
+                reason: "lost",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -870,7 +1019,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -893,7 +1044,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -916,7 +1069,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -939,7 +1094,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.ConflictError);
     });
@@ -962,7 +1119,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -985,7 +1144,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -1008,7 +1169,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -1031,7 +1194,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.block({
                 token_id: 1,
-                reason: "x",
+                body: {
+                    reason: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -1061,6 +1226,7 @@ describe("TokensClient", () => {
 
         const response = await client.cpo.tokens.unblock({
             token_id: 1,
+            body: {},
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -1083,6 +1249,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -1105,6 +1272,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -1127,6 +1295,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -1149,6 +1318,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.ConflictError);
     });
@@ -1171,6 +1341,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -1193,6 +1364,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -1215,6 +1387,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -1237,6 +1410,7 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.unblock({
                 token_id: 1,
+                body: {},
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -1266,7 +1440,9 @@ describe("TokensClient", () => {
 
         const response = await client.cpo.tokens.reprovision({
             token_id: 1,
-            id_token: "DEF456",
+            body: {
+                id_token: "DEF456",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -1289,7 +1465,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -1312,7 +1490,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -1335,7 +1515,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -1358,7 +1540,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.ConflictError);
     });
@@ -1381,7 +1565,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -1404,7 +1590,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -1427,7 +1615,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -1450,7 +1640,9 @@ describe("TokensClient", () => {
         await expect(async () => {
             return await client.cpo.tokens.reprovision({
                 token_id: 1,
-                id_token: "x",
+                body: {
+                    id_token: "x",
+                },
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });

@@ -1,5 +1,4 @@
 export type { ChargePointCreate } from "./ChargePointCreate.js";
-export type { ChargerSaveRequest } from "./ChargerSaveRequest.js";
 export type { DeleteChargePointsRequest } from "./DeleteChargePointsRequest.js";
 export type { GetChargePointsRequest } from "./GetChargePointsRequest.js";
 export type { ListCdrsChargePointsRequest } from "./ListCdrsChargePointsRequest.js";
@@ -7,4 +6,6 @@ export type { ListChargePointsRequest } from "./ListChargePointsRequest.js";
 export type { ListConnectorsChargePointsRequest } from "./ListConnectorsChargePointsRequest.js";
 export type { ListEvsesChargePointsRequest } from "./ListEvsesChargePointsRequest.js";
 export type { ListSessionsChargePointsRequest } from "./ListSessionsChargePointsRequest.js";
+export type { SaveChargePointsRequest } from "./SaveChargePointsRequest.js";
+export type { SaveSetupChargePointsRequest } from "./SaveSetupChargePointsRequest.js";
 export type { UpdateChargePointsRequest } from "./UpdateChargePointsRequest.js";

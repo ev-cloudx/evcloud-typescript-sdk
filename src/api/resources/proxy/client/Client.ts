@@ -7,10 +7,12 @@ import { BackendsClient } from "../resources/backends/client/Client.js";
 import { ChargerPointsClient } from "../resources/chargerPoints/client/Client.js";
 import { ChargerRegistryClient } from "../resources/chargerRegistry/client/Client.js";
 import { ChargeSessionsClient } from "../resources/chargeSessions/client/Client.js";
+import { CommandsClient } from "../resources/commands/client/Client.js";
 import { ConfigurationClient } from "../resources/configuration/client/Client.js";
 import { FrameLogsClient } from "../resources/frameLogs/client/Client.js";
 import { RoutingPoliciesClient } from "../resources/routingPolicies/client/Client.js";
 import { RoutingRulesClient } from "../resources/routingRules/client/Client.js";
+import { TokensClient } from "../resources/tokens/client/Client.js";
 
 export declare namespace ProxyClient {
     export type Options = BaseClientOptions;
@@ -27,6 +29,8 @@ export class ProxyClient {
     protected _backendSessions: BackendSessionsClient | undefined;
     protected _frameLogs: FrameLogsClient | undefined;
     protected _configuration: ConfigurationClient | undefined;
+    protected _tokens: TokensClient | undefined;
+    protected _commands: CommandsClient | undefined;
 
     constructor(options: ProxyClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -66,5 +70,13 @@ export class ProxyClient {
 
     public get configuration(): ConfigurationClient {
         return (this._configuration ??= new ConfigurationClient(this._options));
+    }
+
+    public get tokens(): TokensClient {
+        return (this._tokens ??= new TokensClient(this._options));
+    }
+
+    public get commands(): CommandsClient {
+        return (this._commands ??= new CommandsClient(this._options));
     }
 }

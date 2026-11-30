@@ -13,7 +13,7 @@ import type * as Evcloud from "../index.js";
  *
  * ``sent_at`` is when the CALL was published to the broker. ``delivery``
  * says whether it reached the charger's socket, from recorded evidence only
- * (api-gateway's command delivery policy):
+ * (cpo-gateway's command delivery policy):
  * ``delivered`` (journaled write, the charger's answer, or the scheduler's
  * ``sent`` marker), ``not_delivered`` (broker refused, or the scheduler
  * failed it unsent), ``unconfirmed`` (in flight, or no evidence either way).
