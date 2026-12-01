@@ -134,6 +134,25 @@ describe("ControlRequestsClient", () => {
             .mockEndpoint()
             .get("/energy-management/control-requests")
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.list();
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("list (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/energy-management/control-requests")
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -368,6 +387,29 @@ describe("ControlRequestsClient", () => {
             .post("/energy-management/control-requests")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.create({
+                charge_point_id: "x",
+                action: "SET_EVSE_INPUT_LIMIT",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("create (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -518,6 +560,27 @@ describe("ControlRequestsClient", () => {
     });
 
     test("get (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/energy-management/control-requests/request_id")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.get({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("get (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 

@@ -34,6 +34,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -123,6 +124,11 @@ export class BookingsClient {
                             );
                         case 502:
                             throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                        case 503:
+                            throw new Evcloud.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
                         case 504:
                             throw new Evcloud.GatewayTimeoutError(
                                 _response.error.body as unknown,
@@ -164,6 +170,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -257,6 +264,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -282,6 +291,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -354,6 +364,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -386,6 +398,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -472,6 +485,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -503,6 +518,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -588,6 +604,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -619,6 +637,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -700,6 +719,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -731,6 +752,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -812,6 +834,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -843,6 +867,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -924,6 +949,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -955,6 +982,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -1036,6 +1064,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -1067,6 +1097,7 @@ export class BookingsClient {
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
      * @throws {@link Evcloud.GatewayTimeoutError}
      * @throws {@link errors.EvcloudError}
      * @throws {@link errors.EvcloudTimeoutError}
@@ -1148,6 +1179,8 @@ export class BookingsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:

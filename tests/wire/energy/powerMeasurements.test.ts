@@ -154,6 +154,27 @@ describe("PowerMeasurementsClient", () => {
             .mockEndpoint()
             .get("/energy-management/power-measurements")
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.powerMeasurements.list({
+                charge_point_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("list (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/energy-management/power-measurements")
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -302,6 +323,27 @@ describe("PowerMeasurementsClient", () => {
     });
 
     test("latest (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/energy-management/power-measurements/latest")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.powerMeasurements.latest({
+                charge_point_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("latest (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 

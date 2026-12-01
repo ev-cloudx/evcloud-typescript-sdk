@@ -130,6 +130,19 @@ describe("BookingsClient", () => {
 
         const rawResponseBody = { key: "value" };
 
+        server.mockEndpoint().get("/booking/bookings").respondWith().statusCode(503).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.booking.bookings.list();
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("list (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
         server.mockEndpoint().get("/booking/bookings").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
@@ -517,6 +530,59 @@ describe("BookingsClient", () => {
             .header("Idempotency-Key", "idempotencyKey")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.create({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "x",
+                request_id: "x",
+                location_id: "x",
+                period: {
+                    start_date_time: "2024-01-15T09:30:00Z",
+                },
+                authorization_reference: "x",
+                booking_terms: {},
+                booking_requests: [
+                    {
+                        request_id: "x",
+                    },
+                    {
+                        request_id: "x",
+                    },
+                ],
+                role: "CPO",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("create (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            booking_id: "x",
+            request_id: "x",
+            location_id: "x",
+            period: { start_date_time: "2024-01-15T09:30:00Z" },
+            authorization_reference: "x",
+            booking_terms: {},
+            booking_requests: [{ request_id: "x" }, { request_id: "x" }],
+            role: "CPO",
+            country_code: "xy",
+            party_id: "foo",
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -707,6 +773,29 @@ describe("BookingsClient", () => {
     });
 
     test("get (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/booking/bookings/booking_id")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.get({
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("get (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -959,6 +1048,30 @@ describe("BookingsClient", () => {
             .patch("/booking/bookings/booking_id")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.update({
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("update (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/booking/bookings/booking_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -1176,6 +1289,32 @@ describe("BookingsClient", () => {
     });
 
     test("cancel (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings/booking_id/cancel")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.cancel({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("cancel (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -1408,6 +1547,31 @@ describe("BookingsClient", () => {
             .post("/booking/bookings/booking_id/fail")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.fail({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("fail (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings/booking_id/fail")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -1619,6 +1783,31 @@ describe("BookingsClient", () => {
     });
 
     test("fulfill (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings/booking_id/fulfill")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.fulfill({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("fulfill (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -1850,6 +2039,31 @@ describe("BookingsClient", () => {
             .post("/booking/bookings/booking_id/no-show")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.noShow({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("no_show (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings/booking_id/no-show")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -2071,6 +2285,31 @@ describe("BookingsClient", () => {
             .post("/booking/bookings/booking_id/reject")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.reject({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("reject (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings/booking_id/reject")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
@@ -2282,6 +2521,31 @@ describe("BookingsClient", () => {
     });
 
     test("reserve (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/booking/bookings/booking_id/reserve")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.booking.bookings.reserve({
+                "Idempotency-Key": "idempotencyKey",
+                booking_id: "booking_id",
+                country_code: "xy",
+                party_id: "foo",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("reserve (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 

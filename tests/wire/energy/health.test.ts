@@ -90,6 +90,25 @@ describe("HealthClient", () => {
             .mockEndpoint()
             .get("/energy-management/health")
             .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.health.get();
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("get (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/energy-management/health")
+            .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
             .build();
