@@ -2,12 +2,9 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as Evcloud from "../index.js";
 
 export class ServiceUnavailableError extends errors.EvcloudError {
-    public declare readonly body: Evcloud.HealthReadyResponse;
-
-    constructor(body: Evcloud.HealthReadyResponse, rawResponse?: core.RawResponse) {
+    constructor(body?: unknown, rawResponse?: core.RawResponse) {
         super({
             message: "ServiceUnavailableError",
             statusCode: 503,

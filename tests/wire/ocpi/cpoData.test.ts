@@ -134,7 +134,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -161,7 +161,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -215,7 +215,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -242,7 +242,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -269,7 +269,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -350,7 +350,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -378,7 +378,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -434,7 +434,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -462,7 +462,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -490,7 +490,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -574,7 +574,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -603,7 +603,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -661,7 +661,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -690,7 +690,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -719,7 +719,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -806,7 +806,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -836,7 +836,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -896,7 +896,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -926,7 +926,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -956,7 +956,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1071,7 +1071,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1125,7 +1125,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1152,7 +1152,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1179,7 +1179,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1260,7 +1260,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1288,7 +1288,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1344,7 +1344,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1372,7 +1372,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1400,7 +1400,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1564,7 +1564,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1591,7 +1591,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1645,7 +1645,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1672,7 +1672,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1699,7 +1699,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1800,7 +1800,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1854,7 +1854,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1881,7 +1881,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1908,7 +1908,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1956,7 +1956,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1978,7 +1978,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2022,7 +2022,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2044,7 +2044,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2066,7 +2066,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2131,7 +2131,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2153,7 +2153,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2197,7 +2197,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2219,7 +2219,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2241,7 +2241,7 @@ describe("CpoDataClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2352,7 +2352,7 @@ describe("CpoDataClient", () => {
             start_date_time: "2024-01-15T09:30:00Z",
             charging_profile: { charging_rate_unit: "W" },
         };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2383,7 +2383,7 @@ describe("CpoDataClient", () => {
             start_date_time: "2024-01-15T09:30:00Z",
             charging_profile: { charging_rate_unit: "W" },
         };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2445,7 +2445,7 @@ describe("CpoDataClient", () => {
             start_date_time: "2024-01-15T09:30:00Z",
             charging_profile: { charging_rate_unit: "W" },
         };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2476,7 +2476,7 @@ describe("CpoDataClient", () => {
             start_date_time: "2024-01-15T09:30:00Z",
             charging_profile: { charging_rate_unit: "W" },
         };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2507,7 +2507,7 @@ describe("CpoDataClient", () => {
             start_date_time: "2024-01-15T09:30:00Z",
             charging_profile: { charging_rate_unit: "W" },
         };
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

@@ -3,6 +3,7 @@
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { CdrsClient } from "../resources/cdrs/client/Client.js";
+import { CommandsClient } from "../resources/commands/client/Client.js";
 import { EvsesClient } from "../resources/evses/client/Client.js";
 import { HealthClient } from "../resources/health/client/Client.js";
 import { LocationsClient } from "../resources/locations/client/Client.js";
@@ -22,6 +23,7 @@ export class EmspClient {
     protected _networks: NetworksClient | undefined;
     protected _evses: EvsesClient | undefined;
     protected _tariffs: TariffsClient | undefined;
+    protected _commands: CommandsClient | undefined;
     protected _sessions: SessionsClient | undefined;
     protected _cdrs: CdrsClient | undefined;
     protected _tokens: TokensClient | undefined;
@@ -48,6 +50,10 @@ export class EmspClient {
 
     public get tariffs(): TariffsClient {
         return (this._tariffs ??= new TariffsClient(this._options));
+    }
+
+    public get commands(): CommandsClient {
+        return (this._commands ??= new CommandsClient(this._options));
     }
 
     public get sessions(): SessionsClient {

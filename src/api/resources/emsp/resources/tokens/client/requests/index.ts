@@ -6,5 +6,6 @@ export type { HistoryTokensRequest } from "./HistoryTokensRequest.js";
 export type { ListTokensRequest } from "./ListTokensRequest.js";
 export type { ProvisionTokensRequest } from "./ProvisionTokensRequest.js";
 export type { ReactivateTokensRequest } from "./ReactivateTokensRequest.js";
+export type { ResyncTokensRequest } from "./ResyncTokensRequest.js";
 export type { RevokeTokensRequest } from "./RevokeTokensRequest.js";
 export type { SuspendTokensRequest } from "./SuspendTokensRequest.js";

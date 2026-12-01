@@ -110,30 +110,18 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -230,35 +218,20 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -279,7 +252,7 @@ export class EmspClient {
     /**
      * Returns the CPO's immediate CommandResponse. The async CommandResult is delivered to the OCPI gateway's own callback; clients cannot set ``response_url``.
      *
-     * @param {Evcloud.ocpi.CommandSendRequest} request
+     * @param {Evcloud.ocpi.SendCommandEmspRequest} request
      * @param {EmspClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.BadRequestError}
@@ -297,30 +270,32 @@ export class EmspClient {
      *         version: "221",
      *         command: "START_SESSION",
      *         partner_id: 7,
-     *         token: {
-     *             "country_code": "DE",
-     *             "party_id": "EMS",
-     *             "uid": "04A2B3C4D5E6F7",
-     *             "type": "RFID",
-     *             "contract_id": "DE-EMS-C12345678-X",
-     *             "issuer": "Example eMSP GmbH",
-     *             "valid": true,
-     *             "whitelist": "ALLOWED",
-     *             "last_updated": "2026-09-30T10:00:00Z"
-     *         },
-     *         location_id: "LOC-AMS-1",
-     *         evse_uid: "EVSE-AMS-1-1"
+     *         body: {
+     *             token: {
+     *                 "country_code": "DE",
+     *                 "party_id": "EMS",
+     *                 "uid": "04A2B3C4D5E6F7",
+     *                 "type": "RFID",
+     *                 "contract_id": "DE-EMS-C12345678-X",
+     *                 "issuer": "Example eMSP GmbH",
+     *                 "valid": true,
+     *                 "whitelist": "ALLOWED",
+     *                 "last_updated": "2026-09-30T10:00:00Z"
+     *             },
+     *             location_id: "LOC-AMS-1",
+     *             evse_uid: "EVSE-AMS-1-1"
+     *         }
      *     })
      */
     public sendCommand(
-        request: Evcloud.ocpi.CommandSendRequest,
+        request: Evcloud.ocpi.SendCommandEmspRequest,
         requestOptions?: EmspClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.CommandSendResponse> {
         return core.HttpResponsePromise.fromPromise(this.__sendCommand(request, requestOptions));
     }
 
     private async __sendCommand(
-        request: Evcloud.ocpi.CommandSendRequest,
+        request: Evcloud.ocpi.SendCommandEmspRequest,
         requestOptions?: EmspClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.CommandSendResponse>> {
         const {
@@ -329,7 +304,7 @@ export class EmspClient {
             partner_id: partnerId,
             to_country_code: toCountryCode,
             to_party_id: toPartyId,
-            ..._body
+            body: _body,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -377,35 +352,20 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -514,35 +474,20 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -647,35 +592,20 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -791,35 +721,20 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -921,35 +836,20 @@ export class EmspClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

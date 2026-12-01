@@ -13,6 +13,7 @@ The EvCloud TypeScript library provides convenient access to the EvCloud APIs fr
 - [Environments](#environments)
 - [Request and Response Types](#request-and-response-types)
 - [Exception Handling](#exception-handling)
+- [Streaming Response](#streaming-response)
 - [Pagination](#pagination)
 - [Advanced](#advanced)
   - [Subpackage Exports](#subpackage-exports)
@@ -45,11 +46,20 @@ Instantiate and use the client with the following:
 import { EvcloudClient } from "evcloud";
 
 const client = new EvcloudClient({ token: "YOUR_TOKEN" });
-await client.cpo.authProviders.create({
-    provider_slug: "hubject",
-    name: "Hubject (lab)",
-    kind: "roaming",
-    realtime_url: "https://partner.example/realtime"
+await client.booking.locations.create({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_location_id: "BLOC-AMS-01",
+    location_id: "LOC-AMS-01",
+    tariff_ids: ["TARIFF-AC-STD"],
+    booking_terms: {
+        early_start: 10
+    },
+    calendars: [{
+            begin_from: "2026-10-01T00:00:00Z"
+        }],
+    role: "CPO",
+    country_code: "NL",
+    party_id: "OCP"
 });
 ```
 
@@ -73,7 +83,7 @@ following namespace:
 ```typescript
 import { Evcloud } from "evcloud";
 
-const request: Evcloud.ListAuthProvidersRequest = {
+const request: Evcloud.ListLocationsRequest = {
     ...
 };
 ```
@@ -87,7 +97,7 @@ will be thrown.
 import { EvcloudError } from "evcloud";
 
 try {
-    await client.cpo.authProviders.create(...);
+    await client.booking.locations.create(...);
 } catch (err) {
     if (err instanceof EvcloudError) {
         console.log(err.statusCode);
@@ -95,6 +105,21 @@ try {
         console.log(err.body);
         console.log(err.rawResponse);
     }
+}
+```
+
+## Streaming Response
+
+Some endpoints return streaming responses instead of returning the full response at once.
+The SDK uses async iterators, so you can consume the responses using a `for await...of` loop.
+
+```typescript
+import { EvcloudClient } from "evcloud";
+
+const client = new EvcloudClient({ token: "YOUR_TOKEN" });
+const response = await client.cpo.chargePoints.streamEvents();
+for await (const item of response) {
+    console.log(item);
 }
 ```
 
@@ -106,8 +131,8 @@ List endpoints are paginated. The SDK provides an iterator so that you can simpl
 import { EvcloudClient } from "evcloud";
 
 const client = new EvcloudClient({ token: "YOUR_TOKEN" });
-const pageableResponse = await client.cpo.authProviders.list({
-    offset: 0,
+const pageableResponse = await client.booking.locations.list({
+    location_id: "LOC-AMS-01",
     limit: 50
 });
 for await (const item of pageableResponse) {
@@ -115,8 +140,8 @@ for await (const item of pageableResponse) {
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.cpo.authProviders.list({
-    offset: 0,
+let page = await client.booking.locations.list({
+    location_id: "LOC-AMS-01",
     limit: 50
 });
 while (page.hasNextPage()) {
@@ -153,7 +178,7 @@ const client = new EvcloudClient({
     }
 });
 
-const response = await client.cpo.authProviders.create(..., {
+const response = await client.booking.locations.create(..., {
     headers: {
         'X-Custom-Header': 'custom value'
     }
@@ -165,7 +190,7 @@ const response = await client.cpo.authProviders.create(..., {
 If you would like to send additional query string parameters as part of the request, use the `queryParams` request option.
 
 ```typescript
-const response = await client.cpo.authProviders.create(..., {
+const response = await client.booking.locations.create(..., {
     queryParams: {
         'customQueryParamKey': 'custom query param value'
     }
@@ -195,7 +220,7 @@ Which status codes are retried depends on the `retryStatusCodes` generator confi
 Use the `maxRetries` request option to configure this behavior.
 
 ```typescript
-const response = await client.cpo.authProviders.create(..., {
+const response = await client.booking.locations.create(..., {
     maxRetries: 0 // override maxRetries at the request level
 });
 ```
@@ -205,7 +230,7 @@ const response = await client.cpo.authProviders.create(..., {
 The SDK defaults to a 60 second timeout. Use the `timeoutInSeconds` option to configure this behavior.
 
 ```typescript
-const response = await client.cpo.authProviders.create(..., {
+const response = await client.booking.locations.create(..., {
     timeoutInSeconds: 30 // override timeout to 30s
 });
 ```
@@ -216,7 +241,7 @@ The SDK allows users to abort requests at any point by passing in an abort signa
 
 ```typescript
 const controller = new AbortController();
-const response = await client.cpo.authProviders.create(..., {
+const response = await client.booking.locations.create(..., {
     abortSignal: controller.signal
 });
 controller.abort(); // aborts the request
@@ -228,7 +253,7 @@ The SDK provides access to raw response data, including headers, through the `.w
 The `.withRawResponse()` method returns a promise that results to an object with a `data` and a `rawResponse` property.
 
 ```typescript
-const { data, rawResponse } = await client.cpo.authProviders.create(...).withRawResponse();
+const { data, rawResponse } = await client.booking.locations.create(...).withRawResponse();
 
 console.log(data);
 console.log(rawResponse.headers['X-My-Header']);

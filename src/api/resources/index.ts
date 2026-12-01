@@ -1,3 +1,4 @@
+export * as booking from "./booking/index.js";
 export * as cpo from "./cpo/index.js";
 export * as emsp from "./emsp/index.js";
 export * as energy from "./energy/index.js";

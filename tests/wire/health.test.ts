@@ -45,7 +45,7 @@ describe("HealthClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { status: "ok", missing: ["missing", "missing"] };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/health/ready").respondWith().statusCode(503).jsonBody(rawResponseBody).build();
 

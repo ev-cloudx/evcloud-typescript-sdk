@@ -54,7 +54,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -92,7 +92,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -111,7 +111,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -130,7 +130,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -142,6 +142,185 @@ describe("ChargerPointsClient", () => {
 
         await expect(async () => {
             return await client.proxy.chargerPoints.list();
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("bulk_update (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["CP-AMS-001"], enabled: false };
+        const rawResponseBody = {
+            updated: 1,
+            items: [{ id: "2d4f6a8c-1e3b-4d5f-8a7c-9e1b3d5f7a9c", charge_point_id: "CP-AMS-001" }],
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.chargerPoints.bulkUpdate({
+            charge_point_ids: ["CP-AMS-001"],
+            enabled: false,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("bulk_update (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("bulk_update (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("bulk_update (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("bulk_update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("bulk_update (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("bulk_update (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("bulk_update (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_ids: ["charge_point_ids", "charge_point_ids"] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/charger-points")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.bulkUpdate({
+                charge_point_ids: ["charge_point_ids", "charge_point_ids"],
+            });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
 
@@ -188,7 +367,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -209,7 +388,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -251,7 +430,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -272,7 +451,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -293,7 +472,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -355,7 +534,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -399,7 +578,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -421,7 +600,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -465,7 +644,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -487,7 +666,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -509,7 +688,7 @@ describe("ChargerPointsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

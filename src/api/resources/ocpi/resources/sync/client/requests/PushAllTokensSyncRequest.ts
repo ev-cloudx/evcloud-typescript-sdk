@@ -14,4 +14,6 @@ export interface PushAllTokensSyncRequest {
     version: Evcloud.ocpi.PushAllTokensSyncRequestVersion;
     /** Roaming partner to talk to: the ``roaming_partner_id`` from ``GET /ocpi/partners``, not its ``id``. */
     partner_id: number;
+    /** Run the push as a durable job that resumes after a restart: answers 202 with the job (poll GET /ocpi/sync/pull-jobs/{job_id}; per-token failures at GET /ocpi/sync/push-jobs/{job_id}/failures). One run per partner at a time: another answers 409 with the running ``job_id``. While the gateway has no durable runtime the push runs in place, as without it. */
+    background?: boolean;
 }

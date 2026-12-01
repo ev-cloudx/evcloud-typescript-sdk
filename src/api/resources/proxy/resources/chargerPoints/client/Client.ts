@@ -96,10 +96,7 @@ export class ChargerPointsClient {
                 if (_response.error.reason === "status-code") {
                     switch (_response.error.statusCode) {
                         case 401:
-                            throw new Evcloud.UnauthorizedError(
-                                _response.error.body as Evcloud.HttpErrorResponse,
-                                _response.rawResponse,
-                            );
+                            throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                         case 422:
                             throw new Evcloud.UnprocessableEntityError(
                                 _response.error.body as Evcloud.HttpValidationError,
@@ -107,17 +104,14 @@ export class ChargerPointsClient {
                             );
                         case 429:
                             throw new Evcloud.TooManyRequestsError(
-                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         case 502:
-                            throw new Evcloud.BadGatewayError(
-                                _response.error.body as Evcloud.HttpErrorResponse,
-                                _response.rawResponse,
-                            );
+                            throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                         case 504:
                             throw new Evcloud.GatewayTimeoutError(
-                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         default:
@@ -143,6 +137,102 @@ export class ChargerPointsClient {
                 return list(core.setObjectProperty(request, "offset", response?.next_offset));
             },
         });
+    }
+
+    /**
+     * Admin only. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
+     *
+     * @param {Evcloud.proxy.ChargerBulkUpdate} request
+     * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.proxy.chargerPoints.bulkUpdate({
+     *         charge_point_ids: ["CP-AMS-001"],
+     *         enabled: false
+     *     })
+     */
+    public bulkUpdate(
+        request: Evcloud.proxy.ChargerBulkUpdate,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.ChargerBulkOut> {
+        return core.HttpResponsePromise.fromPromise(this.__bulkUpdate(request, requestOptions));
+    }
+
+    private async __bulkUpdate(
+        request: Evcloud.proxy.ChargerBulkUpdate,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.ChargerBulkOut>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                "proxy/charger-points",
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.ChargerBulkOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/proxy/charger-points");
     }
 
     /**
@@ -206,35 +296,20 @@ export class ChargerPointsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -319,45 +394,27 @@ export class ChargerPointsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Evcloud.ForbiddenError(
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
-                    throw new Evcloud.ConflictError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

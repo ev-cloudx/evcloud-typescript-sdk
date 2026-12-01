@@ -9,6 +9,8 @@ import { ConnectorsClient } from "../resources/connectors/client/Client.js";
 import { EvsesClient } from "../resources/evses/client/Client.js";
 import { HealthClient } from "../resources/health/client/Client.js";
 import { LocationsClient } from "../resources/locations/client/Client.js";
+import { OcpiChargingProfilesClient } from "../resources/ocpiChargingProfiles/client/Client.js";
+import { PushNotesClient } from "../resources/pushNotes/client/Client.js";
 import { SessionsClient } from "../resources/sessions/client/Client.js";
 import { TariffsClient } from "../resources/tariffs/client/Client.js";
 import { TokensClient } from "../resources/tokens/client/Client.js";
@@ -26,6 +28,8 @@ export class CpoClient {
     protected _evses: EvsesClient | undefined;
     protected _health: HealthClient | undefined;
     protected _locations: LocationsClient | undefined;
+    protected _ocpiChargingProfiles: OcpiChargingProfilesClient | undefined;
+    protected _pushNotes: PushNotesClient | undefined;
     protected _sessions: SessionsClient | undefined;
     protected _tariffs: TariffsClient | undefined;
     protected _tokens: TokensClient | undefined;
@@ -60,6 +64,14 @@ export class CpoClient {
 
     public get locations(): LocationsClient {
         return (this._locations ??= new LocationsClient(this._options));
+    }
+
+    public get ocpiChargingProfiles(): OcpiChargingProfilesClient {
+        return (this._ocpiChargingProfiles ??= new OcpiChargingProfilesClient(this._options));
+    }
+
+    public get pushNotes(): PushNotesClient {
+        return (this._pushNotes ??= new PushNotesClient(this._options));
     }
 
     public get sessions(): SessionsClient {

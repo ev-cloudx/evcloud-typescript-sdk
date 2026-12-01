@@ -169,6 +169,1147 @@ await client.health.ready();
 </dl>
 </details>
 
+## Booking Locations
+<details><summary><code>client.booking.locations.<a href="/src/api/resources/booking/resources/locations/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.BookingLocationOut, Evcloud.BookingLocationPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Your bookable sites, lowest id first, optionally filtered by location, party, role or origin. Pass ``pagination.end_cursor`` as ``after`` to read the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.booking.locations.list({
+    location_id: "LOC-AMS-01",
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.booking.locations.list({
+    location_id: "LOC-AMS-01",
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.ListLocationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LocationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.locations.<a href="/src/api/resources/booking/resources/locations/client/Client.ts">create</a>({ ...params }) -> Evcloud.BookingLocationOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Opens an OCPI location for reservations. Country code and party id are stored in upper case. Retrying with the same ``Idempotency-Key`` returns the first result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.locations.create({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_location_id: "BLOC-AMS-01",
+    location_id: "LOC-AMS-01",
+    tariff_ids: ["TARIFF-AC-STD"],
+    booking_terms: {
+        early_start: 10
+    },
+    calendars: [{
+            begin_from: "2026-10-01T00:00:00Z"
+        }],
+    role: "CPO",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.BookingLocationCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LocationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.locations.<a href="/src/api/resources/booking/resources/locations/client/Client.ts">get</a>({ ...params }) -> Evcloud.BookingLocationOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One bookable site, addressed by its id and the party that owns it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.locations.get({
+    booking_location_id: "BLOC-AMS-01",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.GetLocationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LocationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.locations.<a href="/src/api/resources/booking/resources/locations/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stops the site taking reservations. The site no longer appears in lists or reads.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.locations.delete({
+    booking_location_id: "BLOC-AMS-01",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.DeleteLocationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LocationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.locations.<a href="/src/api/resources/booking/resources/locations/client/Client.ts">update</a>({ ...params }) -> Evcloud.BookingLocationOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields you send. Null clears optional objects and lists; ``location_id``, ``role``, ``origin``, ``ocpi_version`` and ``last_updated`` cannot be null.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.locations.update({
+    booking_location_id: "BLOC-AMS-01",
+    country_code: "NL",
+    party_id: "OCP",
+    booking_terms: {
+        early_start: 15
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.BookingLocationUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LocationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Booking Bookings
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.BookingOut, Evcloud.BookingPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Your reservations, lowest id first, optionally filtered by location, party, role, origin or status. Pass ``pagination.end_cursor`` as ``after`` to read the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.booking.bookings.list({
+    location_id: "LOC-AMS-01",
+    reservation_status: "PENDING",
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.booking.bookings.list({
+    location_id: "LOC-AMS-01",
+    reservation_status: "PENDING",
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.ListBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">create</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Records a reservation request as PENDING; reserve or reject it next. Retrying with the same ``Idempotency-Key`` returns the first result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.create({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    request_id: "REQ-2026-10-03-0001",
+    location_id: "LOC-AMS-01",
+    booking_tokens: [{
+            uid: "04A2B3C4D5E6F7",
+            type: "RFID",
+            contract_id: "NL-OCP-C12345678-X"
+        }],
+    tariff_ids: ["TARIFF-AC-STD"],
+    period: {
+        start_date_time: "2026-10-03T12:00:00Z",
+        end_date_time: "2026-10-03T13:00:00Z"
+    },
+    access_information: [{
+            text: "Barrier opens with your charge card."
+        }],
+    authorization_reference: "AUTH-7f3c9a",
+    booking_terms: {
+        early_start: 10
+    },
+    booking_requests: [{
+            request_id: "REQ-2026-10-03-0001"
+        }],
+    last_updated: "2026-10-03T10:00:00Z",
+    role: "CPO",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.BookingCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">get</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One reservation, addressed by its id and the party that owns it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.get({
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.GetBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">update</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields you send; the status changes only through the status actions. Null clears optional objects and lists; required fields cannot be null.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.update({
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP",
+    period: {
+        start_date_time: "2026-10-03T12:00:00Z",
+        end_date_time: "2026-10-03T13:05:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.BookingUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">cancel</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Moves a PENDING or RESERVED reservation to CANCELED. The body is optional: send an OCPI ``canceled`` object to record why.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.cancel({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.CancelBooking` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">fail</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Moves a PENDING or RESERVED reservation to FAILED, e.g. when the charger could not hold the slot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.fail({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.FailBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">fulfill</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Moves a RESERVED reservation to FULFILLED once the driver used it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.fulfill({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.FulfillBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">noShow</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Moves a RESERVED reservation to NO_SHOW when the driver did not arrive.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.noShow({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.NoShowBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">reject</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Declines a PENDING reservation request: it moves to REJECTED.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.reject({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.RejectBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.booking.bookings.<a href="/src/api/resources/booking/resources/bookings/client/Client.ts">reserve</a>({ ...params }) -> Evcloud.BookingOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Accepts a PENDING reservation request: it moves to RESERVED.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.bookings.reserve({
+    "Idempotency-Key": "7d3f2a9e-5b1c-4e8a-9f0d-2c6b8e1a4f70",
+    booking_id: "BOOK-2026-10-03-0001",
+    country_code: "NL",
+    party_id: "OCP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.booking.ReserveBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Booking Health
+<details><summary><code>client.booking.health.<a href="/src/api/resources/booking/resources/health/client/Client.ts">get</a>() -> Evcloud.HealthOk</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns ``{"status": "ok"}`` when the booking service is up.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.booking.health.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `HealthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Cpo AuthProviders
 <details><summary><code>client.cpo.authProviders.<a href="/src/api/resources/cpo/resources/authProviders/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.AuthProviderOut, Evcloud.AuthProviderPage&gt;</code></summary>
 <dl>
@@ -761,6 +1902,76 @@ await client.cpo.chargePoints.create({
 </dl>
 </details>
 
+<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;string&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Server-Sent Events: every EVSE status and connector change of your workspace, as it is committed. Changes only: open the stream first, then read the current state from the list routes, and drop a listed object older (``last_updated``) than an event already received.
+
+Filters narrow the stream and combine: ``location_id`` (one Location), ``location_id`` + ``evse_uid`` (one EVSE; a uid is unique within its Location only, so ``evse_uid`` alone is 422), ``charge_point_id`` (the EVSEs placed on that charge point when the stream opens; 404 when it is not in your workspace).
+
+Frames: ``retry: 3000`` first; then ``event: evse_status`` or ``event: connector``, ``id: <CloudEvent id>`` and ``data: <CloudEvent JSON>`` (an OCPI 2.3.0 EVSE or Connector in ``data``). ``event: resync`` means events may have been missed: reload the state. A ``: ping`` comment comes after 15 s without a frame. The server may end the stream: reconnect. Live events switched off, the event bus down or the stream cap reached answer 502: retry later, or poll the list routes. 503 (with ``Retry-After``) when this server already relays its maximum of open streams.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const response = await client.cpo.chargePoints.streamEvents();
+for await (const item of response) {
+    console.log(item);
+}
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.StreamEventsChargePointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargePointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">get</a>({ ...params }) -> Evcloud.ChargePointOut</code></summary>
 <dl>
 <dd>
@@ -1017,6 +2228,75 @@ await client.cpo.chargePoints.save({
 <dd>
 
 **request:** `Evcloud.cpo.SaveChargePointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargePointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">issueStationCertificate</a>({ ...params }) -> Evcloud.StationCertificateOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.chargePoints.issueStationCertificate({
+    charge_point_id: "CP-AMS-001",
+    body: {
+        ocpp_version: "ocpp1.6",
+        days: 30
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.IssueStationCertificateChargePointsRequest` 
     
 </dd>
 </dl>
@@ -2586,6 +3866,280 @@ await client.cpo.locations.update({
 </dl>
 </details>
 
+## Cpo OcpiChargingProfiles
+<details><summary><code>client.cpo.ocpiChargingProfiles.<a href="/src/api/resources/cpo/resources/ocpiChargingProfiles/client/Client.ts">getActive</a>({ ...params }) -> Evcloud.OcpiCommandResponseOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.ocpiChargingProfiles.getActive({
+    ocpi_version: "v221",
+    session_id: "12345",
+    duration: 3600
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.GetActiveOcpiChargingProfilesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OcpiChargingProfilesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.ocpiChargingProfiles.<a href="/src/api/resources/cpo/resources/ocpiChargingProfiles/client/Client.ts">set</a>({ ...params }) -> Evcloud.OcpiCommandResponseOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.ocpiChargingProfiles.set({
+    ocpi_version: "v221",
+    session_id: "12345",
+    charging_profile: {
+        charging_rate_unit: "W",
+        start_date_time: "2026-09-16T18:00:00Z",
+        charging_profile_period: [{
+                start_period: 0,
+                limit: 11000
+            }]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.SetOcpiChargingProfile` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OcpiChargingProfilesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.ocpiChargingProfiles.<a href="/src/api/resources/cpo/resources/ocpiChargingProfiles/client/Client.ts">clear</a>({ ...params }) -> Evcloud.OcpiCommandResponseOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.ocpiChargingProfiles.clear({
+    ocpi_version: "v221",
+    session_id: "12345"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.ClearOcpiChargingProfilesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OcpiChargingProfilesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Cpo PushNotes
+<details><summary><code>client.cpo.pushNotes.<a href="/src/api/resources/cpo/resources/pushNotes/client/Client.ts">resend</a>({ ...params }) -> Evcloud.PushNoteResentOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.pushNotes.resend({
+    note_id: "topic-sessions-4821"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.ResendPushNotesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PushNotesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Cpo Sessions
 <details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.SessionOut, Evcloud.SessionPage&gt;</code></summary>
 <dl>
@@ -2655,6 +4209,74 @@ const response = page.response;
 <dd>
 
 **request:** `Evcloud.cpo.ListSessionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SessionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;string&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Server-Sent Events: every Session change of your workspace, as it is committed. ``location_id``, ``charge_point_id`` and ``session_id`` narrow it together (404 when ``charge_point_id`` is not a charger of your workspace). Changes only: open the stream first, then read the current state from the list routes.
+
+Frames: ``retry: 3000`` first; then one frame per change (``event``, ``id``, ``data``), ``event: resync`` when events may have been missed (reload the state), and a ``: ping`` comment after 15 s without a frame. The server may end the stream: reconnect. Live events switched off, the event bus down or the stream cap reached answer 502: retry later, or poll the list routes. 503 (with ``Retry-After``) when this server already relays its maximum of open streams.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const response = await client.cpo.sessions.streamEvents();
+for await (const item of response) {
+    console.log(item);
+}
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.StreamEventsSessionsRequest` 
     
 </dd>
 </dl>
@@ -5378,6 +7000,73 @@ await client.emsp.networks.deleteRule({
 </dl>
 </details>
 
+<details><summary><code>client.emsp.networks.<a href="/src/api/resources/emsp/resources/networks/client/Client.ts">updateRule</a>({ ...params }) -> Evcloud.NetworkRuleOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Only the fields sent change. ``effective_until`` must be later than ``effective_from``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.networks.updateRule({
+    network_id: 21,
+    rule_id: 5,
+    effective_until: "2027-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.NetworkRuleUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `NetworksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Emsp Evses
 <details><summary><code>client.emsp.evses.<a href="/src/api/resources/emsp/resources/evses/client/Client.ts">status</a>({ ...params }) -> Evcloud.EvseStatusOut</code></summary>
 <dl>
@@ -5659,6 +7348,697 @@ await client.emsp.tariffs.estimate({
 <dd>
 
 **requestOptions:** `TariffsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Emsp Commands
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.CommandOut, Evcloud.CommandPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Commands you sent, newest first, filtered by type, status, route or time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.emsp.commands.list({
+    limit: 50,
+    authorization_reference: "EZP-AUTH-0001"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.emsp.commands.list({
+    limit: 50,
+    authorization_reference: "EZP-AUTH-0001"
+});
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListCommandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">get</a>({ ...params }) -> Evcloud.CommandOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One command: its status, the CPO's first answer and the charger's final result. Poll it after sending a command.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.get({
+    command_id: "9b2e4c1a-7d3f-4e8b-a1c5-2f6d8e0b4a73"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetCommandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">startSession</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts charging for a driver's token at a location, on your own charger or a roaming CPO's. Send country_code and party_id when two parties use the location id. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.startSession({
+    "Idempotency-Key": "start-DRIVER-1-0930",
+    token: {
+        uid: "DRIVER-1",
+        type: "APP_USER"
+    },
+    location_id: "LOC-AMS-001",
+    evse_uid: "EVSE-AMS-001-1",
+    connector_id: "1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.StartSessionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">stopSession</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stops a running session of one of your drivers. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.stopSession({
+    session_id: "SESS-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.StopSessionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">reserveNow</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Holds an EVSE (or any EVSE of the location) for a driver's token until expiry_date. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.reserveNow({
+    token: {
+        uid: "DRIVER-1",
+        type: "APP_USER"
+    },
+    expiry_date: "2026-09-30T10:15:00Z",
+    reservation_id: "RES-1",
+    location_id: "LOC-AMS-001",
+    evse_uid: "EVSE-AMS-001-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ReserveNowRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">cancelReservation</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Releases a reservation you made with reserve_now. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.cancelReservation({
+    reservation_id: "RES-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.CancelReservationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">unlockConnector</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Releases a stuck cable from a connector. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.unlockConnector({
+    location_id: "LOC-AMS-001",
+    evse_uid: "EVSE-AMS-001-1",
+    connector_id: "1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.UnlockConnectorRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">getChargingProfile</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Asks the charger for the schedule it applies to the session over the next duration seconds; the schedule arrives in the command's result. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.getChargingProfile({
+    session_id: "SESS-1",
+    duration: 3600
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetChargingProfileCommandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">setChargingProfile</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Limits the power or current of a running session over time. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.setChargingProfile({
+    session_id: "SESS-1",
+    charging_profile: {
+        charging_rate_unit: "W",
+        charging_profile_period: [{
+                start_period: 0,
+                limit: 11000
+            }]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.SetChargingProfileRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.commands.<a href="/src/api/resources/emsp/resources/commands/client/Client.ts">clearChargingProfile</a>({ ...params }) -> Evcloud.CommandAccepted</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes the charging profile you set, so the session charges freely again. Answers 202 with the command_id; poll emsp_commands_get for the result.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.commands.clearChargingProfile({
+    session_id: "SESS-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ClearChargingProfileCommandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -6100,6 +8480,73 @@ await client.emsp.tokens.provision({
 <dd>
 
 **request:** `Evcloud.emsp.ProvisionTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">resync</a>({ ...params }) -> Evcloud.EmspTokenResyncOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.resync({
+    body: {
+        objects: ["tokens"]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ResyncTokensRequest` 
     
 </dd>
 </dl>
@@ -9223,19 +11670,21 @@ await client.ocpi.emsp.sendCommand({
     version: "221",
     command: "START_SESSION",
     partner_id: 7,
-    token: {
-        "country_code": "DE",
-        "party_id": "EMS",
-        "uid": "04A2B3C4D5E6F7",
-        "type": "RFID",
-        "contract_id": "DE-EMS-C12345678-X",
-        "issuer": "Example eMSP GmbH",
-        "valid": true,
-        "whitelist": "ALLOWED",
-        "last_updated": "2026-09-30T10:00:00Z"
-    },
-    location_id: "LOC-AMS-1",
-    evse_uid: "EVSE-AMS-1-1"
+    body: {
+        token: {
+            "country_code": "DE",
+            "party_id": "EMS",
+            "uid": "04A2B3C4D5E6F7",
+            "type": "RFID",
+            "contract_id": "DE-EMS-C12345678-X",
+            "issuer": "Example eMSP GmbH",
+            "valid": true,
+            "whitelist": "ALLOWED",
+            "last_updated": "2026-09-30T10:00:00Z"
+        },
+        location_id: "LOC-AMS-1",
+        evse_uid: "EVSE-AMS-1-1"
+    }
 });
 
 ```
@@ -9252,7 +11701,7 @@ await client.ocpi.emsp.sendCommand({
 <dl>
 <dd>
 
-**request:** `Evcloud.ocpi.CommandSendRequest` 
+**request:** `Evcloud.ocpi.SendCommandEmspRequest` 
     
 </dd>
 </dl>
@@ -9903,7 +12352,7 @@ await client.ocpi.sync.pushToken({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushAllTokens</a>({ ...params }) -> Evcloud.SyncPushAllResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushAllTokens</a>({ ...params }) -> Evcloud.SyncPushAllAnswer</code></summary>
 <dl>
 <dd>
 
@@ -9969,7 +12418,7 @@ await client.ocpi.sync.pushAllTokens({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullTokens</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullTokens</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10037,7 +12486,7 @@ await client.ocpi.sync.pullTokens({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullLocations</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullLocations</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10105,7 +12554,7 @@ await client.ocpi.sync.pullLocations({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullSessions</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullSessions</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10173,7 +12622,7 @@ await client.ocpi.sync.pullSessions({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullCdrs</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullCdrs</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10241,7 +12690,7 @@ await client.ocpi.sync.pullCdrs({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullTariffs</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullTariffs</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10309,7 +12758,7 @@ await client.ocpi.sync.pullTariffs({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullHubClientInfoAsEmsp</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullHubClientInfoAsEmsp</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10375,7 +12824,7 @@ await client.ocpi.sync.pullHubClientInfoAsEmsp({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullHubClientInfoAsCpo</a>({ ...params }) -> Evcloud.SyncPullResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullHubClientInfoAsCpo</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
 <dl>
 <dd>
 
@@ -10430,6 +12879,4118 @@ await client.ocpi.sync.pullHubClientInfoAsCpo({
 <dd>
 
 **requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushCommand</a>({ ...params }) -> Evcloud.CommandSendResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends one command (START_SESSION, STOP_SESSION, RESERVE_NOW, ...) to a partner CPO and stores a tracking row, so the CPO's asynchronous CommandResult is matched to this request. Returns the CPO's immediate CommandResponse. The result URL is always the gateway's own; clients cannot set ``response_url``. 404 when ``partner_id`` is not an active CPO of this workspace at this version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pushCommand({
+    version: "221",
+    partner_id: 7,
+    command_type: "START_SESSION",
+    payload: {
+        token: {
+            "country_code": "DE",
+            "party_id": "EMS",
+            "uid": "04A2B3C4D5E6F7",
+            "type": "RFID",
+            "contract_id": "DE-EMS-C12345678-X",
+            "issuer": "Example eMSP GmbH",
+            "valid": true,
+            "whitelist": "ALLOWED",
+            "last_updated": "2026-09-30T10:00:00Z"
+        },
+        location_id: "LOC-AMS-1",
+        evse_uid: "EVSE-AMS-1-1"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncCommandPushRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushChargingProfile</a>({ ...params }) -> Evcloud.ChargingProfileResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a ChargingProfiles SET, GET_ACTIVE or CLEAR for a session to a partner CPO and returns its immediate answer. The CPO's asynchronous result goes to the gateway's own URL; clients cannot set it. OCPI 2.2.1 and 2.3.0 only. 404 when ``partner_id`` is not an eligible CPO.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pushChargingProfile({
+    version: "221",
+    partner_id: 7,
+    operation: "GET_ACTIVE",
+    session_id: "SES-20260930-0001",
+    duration: 3600
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncChargingProfilePushRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushHubClientInfo</a>({ ...params }) -> Evcloud.HubClientInfoPushResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends the current ClientInfo of one party registered on our Hub to every other connected party. Each recipient gets its own result; an ineligible one is ``SKIPPED``. 404 when the party is not registered on the Hub at this version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pushHubClientInfo({
+    version: "221",
+    country_code: "NL",
+    party_id: "TNM",
+    role: "EMSP"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.HubClientInfoPushRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">checkLocation</a>({ ...params }) -> Evcloud.SyncCheckResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches one of our locations (or an EVSE / connector of it) from a partner eMSP. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.checkLocation({
+    version: "221",
+    partner_id: 7,
+    location_id: "LOC-AMS-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CheckLocationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">checkSession</a>({ ...params }) -> Evcloud.SyncCheckResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches one of our sessions from a partner eMSP. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.checkSession({
+    version: "221",
+    partner_id: 7,
+    session_id: "SES-20260930-0001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CheckSessionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">checkCdr</a>({ ...params }) -> Evcloud.SyncCheckResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches one of our CDRs from a partner eMSP. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.checkCdr({
+    version: "221",
+    partner_id: 7,
+    cdr_id: "CDR-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CheckCdrRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">checkTokenAsCpo</a>({ ...params }) -> Evcloud.SyncCheckResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches one token by uid from a partner eMSP's Tokens sender. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.checkTokenAsCpo({
+    version: "221",
+    body: {
+        partner_id: 7,
+        token_uid: "04A2B3C4D5E6F7",
+        type: "RFID"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CheckTokenAsCpoSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">checkTokenAsEmsp</a>({ ...params }) -> Evcloud.SyncCheckResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches one token by uid from a partner CPO's Tokens receiver. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.checkTokenAsEmsp({
+    version: "221",
+    body: {
+        partner_id: 7,
+        token_uid: "04A2B3C4D5E6F7",
+        type: "RFID"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CheckTokenAsEmspSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullTerminals</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches Terminals from a partner PTP's Payments Sender, page by page. Results are stored in the OCPI store. Pulls are incremental from the last sync; set ``full_replace=true`` for a full resync (``date_from`` is then ignored). ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pullTerminals({
+    version: "230",
+    partner_id: 7,
+    date_from: "2026-09-29T00:00:00Z",
+    limit: 100
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PullTerminalsSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullFinancialAdvice</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches FinancialAdviceConfirmations from a partner PTP, page by page. Results are stored in the OCPI store. Pulls are incremental from the last sync; set ``full_replace=true`` for a full resync (``date_from`` is then ignored). ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pullFinancialAdvice({
+    version: "230",
+    partner_id: 7,
+    date_from: "2026-09-29T00:00:00Z",
+    limit: 100
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PullFinancialAdviceSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pullJobStatus</a>({ ...params }) -> Evcloud.SyncJobResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Poll the job a background pull answered with. 404 for an unknown job or one of another workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pullJobStatus({
+    job_id: "pull-3f1c9e8a"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PullJobStatusSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushJobFailures</a>({ ...params }) -> Evcloud.PushJobFailuresResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the objects a durable bulk token push did not deliver, ordered by object id. ``final`` tells a refusal the job did not retry from one still failing after its last retry pass. Pass ``next_after`` back as ``after`` for the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.pushJobFailures({
+    job_id: "pull-3f1c9e8a",
+    limit: 100
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PushJobFailuresSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">deliveryStatus</a>({ ...params }) -> Evcloud.DeliveryStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+``PENDING`` until a partner's push workflow ends, then its final state. 404 for an unknown delivery or one of another workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.sync.deliveryStatus({
+    delivery_id: "push:22222222-2222-2222-2222-222222222222:locations:LOC-AMS-1:7:1762848000000"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeliveryStatusSyncRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Payments
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">listTerminals</a>({ ...params }) -> Evcloud.CpmsCpoTerminalListOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reads one page of Terminals from the partner PTP (Payments Sender).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.listTerminals({
+    version: "230",
+    partner_id: 7,
+    date_from: "2026-09-29T00:00:00Z",
+    limit: 100
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ListTerminalsPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">upsertTerminal</a>({ ...params }) -> Evcloud.CpmsCpoTerminalWriteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a Terminal for this CPO, replacing any with the same ``terminal_id``. Nothing is sent to a partner: the CPO is the Payments Receiver.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.upsertTerminal({
+    version: "230",
+    body: {
+        "terminal_id": "TERM-001",
+        "customer_reference": "OMV",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.UpsertTerminalPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">activateTerminal</a>({ ...params }) -> Evcloud.CpmsCpoTerminalActivateOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Asks the partner PTP (Payments Sender) to activate a Terminal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.activateTerminal({
+    version: "230",
+    partner_id: 7,
+    body: {
+        "reference": "Term-SerialNumber",
+        "location_ids": [
+            "LOC-AMS-1"
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ActivateTerminalPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">getTerminal</a>({ ...params }) -> Evcloud.CpmsCpoTerminalFetchOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reads one Terminal from the partner PTP (Payments Sender).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.getTerminal({
+    version: "230",
+    terminal_id: "TERM-001",
+    partner_id: 7
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetTerminalPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">replaceTerminal</a>({ ...params }) -> Evcloud.CpmsCpoTerminalPutOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends the full Terminal to the partner PTP (PUT). A ``terminal_id`` in the body must match the path.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.replaceTerminal({
+    version: "230",
+    terminal_id: "TERM-001",
+    partner_id: 7,
+    body: {
+        "customer_reference": "OMV",
+        "invoice_base_url": "https://invoices.example.com",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ReplaceTerminalPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">assignTerminalLocations</a>({ ...params }) -> Evcloud.CpmsCpoTerminalAssignmentWriteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends ``location_ids`` and/or ``evse_uids`` to the partner PTP (PATCH).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.assignTerminalLocations({
+    version: "230",
+    terminal_id: "TERM-001",
+    partner_id: 7,
+    body: {
+        "location_ids": [
+            "LOC-AMS-1",
+            "LOC-AMS-2"
+        ]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.AssignTerminalLocationsPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">deactivateTerminal</a>({ ...params }) -> Evcloud.CpmsCpoTerminalDeactivateOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Asks the partner PTP (Payments Sender) to deactivate a Terminal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.deactivateTerminal({
+    version: "230",
+    terminal_id: "TERM-001",
+    partner_id: 7
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeactivateTerminalPaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">listFinancialAdvice</a>({ ...params }) -> Evcloud.CpmsCpoFinancialAdviceListOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reads one page of FinancialAdviceConfirmations from the partner PTP.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.listFinancialAdvice({
+    version: "230",
+    partner_id: 7,
+    date_from: "2026-09-29T00:00:00Z",
+    limit: 100
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ListFinancialAdvicePaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">createFinancialAdvice</a>({ ...params }) -> Evcloud.CpmsCpoFinancialAdviceWriteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a FinancialAdviceConfirmation for this CPO. Its ``authorization_reference`` must match one of the CPO's sessions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.createFinancialAdvice({
+    version: "230",
+    body: {
+        "id": "FAC-001",
+        "authorization_reference": "AUTH-001",
+        "total_costs": {
+            "before_taxes": 10
+        },
+        "currency": "EUR",
+        "eft_data": [
+            "MERCHANT-REF-1234"
+        ],
+        "capture_status_code": "SUCCESS",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CreateFinancialAdvicePaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.payments.<a href="/src/api/resources/ocpi/resources/payments/client/Client.ts">getFinancialAdvice</a>({ ...params }) -> Evcloud.CpmsCpoFinancialAdviceFetchOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reads one FinancialAdviceConfirmation from the partner PTP.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.payments.getFinancialAdvice({
+    version: "230",
+    financial_advice_confirmation_id: "FAC-001",
+    partner_id: 7
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetFinancialAdvicePaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Ptp
+<details><summary><code>client.ocpi.ptp.<a href="/src/api/resources/ocpi/resources/ptp/client/Client.ts">upsertTerminal</a>({ ...params }) -> Evcloud.CpmsPtpTerminalWriteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+As the PTP: stores the Terminal for the CPO ``partner_id`` and POSTs it to that CPO's Payments Receiver.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.ptp.upsertTerminal({
+    version: "230",
+    partner_id: 7,
+    body: {
+        "terminal_id": "TERM-001",
+        "customer_reference": "OMV",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.UpsertTerminalPtpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PtpClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.ptp.<a href="/src/api/resources/ocpi/resources/ptp/client/Client.ts">patchTerminal</a>({ ...params }) -> Evcloud.CpmsPtpTerminalWriteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+As the PTP: changes some fields of a stored Terminal, then POSTs the full Terminal to the CPO (its Receiver has no PUT).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.ptp.patchTerminal({
+    version: "230",
+    terminal_id: "TERM-001",
+    partner_id: 7,
+    body: {
+        "city": "Amsterdam",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PatchTerminalPtpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PtpClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.ptp.<a href="/src/api/resources/ocpi/resources/ptp/client/Client.ts">createFinancialAdvice</a>({ ...params }) -> Evcloud.CpmsPtpFinancialAdviceWriteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+As the PTP: stores the FinancialAdviceConfirmation for the CPO ``partner_id`` and POSTs it to that CPO.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.ptp.createFinancialAdvice({
+    version: "230",
+    partner_id: 7,
+    body: {
+        "id": "FAC-001",
+        "authorization_reference": "AUTH-001",
+        "total_costs": {
+            "before_taxes": 10
+        },
+        "currency": "EUR",
+        "eft_data": [
+            "MERCHANT-REF-1234"
+        ],
+        "capture_status_code": "SUCCESS",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CreateFinancialAdvicePtpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PtpClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.ptp.<a href="/src/api/resources/ocpi/resources/ptp/client/Client.ts">sendCommand</a>({ ...params }) -> Evcloud.PtpCommandSendResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the CPO's immediate CommandResponse and a ``callback_suffix``. The async CommandResult is delivered to the OCPI gateway's own callback (clients cannot set ``response_url``); read it with the command-result route.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.ptp.sendCommand({
+    version: "230",
+    command: "START_SESSION",
+    partner_id: 7,
+    body: {
+        token: {
+            "country_code": "DE",
+            "party_id": "EMS",
+            "uid": "04A2B3C4D5E6F7",
+            "type": "RFID"
+        },
+        location_id: "LOC-AMS-1"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SendCommandPtpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PtpClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.ptp.<a href="/src/api/resources/ocpi/resources/ptp/client/Client.ts">getCommandResult</a>({ ...params }) -> Evcloud.EmspCommandResultOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+``result``, ``message`` and ``received_at`` are null while the CPO has not answered yet. 404 when no command was sent with that suffix.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.ptp.getCommandResult({
+    version: "230",
+    callback_suffix: "6f1c2a9e-3b7d-4c55-9a0e-2d8f1b7c4e10"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetCommandResultPtpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PtpClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Logs
+<details><summary><code>client.ocpi.logs.<a href="/src/api/resources/ocpi/resources/logs/client/Client.ts">list</a>({ ...params }) -> Evcloud.OcpiLogResponse[]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The audited OCPI HTTP exchanges with partners, newest first. Every filter is optional; ``role`` keeps the exchanges the workspace took part in as that role. Page with ``offset`` and ``limit``. Headers are not returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.logs.list({
+    module: "sessions",
+    http_status: 400,
+    limit: 50
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ListLogsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LogsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.logs.<a href="/src/api/resources/ocpi/resources/logs/client/Client.ts">get</a>({ ...params }) -> Evcloud.OcpiLogResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One audit row of the workspace; another workspace's row is a 404 too.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.logs.get({
+    log_id: "6f1c2f0e-2b6e-4a43-9f6a-0d1b7c9e4a10"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetLogsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LogsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Workspace
+<details><summary><code>client.ocpi.workspace.<a href="/src/api/resources/ocpi/resources/workspace/client/Client.ts">putBusinessDetails</a>({ ...params }) -> Evcloud.BusinessDetailsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the OCPI BusinessDetails (name, website, logo) your Credentials advertise to partners, and the roles when sent. ``website`` and ``logo`` left out are cleared. Always the caller's own workspace. ``country_code`` and ``party_id`` (together) set the workspace's OCPI party; 409 when another workspace holds it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.workspace.putBusinessDetails({
+    name: "EV Brand",
+    website: "https://ev.example",
+    roles: ["CPO", "EMSP"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BusinessDetailsPutRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WorkspaceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.workspace.<a href="/src/api/resources/ocpi/resources/workspace/client/Client.ts">patchBusinessDetails</a>({ ...params }) -> Evcloud.BusinessDetailsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields sent; ``website`` and ``logo`` set to null clear them, ``name`` and ``roles`` cannot be null. Always the caller's own workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.workspace.patchBusinessDetails({
+    name: "EV Brand"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BusinessDetailsPatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WorkspaceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Privacy
+<details><summary><code>client.ocpi.privacy.<a href="/src/api/resources/ocpi/resources/privacy/client/Client.ts">eraseToken</a>({ ...params }) -> Evcloud.TokenErasureResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Anonymizes the token uid and contract id in every session, CDR and command of the workspace (OCPI 2.1.1, 2.2.1, 2.3.0), deletes the partner tokens with that uid and the analytics copies naming it. The workspace's own tokens are kept. ``dry_run`` (default true) only counts; send ``dry_run: false`` to erase, which cannot be undone. Repeating it is safe: a repeat counts 0. A 502 can mean the analytics store failed and nothing was committed; call again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.privacy.eraseToken({
+    token_uid: "04A2B3C4D5E6F7",
+    dry_run: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.TokenErasureRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PrivacyClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi RoamingData
+<details><summary><code>client.ocpi.roamingData.<a href="/src/api/resources/ocpi/resources/roamingData/client/Client.ts">deleteLocation</a>({ ...params }) -> Evcloud.RoamingLocationDeleteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+``copies=partner`` (default) soft-deletes a partner's copies at every OCPI version; none left is still 200, and the partner's next push or pull brings it back. ``copies=own`` soft-deletes our own copies that no live site is behind, without telling partners; 404 when none matched. Retire a live site through the CPO API instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.roamingData.deleteLocation({
+    country_code: "DE",
+    party_id: "ABC",
+    location_id: "LOC-1",
+    copies: "partner"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeleteLocationRoamingDataRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RoamingDataClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Bookings
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">upsertBookingLocation</a>({ ...params }) -> Evcloud.BookingLocationWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a full OCPI BookingLocation (what can be booked at a location and on which terms), replacing any existing one with the same id. Pass ``push_to_partner_id`` to also PUT it to that partner eMSP right away.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.upsertBookingLocation({
+    version: "230",
+    push_to_partner_id: 3,
+    body: {
+        "id": "BLOC-AMS-1",
+        "location_id": "LOC-AMS-1",
+        "booking_option": {
+            "evse_uid": "EVSE-AMS-1-1",
+            "connector_types": [
+                "IEC_62196_T2"
+            ]
+        },
+        "policy": {
+            "reservation_required": false
+        },
+        "tariff_ids": [
+            "TARIFF-AC-STD"
+        ],
+        "booking_terms": {
+            "supported_access_methods": [
+                "TOKEN"
+            ],
+            "change_until_minutes": 60,
+            "cancel_until_minutes": 120
+        },
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.UpsertBookingLocationBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">updateBookingLocation</a>({ ...params }) -> Evcloud.BookingLocationWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies a partial OCPI BookingLocation (PATCH semantics) to a stored one; include ``last_updated``. Pass ``push_to_partner_id`` to also send it to that partner eMSP right away.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.updateBookingLocation({
+    version: "230",
+    booking_location_id: "BLOC-AMS-1",
+    body: {
+        "booking_terms": {
+            "supported_access_methods": [
+                "TOKEN"
+            ],
+            "change_until_minutes": 60,
+            "cancel_until_minutes": 30
+        },
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.UpdateBookingLocationBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">upsertBooking</a>({ ...params }) -> Evcloud.BookingWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a full OCPI Booking, replacing any existing one with the same id. Pass ``push_to_partner_id`` to also PUT it to that partner eMSP right away; ``push`` in the answer reports that push.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.upsertBooking({
+    version: "230",
+    body: {
+        "id": "BOOK-20261001-0001",
+        "request_id": "BREQ-20260930-0001",
+        "location_id": "LOC-AMS-1",
+        "period": {
+            "start_date_time": "2026-10-01T08:00:00Z",
+            "end_date_time": "2026-10-01T10:00:00Z"
+        },
+        "reservation_status": "RESERVED",
+        "authorization_reference": "AUTH-REF-0001",
+        "booking_terms": {
+            "supported_access_methods": [
+                "TOKEN"
+            ],
+            "change_until_minutes": 60,
+            "cancel_until_minutes": 120
+        },
+        "booking_requests": [
+            {
+                "request_status": "ACCEPTED",
+                "booking_request": {
+                    "country_code": "DE",
+                    "party_id": "EMS",
+                    "request_id": "BREQ-20260930-0001",
+                    "location_id": "LOC-AMS-1",
+                    "booking_location_id": "BLOC-AMS-1",
+                    "period": {
+                        "start_date_time": "2026-10-01T08:00:00Z",
+                        "end_date_time": "2026-10-01T10:00:00Z"
+                    },
+                    "authorization_reference": "AUTH-REF-0001"
+                },
+                "request_received": "2026-09-30T10:00:00Z"
+            }
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.UpsertBookingBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">updateBooking</a>({ ...params }) -> Evcloud.BookingWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies a partial OCPI Booking (PATCH semantics) to a stored booking, for example a new ``reservation_status``; include ``last_updated``. Pass ``push_to_partner_id`` to also send the stored booking to that partner eMSP right away.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.updateBooking({
+    version: "230",
+    booking_id: "BOOK-20261001-0001",
+    body: {
+        "reservation_status": "FULFILLED",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.UpdateBookingBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">createBookingRequest</a>({ ...params }) -> Evcloud.BookingRequestWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates an OCPI BookingRequest on our eMSP side. Pass ``push_to_partner_id`` to also POST it to that partner CPO right away; the CPO's answer is in ``push``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.createBookingRequest({
+    version: "230",
+    push_to_partner_id: 3,
+    body: {
+        "country_code": "DE",
+        "party_id": "EMS",
+        "request_id": "BREQ-20260930-0001",
+        "location_id": "LOC-AMS-1",
+        "booking_location_id": "BLOC-AMS-1",
+        "period": {
+            "start_date_time": "2026-10-01T08:00:00Z",
+            "end_date_time": "2026-10-01T10:00:00Z"
+        },
+        "authorization_reference": "AUTH-REF-0001"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CreateBookingRequestBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">pushBooking</a>({ ...params }) -> Evcloud.SyncPushResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends one stored BookingLocation or Booking to a partner eMSP's Bookings module: a full PUT, or a PATCH of ``patch_body`` only. Send an ``Idempotency-Key`` to make a retry safe. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.pushBooking({
+    version: "230",
+    partner_id: 7,
+    resource: "booking",
+    object_id: "BOOK-20261001-0001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BookingPushRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">pushBookingRequest</a>({ ...params }) -> Evcloud.SyncPushResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+POSTs one BookingRequest to a partner CPO's Bookings module. The CPO's answer (the created booking, or a refusal) is in the response. Send an ``Idempotency-Key`` to make a retry safe. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.pushBookingRequest({
+    version: "230",
+    partner_id: 7,
+    request_id: "BREQ-20260930-0001",
+    booking_request: {
+        "country_code": "DE",
+        "party_id": "EMS",
+        "request_id": "BREQ-20260930-0001",
+        "location_id": "LOC-AMS-1",
+        "booking_location_id": "BLOC-AMS-1",
+        "period": {
+            "start_date_time": "2026-10-01T08:00:00Z",
+            "end_date_time": "2026-10-01T10:00:00Z"
+        },
+        "authorization_reference": "AUTH-REF-0001"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BookingRequestPushRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">pullBookings</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches bookings from a partner CPO's Bookings module, page by page. Results are stored in the OCPI store. Pulls are incremental from the last sync; set ``full_replace=true`` for a full resync. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.pullBookings({
+    version: "230",
+    partner_id: 7,
+    date_from: "2026-09-29T00:00:00Z",
+    limit: 500
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PullBookingsBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.bookings.<a href="/src/api/resources/ocpi/resources/bookings/client/Client.ts">pullBookingLocations</a>({ ...params }) -> Evcloud.SyncPullAnswer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fetches booking locations from a partner CPO's Bookings module, page by page. Results are stored in the OCPI store. Pulls are incremental from the last sync; set ``full_replace=true`` for a full resync. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.bookings.pullBookingLocations({
+    version: "230",
+    partner_id: 7,
+    date_from: "2026-09-29T00:00:00Z",
+    limit: 500
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PullBookingLocationsBookingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BookingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Broadcast
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastLocation</a>({ ...params }) -> Evcloud.LocationBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores the Location tree, then PUTs it to each eligible eMSP at the newest version that partner is connected at. The path version is the version of the body only; it does not choose partners. ``pushes`` has one result per partner; ``retry`` is true when a push failed for a transient reason and the same call should be sent again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastLocation({
+    version: "221",
+    body: {
+        "id": "LOC-AMS-1",
+        "publish": true,
+        "name": "Amsterdam depot",
+        "address": "Stationsplein 1",
+        "city": "Amsterdam",
+        "postal_code": "1012 AB",
+        "country": "NLD",
+        "coordinates": {
+            "latitude": "52.379189",
+            "longitude": "4.899431"
+        },
+        "time_zone": "Europe/Amsterdam",
+        "evses": [
+            {
+                "uid": "EVSE-AMS-1-1",
+                "evse_id": "NL*OCP*E0001*1",
+                "status": "AVAILABLE",
+                "connectors": [
+                    {
+                        "id": "1",
+                        "standard": "IEC_62196_T2",
+                        "format": "SOCKET",
+                        "power_type": "AC_3_PHASE",
+                        "max_voltage": 230,
+                        "max_amperage": 32,
+                        "last_updated": "2026-09-30T10:00:00Z"
+                    }
+                ],
+                "last_updated": "2026-09-30T10:00:00Z"
+            }
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastLocationBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastLocationAnyVersion</a>({ ...params }) -> Evcloud.LocationBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Same as the versioned route, without a version in the path: the body is the 2.3.0 Location and each partner gets it at its own newest version. ``pushes`` has one result per partner.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastLocationAnyVersion({
+    body: {
+        "id": "LOC-AMS-1",
+        "publish": true,
+        "name": "Amsterdam depot",
+        "address": "Stationsplein 1",
+        "city": "Amsterdam",
+        "postal_code": "1012 AB",
+        "country": "NLD",
+        "coordinates": {
+            "latitude": "52.379189",
+            "longitude": "4.899431"
+        },
+        "time_zone": "Europe/Amsterdam",
+        "evses": [
+            {
+                "uid": "EVSE-AMS-1-1",
+                "evse_id": "NL*OCP*E0001*1",
+                "status": "AVAILABLE",
+                "connectors": [
+                    {
+                        "id": "1",
+                        "standard": "IEC_62196_T2",
+                        "format": "SOCKET",
+                        "power_type": "AC_3_PHASE",
+                        "max_voltage": 230,
+                        "max_amperage": 32,
+                        "last_updated": "2026-09-30T10:00:00Z"
+                    }
+                ],
+                "last_updated": "2026-09-30T10:00:00Z"
+            }
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastLocationAnyVersionBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastEvseStatus</a>({ ...params }) -> Evcloud.EvseStatusBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores the EVSE status, then PATCHes it to each eligible eMSP at the newest version that partner is connected at. When the stored status is newer, nothing is pushed and ``skipped`` says why. Body fields ``country_code`` and ``party_id`` select the owner party when the workspace has several.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastEvseStatus({
+    version: "221",
+    location_id: "LOC-AMS-1",
+    evse_uid: "EVSE-AMS-1-1",
+    body: {
+        "status": "CHARGING",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastEvseStatusBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastEvseStatusAnyVersion</a>({ ...params }) -> Evcloud.EvseStatusBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Same as the versioned route, without a version in the path: each partner gets the PATCH at its own newest version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastEvseStatusAnyVersion({
+    location_id: "LOC-AMS-1",
+    evse_uid: "EVSE-AMS-1-1",
+    body: {
+        "status": "CHARGING",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastEvseStatusAnyVersionBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastConnector</a>({ ...params }) -> Evcloud.ConnectorBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a Connector change, then PATCHes it to each eligible eMSP. The connector must already exist in the stored location: a broadcast never creates one (422). When the stored connector is newer, nothing is pushed and ``skipped`` says why.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastConnector({
+    version: "221",
+    location_id: "LOC-AMS-1",
+    evse_uid: "EVSE-AMS-1-1",
+    connector_id: "1",
+    body: {
+        "tariff_ids": [
+            "TARIFF-AC-STD"
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastConnectorBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastConnectorAnyVersion</a>({ ...params }) -> Evcloud.ConnectorBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Same as the versioned route, without a version in the path: each partner gets the PATCH at its own newest version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastConnectorAnyVersion({
+    location_id: "LOC-AMS-1",
+    evse_uid: "EVSE-AMS-1-1",
+    connector_id: "1",
+    body: {
+        "tariff_ids": [
+            "TARIFF-AC-STD"
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastConnectorAnyVersionBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">broadcastTariff</a>({ ...params }) -> Evcloud.TariffBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores the Tariff where it is newer than the stored one, then PUTs it to each eMSP at the newest version eligible for Tariffs. A body without ``tax_included`` is read as prices excluding VAT, with a warning.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.broadcastTariff({
+    body: {
+        "id": "TARIFF-AC-STD",
+        "currency": "EUR",
+        "type": "REGULAR",
+        "tax_included": "NO",
+        "elements": [
+            {
+                "price_components": [
+                    {
+                        "type": "ENERGY",
+                        "price": 0.35,
+                        "vat": 21,
+                        "step_size": 1
+                    }
+                ]
+            }
+        ],
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.BroadcastTariffBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">removeTariffBroadcast</a>({ ...params }) -> Evcloud.TariffBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Soft-deletes the stored Tariff, then DELETEs it on each eMSP that may hold it. A newer stored Tariff makes the removal stale: nothing is removed or sent. With ``partner_id`` the Tariff is only withdrawn from that eMSP and stays stored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.removeTariffBroadcast({
+    tariff_id: "tariff_id",
+    body: null
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.RemoveTariffBroadcastBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">deliverSession</a>({ ...params }) -> Evcloud.SessionDeliverResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a Session (2.3.0 shape) and delivers it to the eMSP that owns its token. This is the gateway's pre-versioning delivery path, kept for callers that still use it: new code should use ``POST /ocpi/cpo/{version}/sessions``. Answers 503 while the gateway has the path switched off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.deliverSession({
+    body: {
+        "id": "SES-20260930-0001",
+        "start_date_time": "2026-09-30T10:00:00Z",
+        "kwh": 11.5,
+        "cdr_token": {
+            "country_code": "DE",
+            "party_id": "EMS",
+            "uid": "04A2B3C4D5E6F7",
+            "type": "RFID",
+            "contract_id": "DE-EMS-C12345678-X"
+        },
+        "auth_method": "WHITELIST",
+        "location_id": "LOC-AMS-1",
+        "evse_uid": "EVSE-AMS-1-1",
+        "connector_id": "1",
+        "currency": "EUR",
+        "status": "ACTIVE",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeliverSessionBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">deliverCdr</a>({ ...params }) -> Evcloud.CdrDeliverResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a CDR (2.3.0 shape) and delivers it to the eMSP that owns its token. This is the gateway's pre-versioning delivery path, kept for callers that still use it: new code should use ``POST /ocpi/cpo/{version}/cdrs``. Answers 503 while the gateway has the path switched off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.deliverCdr({
+    body: {
+        "id": "CDR-20260930-0001",
+        "start_date_time": "2026-09-30T08:00:00Z",
+        "end_date_time": "2026-09-30T10:00:00Z",
+        "session_id": "SES-20260930-0001",
+        "cdr_token": {
+            "country_code": "DE",
+            "party_id": "EMS",
+            "uid": "04A2B3C4D5E6F7",
+            "type": "RFID",
+            "contract_id": "DE-EMS-C12345678-X"
+        },
+        "auth_method": "WHITELIST",
+        "cdr_location": {
+            "id": "LOC-AMS-1",
+            "address": "Stationsplein 1",
+            "city": "Amsterdam",
+            "country": "NLD",
+            "coordinates": {
+                "latitude": "52.379189",
+                "longitude": "4.899431"
+            },
+            "evse_uid": "EVSE-AMS-1-1",
+            "evse_id": "NL*OCP*E0001*1",
+            "connector_id": "1",
+            "connector_standard": "IEC_62196_T2",
+            "connector_format": "SOCKET",
+            "connector_power_type": "AC_3_PHASE"
+        },
+        "currency": "EUR",
+        "charging_periods": [
+            {
+                "start_date_time": "2026-09-30T08:00:00Z",
+                "dimensions": [
+                    {
+                        "type": "ENERGY",
+                        "volume": 22
+                    }
+                ]
+            }
+        ],
+        "total_cost": {
+            "before_taxes": 7.7,
+            "taxes": [
+                {
+                    "name": "VAT",
+                    "amount": 1.62
+                }
+            ]
+        },
+        "total_energy": 22,
+        "total_time": 2,
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeliverCdrBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.broadcast.<a href="/src/api/resources/ocpi/resources/broadcast/client/Client.ts">pushTokenToAll</a>({ ...params }) -> Evcloud.TokenBroadcastResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores one Token (2.3.0 shape) where it is newer than the stored one, then PUTs it to each connected partner CPO or Hub at the newest version eligible for Tokens. A partner that already holds this ``last_updated`` is not sent it again. To send every stored token to one partner instead, use ``POST /ocpi/sync/{version}/emsp/tokens/push-all``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.broadcast.pushTokenToAll({
+    body: {
+        "country_code": "DE",
+        "party_id": "EMS",
+        "uid": "04A2B3C4D5E6F7",
+        "type": "RFID",
+        "contract_id": "DE-EMS-C12345678-X",
+        "issuer": "Example eMSP GmbH",
+        "valid": false,
+        "whitelist": "ALLOWED",
+        "last_updated": "2026-09-30T10:00:00Z"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PushTokenToAllBroadcastRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BroadcastClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi Authorize
+<details><summary><code>client.ocpi.authorize.<a href="/src/api/resources/ocpi/resources/authorize/client/Client.ts">authorizeToken</a>({ ...params }) -> Evcloud.TokenAuthorizeResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A CPO asks the partner eMSP that owns a driver token (by ``country_code`` and ``party_id``) for an OCPI AuthorizationInfo. The token owner is asked at its own OCPI version: a ``type`` or ``connector_ids`` that version lacks is downgraded and listed in ``warnings``. ``allowed`` is the eMSP's verdict; ``decision_source`` says whether it came from the partner or a local fallback.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.authorize.authorizeToken({
+    token_uid: "04A2B3C4D5E6F7",
+    country_code: "DE",
+    party_id: "EMS",
+    type: "RFID"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.TokenAuthorizeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthorizeClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.authorize.<a href="/src/api/resources/ocpi/resources/authorize/client/Client.ts">authorizeTokenForVersion</a>({ ...params }) -> Evcloud.TokenAuthorizeResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Alias of ``POST /ocpi/authorize/tokens`` for callers that keep a version in the path. The path version is ignored: the body is the unversioned one and the owner eMSP is asked at its own version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.authorize.authorizeTokenForVersion({
+    version: "221",
+    body: {
+        token_uid: "04A2B3C4D5E6F7",
+        country_code: "DE",
+        party_id: "EMS"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.AuthorizeTokenForVersionAuthorizeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthorizeClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -11743,6 +18304,72 @@ const response = page.response;
 </dl>
 </details>
 
+<details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">bulkUpdate</a>({ ...params }) -> Evcloud.ChargerBulkOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerPoints.bulkUpdate({
+    charge_point_ids: ["CP-AMS-001"],
+    enabled: false
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ChargerBulkUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">get</a>({ ...params }) -> Evcloud.ChargerPointOut</code></summary>
 <dl>
 <dd>
@@ -11863,6 +18490,379 @@ await client.proxy.chargerPoints.update({
 <dd>
 
 **requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Proxy ChargerAdmission
+<details><summary><code>client.proxy.chargerAdmission.<a href="/src/api/resources/proxy/resources/chargerAdmission/client/Client.ts">get</a>() -> Evcloud.ChargerAdmissionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+How unknown chargers get into your workspace: the mode, the IP allowlist and the registration window.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerAdmission.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerAdmissionClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerAdmission.<a href="/src/api/resources/proxy/resources/chargerAdmission/client/Client.ts">setMode</a>({ ...params }) -> Evcloud.ChargerAdmissionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerAdmission.setMode({
+    mode: "registration_window"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ChargerAdmissionModeUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerAdmissionClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerAdmission.<a href="/src/api/resources/proxy/resources/chargerAdmission/client/Client.ts">setIpAllowlist</a>({ ...params }) -> Evcloud.ChargerAdmissionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerAdmission.setIpAllowlist({
+    allowed_cidrs: ["203.0.113.0/24"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.IpAllowlistUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerAdmissionClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Proxy RegistrationWindow
+<details><summary><code>client.proxy.registrationWindow.<a href="/src/api/resources/proxy/resources/registrationWindow/client/Client.ts">open</a>({ ...params }) -> Evcloud.ChargerAdmissionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.registrationWindow.open({
+    duration_seconds: 3600,
+    group_id: "8d1e2f3a-4b5c-4d6e-9f70-a1b2c3d4e5f6"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.RegistrationWindowOpen` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RegistrationWindowClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.registrationWindow.<a href="/src/api/resources/proxy/resources/registrationWindow/client/Client.ts">close</a>() -> Evcloud.ChargerAdmissionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Stops letting unknown chargers register, now. Nothing is written when no window is open.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.registrationWindow.close();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `RegistrationWindowClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.registrationWindow.<a href="/src/api/resources/proxy/resources/registrationWindow/client/Client.ts">setGroup</a>({ ...params }) -> Evcloud.ChargerAdmissionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.registrationWindow.setGroup({
+    group_id: "8d1e2f3a-4b5c-4d6e-9f70-a1b2c3d4e5f6"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.RegistrationWindowGroupUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RegistrationWindowClient.RequestOptions` 
     
 </dd>
 </dl>

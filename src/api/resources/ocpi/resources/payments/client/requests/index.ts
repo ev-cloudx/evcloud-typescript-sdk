@@ -1,0 +1,10 @@
+export type { ActivateTerminalPaymentsRequest } from "./ActivateTerminalPaymentsRequest.js";
+export type { AssignTerminalLocationsPaymentsRequest } from "./AssignTerminalLocationsPaymentsRequest.js";
+export type { CreateFinancialAdvicePaymentsRequest } from "./CreateFinancialAdvicePaymentsRequest.js";
+export type { DeactivateTerminalPaymentsRequest } from "./DeactivateTerminalPaymentsRequest.js";
+export type { GetFinancialAdvicePaymentsRequest } from "./GetFinancialAdvicePaymentsRequest.js";
+export type { GetTerminalPaymentsRequest } from "./GetTerminalPaymentsRequest.js";
+export type { ListFinancialAdvicePaymentsRequest } from "./ListFinancialAdvicePaymentsRequest.js";
+export type { ListTerminalsPaymentsRequest } from "./ListTerminalsPaymentsRequest.js";
+export type { ReplaceTerminalPaymentsRequest } from "./ReplaceTerminalPaymentsRequest.js";
+export type { UpsertTerminalPaymentsRequest } from "./UpsertTerminalPaymentsRequest.js";

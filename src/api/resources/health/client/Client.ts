@@ -169,10 +169,7 @@ export class HealthClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 503:
-                    throw new Evcloud.ServiceUnavailableError(
-                        _response.error.body as Evcloud.HealthReadyResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

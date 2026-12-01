@@ -6,4 +6,5 @@ export type { ListNetworksRequest } from "./ListNetworksRequest.js";
 export type { ListRulesNetworksRequest } from "./ListRulesNetworksRequest.js";
 export type { NetworkCreate } from "./NetworkCreate.js";
 export { NetworkRuleCreate } from "./NetworkRuleCreate.js";
+export { NetworkRuleUpdate } from "./NetworkRuleUpdate.js";
 export type { NetworkUpdate } from "./NetworkUpdate.js";

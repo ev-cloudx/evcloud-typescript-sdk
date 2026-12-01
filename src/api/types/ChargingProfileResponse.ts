@@ -14,4 +14,6 @@ export interface ChargingProfileResponse {
     ocpi_status_code?: (number | null) | undefined;
     duration_ms?: (number | null) | undefined;
     error?: (string | null) | undefined;
+    /** Set when the gateway ran the CPO profile push as a durable workflow: poll GET /ocpi/sync/deliveries/{delivery_id} for its outcome. */
+    delivery_id?: (string | null) | undefined;
 }

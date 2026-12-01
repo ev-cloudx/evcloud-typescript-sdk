@@ -26,4 +26,6 @@ export interface PullLocationsSyncRequest {
     limit?: number | null;
     /** Full pull: ``date_from``/``date_to`` and the stored cursor are ignored. For eMSP locations and tariffs it crawls the whole list and, after a clean last page, soft-deletes this partner's rows no page listed. */
     full_replace?: boolean;
+    /** Run the pull as a background job: answers 202 with the job instead of waiting for every page; poll GET /ocpi/sync/pull-jobs/{job_id}. One pull per partner, module and version runs at a time: another answers 409 with the running ``job_id``. */
+    background?: boolean;
 }

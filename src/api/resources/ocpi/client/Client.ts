@@ -2,14 +2,23 @@
 
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
+import { AuthorizeClient } from "../resources/authorize/client/Client.js";
+import { BookingsClient } from "../resources/bookings/client/Client.js";
+import { BroadcastClient } from "../resources/broadcast/client/Client.js";
 import { ConnectionsClient } from "../resources/connections/client/Client.js";
 import { CpoDataClient } from "../resources/cpoData/client/Client.js";
 import { CredentialsClient } from "../resources/credentials/client/Client.js";
 import { CredentialTokensClient } from "../resources/credentialTokens/client/Client.js";
 import { EmspClient } from "../resources/emsp/client/Client.js";
 import { InvitesClient } from "../resources/invites/client/Client.js";
+import { LogsClient } from "../resources/logs/client/Client.js";
 import { PartnersClient } from "../resources/partners/client/Client.js";
+import { PaymentsClient } from "../resources/payments/client/Client.js";
+import { PrivacyClient } from "../resources/privacy/client/Client.js";
+import { PtpClient } from "../resources/ptp/client/Client.js";
+import { RoamingDataClient } from "../resources/roamingData/client/Client.js";
 import { SyncClient } from "../resources/sync/client/Client.js";
+import { WorkspaceClient } from "../resources/workspace/client/Client.js";
 
 export declare namespace OcpiClient {
     export type Options = BaseClientOptions;
@@ -25,6 +34,15 @@ export class OcpiClient {
     protected _cpoData: CpoDataClient | undefined;
     protected _emsp: EmspClient | undefined;
     protected _sync: SyncClient | undefined;
+    protected _payments: PaymentsClient | undefined;
+    protected _ptp: PtpClient | undefined;
+    protected _logs: LogsClient | undefined;
+    protected _workspace: WorkspaceClient | undefined;
+    protected _privacy: PrivacyClient | undefined;
+    protected _roamingData: RoamingDataClient | undefined;
+    protected _bookings: BookingsClient | undefined;
+    protected _broadcast: BroadcastClient | undefined;
+    protected _authorize: AuthorizeClient | undefined;
 
     constructor(options: OcpiClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -60,5 +78,41 @@ export class OcpiClient {
 
     public get sync(): SyncClient {
         return (this._sync ??= new SyncClient(this._options));
+    }
+
+    public get payments(): PaymentsClient {
+        return (this._payments ??= new PaymentsClient(this._options));
+    }
+
+    public get ptp(): PtpClient {
+        return (this._ptp ??= new PtpClient(this._options));
+    }
+
+    public get logs(): LogsClient {
+        return (this._logs ??= new LogsClient(this._options));
+    }
+
+    public get workspace(): WorkspaceClient {
+        return (this._workspace ??= new WorkspaceClient(this._options));
+    }
+
+    public get privacy(): PrivacyClient {
+        return (this._privacy ??= new PrivacyClient(this._options));
+    }
+
+    public get roamingData(): RoamingDataClient {
+        return (this._roamingData ??= new RoamingDataClient(this._options));
+    }
+
+    public get bookings(): BookingsClient {
+        return (this._bookings ??= new BookingsClient(this._options));
+    }
+
+    public get broadcast(): BroadcastClient {
+        return (this._broadcast ??= new BroadcastClient(this._options));
+    }
+
+    public get authorize(): AuthorizeClient {
+        return (this._authorize ??= new AuthorizeClient(this._options));
     }
 }

@@ -62,7 +62,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -85,7 +85,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -131,7 +131,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -154,7 +154,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -177,7 +177,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -253,7 +253,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -276,7 +276,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -322,7 +322,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -345,7 +345,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -368,7 +368,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -444,7 +444,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -467,7 +467,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -513,7 +513,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -536,7 +536,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -559,7 +559,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -644,7 +644,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -669,7 +669,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -719,7 +719,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -744,7 +744,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -769,7 +769,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -857,7 +857,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -882,7 +882,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -932,7 +932,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -957,7 +957,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -982,7 +982,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = null;
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1059,7 +1059,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1081,7 +1081,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1103,6 +1103,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/push-all")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushAllTokens({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("push_all_tokens (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -1121,11 +1143,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("push_all_tokens (6)", async () => {
+    test("push_all_tokens (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1143,11 +1165,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("push_all_tokens (7)", async () => {
+    test("push_all_tokens (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1165,11 +1187,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("push_all_tokens (8)", async () => {
+    test("push_all_tokens (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1243,7 +1265,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1265,7 +1287,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1287,6 +1309,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTokens({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_tokens (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -1305,11 +1349,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_tokens (6)", async () => {
+    test("pull_tokens (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1327,11 +1371,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_tokens (7)", async () => {
+    test("pull_tokens (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1349,11 +1393,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_tokens (8)", async () => {
+    test("pull_tokens (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1427,7 +1471,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1449,7 +1493,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1471,6 +1515,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/locations/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullLocations({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_locations (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -1489,11 +1555,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_locations (6)", async () => {
+    test("pull_locations (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1511,11 +1577,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_locations (7)", async () => {
+    test("pull_locations (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1533,11 +1599,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_locations (8)", async () => {
+    test("pull_locations (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1611,7 +1677,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1633,7 +1699,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1655,6 +1721,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/sessions/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullSessions({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_sessions (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -1673,11 +1761,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_sessions (6)", async () => {
+    test("pull_sessions (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1695,11 +1783,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_sessions (7)", async () => {
+    test("pull_sessions (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1717,11 +1805,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_sessions (8)", async () => {
+    test("pull_sessions (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1795,7 +1883,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1817,7 +1905,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1839,6 +1927,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/cdrs/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullCdrs({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_cdrs (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -1857,11 +1967,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_cdrs (6)", async () => {
+    test("pull_cdrs (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1879,11 +1989,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_cdrs (7)", async () => {
+    test("pull_cdrs (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1901,11 +2011,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_cdrs (8)", async () => {
+    test("pull_cdrs (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1979,7 +2089,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2001,7 +2111,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2023,6 +2133,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tariffs/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTariffs({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_tariffs (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -2041,11 +2173,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_tariffs (6)", async () => {
+    test("pull_tariffs (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2063,11 +2195,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_tariffs (7)", async () => {
+    test("pull_tariffs (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2085,11 +2217,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_tariffs (8)", async () => {
+    test("pull_tariffs (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2161,7 +2293,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2183,7 +2315,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2205,6 +2337,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/hubclientinfo/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullHubClientInfoAsEmsp({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_hub_client_info_as_emsp (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -2223,11 +2377,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_hub_client_info_as_emsp (6)", async () => {
+    test("pull_hub_client_info_as_emsp (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2245,11 +2399,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_hub_client_info_as_emsp (7)", async () => {
+    test("pull_hub_client_info_as_emsp (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2267,11 +2421,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_hub_client_info_as_emsp (8)", async () => {
+    test("pull_hub_client_info_as_emsp (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2343,7 +2497,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2365,7 +2519,7 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2387,6 +2541,28 @@ describe("SyncClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/hubclientinfo/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullHubClientInfoAsCpo({
+                version: "211",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_hub_client_info_as_cpo (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = {};
 
         server
@@ -2405,11 +2581,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("pull_hub_client_info_as_cpo (6)", async () => {
+    test("pull_hub_client_info_as_cpo (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2427,11 +2603,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("pull_hub_client_info_as_cpo (7)", async () => {
+    test("pull_hub_client_info_as_cpo (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2449,11 +2625,11 @@ describe("SyncClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("pull_hub_client_info_as_cpo (8)", async () => {
+    test("pull_hub_client_info_as_cpo (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2467,6 +2643,2587 @@ describe("SyncClient", () => {
             return await client.ocpi.sync.pullHubClientInfoAsCpo({
                 version: "211",
                 partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("push_command (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_id: 7,
+            command_type: "START_SESSION",
+            payload: {
+                token: {
+                    country_code: "DE",
+                    party_id: "EMS",
+                    uid: "04A2B3C4D5E6F7",
+                    type: "RFID",
+                    contract_id: "DE-EMS-C12345678-X",
+                    issuer: "Example eMSP GmbH",
+                    valid: true,
+                    whitelist: "ALLOWED",
+                    last_updated: "2026-09-30T10:00:00Z",
+                },
+                location_id: "LOC-AMS-1",
+                evse_uid: "EVSE-AMS-1-1",
+            },
+        };
+        const rawResponseBody = {
+            partner_id: 7,
+            command_type: "START_SESSION",
+            result: "ACCEPTED",
+            timeout: 30,
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 180,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pushCommand({
+            version: "221",
+            partner_id: 7,
+            command_type: "START_SESSION",
+            payload: {
+                token: {
+                    country_code: "DE",
+                    party_id: "EMS",
+                    uid: "04A2B3C4D5E6F7",
+                    type: "RFID",
+                    contract_id: "DE-EMS-C12345678-X",
+                    issuer: "Example eMSP GmbH",
+                    valid: true,
+                    whitelist: "ALLOWED",
+                    last_updated: "2026-09-30T10:00:00Z",
+                },
+                location_id: "LOC-AMS-1",
+                evse_uid: "EVSE-AMS-1-1",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("push_command (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("push_command (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("push_command (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("push_command (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("push_command (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("push_command (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("push_command (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, command_type: "RESERVE_NOW", payload: {} };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/commands/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushCommand({
+                version: "211",
+                partner_id: 1,
+                command_type: "RESERVE_NOW",
+                payload: {},
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("push_charging_profile (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_id: 7,
+            operation: "GET_ACTIVE",
+            session_id: "SES-20260930-0001",
+            duration: 3600,
+        };
+        const rawResponseBody = {
+            operation: "GET_ACTIVE",
+            partner_id: 7,
+            session_id: "SES-20260930-0001",
+            result: "ACCEPTED",
+            timeout: 30,
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 95,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pushChargingProfile({
+            version: "221",
+            partner_id: 7,
+            operation: "GET_ACTIVE",
+            session_id: "SES-20260930-0001",
+            duration: 3600,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("push_charging_profile (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("push_charging_profile (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("push_charging_profile (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("push_charging_profile (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("push_charging_profile (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("push_charging_profile (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("push_charging_profile (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, operation: "SET", session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/chargingprofiles/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushChargingProfile({
+                version: "221",
+                partner_id: 1,
+                operation: "SET",
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("push_hub_client_info (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "NL", party_id: "TNM", role: "EMSP" };
+        const rawResponseBody = {
+            client_info: {
+                party_id: "TNM",
+                country_code: "NL",
+                role: "EMSP",
+                status: "CONNECTED",
+                last_updated: "2026-09-30T10:00:00Z",
+            },
+            results: [
+                {
+                    partner_id: 7,
+                    module: "locations",
+                    object_id: "LOC-AMS-1",
+                    status: "SUCCESS",
+                    http_status: 200,
+                    ocpi_status_code: 1000,
+                    duration_ms: 142,
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pushHubClientInfo({
+            version: "221",
+            country_code: "NL",
+            party_id: "TNM",
+            role: "EMSP",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("push_hub_client_info (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("push_hub_client_info (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("push_hub_client_info (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("push_hub_client_info (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("push_hub_client_info (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("push_hub_client_info (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("push_hub_client_info (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "country_code", party_id: "party_id", role: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/hub/hubclientinfo/push")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushHubClientInfo({
+                version: "221",
+                country_code: "country_code",
+                party_id: "party_id",
+                role: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("check_location (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 7, location_id: "LOC-AMS-1" };
+        const rawResponseBody = {
+            partner_id: 7,
+            module: "locations",
+            object_id: "LOC-AMS-1",
+            status: "SUCCESS",
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 120,
+            response: { http_status: 200, body: { status_code: 1000, data: { id: "LOC-AMS-1" } } },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.checkLocation({
+            version: "221",
+            partner_id: 7,
+            location_id: "LOC-AMS-1",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("check_location (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("check_location (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("check_location (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("check_location (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("check_location (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("check_location (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("check_location (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, location_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/locations/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkLocation({
+                version: "211",
+                partner_id: 1,
+                location_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("check_session (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 7, session_id: "SES-20260930-0001" };
+        const rawResponseBody = {
+            partner_id: 7,
+            module: "sessions",
+            object_id: "SES-20260930-0001",
+            status: "SUCCESS",
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 120,
+            response: { http_status: 200, body: { status_code: 1000, data: { id: "LOC-AMS-1" } } },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.checkSession({
+            version: "221",
+            partner_id: 7,
+            session_id: "SES-20260930-0001",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("check_session (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("check_session (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("check_session (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("check_session (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("check_session (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("check_session (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("check_session (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, session_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/sessions/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkSession({
+                version: "211",
+                partner_id: 1,
+                session_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("check_cdr (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 7, cdr_id: "CDR-1" };
+        const rawResponseBody = {
+            partner_id: 7,
+            module: "cdrs",
+            object_id: "CDR-1",
+            status: "SUCCESS",
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 120,
+            response: { http_status: 200, body: { status_code: 1000, data: { id: "LOC-AMS-1" } } },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.checkCdr({
+            version: "221",
+            partner_id: 7,
+            cdr_id: "CDR-1",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("check_cdr (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("check_cdr (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("check_cdr (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("check_cdr (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("check_cdr (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("check_cdr (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("check_cdr (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, cdr_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/cdrs/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkCdr({
+                version: "211",
+                partner_id: 1,
+                cdr_id: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("check_token_as_cpo (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 7, token_uid: "04A2B3C4D5E6F7", type: "RFID" };
+        const rawResponseBody = {
+            partner_id: 7,
+            module: "tokens",
+            object_id: "04A2B3C4D5E6F7",
+            status: "SUCCESS",
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 120,
+            response: { http_status: 200, body: { status_code: 1000, data: { id: "LOC-AMS-1" } } },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.checkTokenAsCpo({
+            version: "221",
+            body: {
+                partner_id: 7,
+                token_uid: "04A2B3C4D5E6F7",
+                type: "RFID",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("check_token_as_cpo (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("check_token_as_cpo (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("check_token_as_cpo (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("check_token_as_cpo (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("check_token_as_cpo (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("check_token_as_cpo (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("check_token_as_cpo (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/cpo/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsCpo({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("check_token_as_emsp (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 7, token_uid: "04A2B3C4D5E6F7", type: "RFID" };
+        const rawResponseBody = {
+            partner_id: 7,
+            module: "tokens",
+            object_id: "04A2B3C4D5E6F7",
+            status: "SUCCESS",
+            http_status: 200,
+            ocpi_status_code: 1000,
+            duration_ms: 120,
+            response: { http_status: 200, body: { status_code: 1000, data: { id: "LOC-AMS-1" } } },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/221/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.checkTokenAsEmsp({
+            version: "221",
+            body: {
+                partner_id: 7,
+                token_uid: "04A2B3C4D5E6F7",
+                type: "RFID",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("check_token_as_emsp (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("check_token_as_emsp (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("check_token_as_emsp (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("check_token_as_emsp (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("check_token_as_emsp (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("check_token_as_emsp (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("check_token_as_emsp (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { partner_id: 1, token_uid: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/211/emsp/tokens/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.checkTokenAsEmsp({
+                version: "211",
+                body: {
+                    partner_id: 1,
+                    token_uid: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("pull_terminals (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { partner_id: 7, fetched: 12, upserted: 12, complete: true, duration_ms: 420 };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pullTerminals({
+            version: "230",
+            partner_id: 7,
+            date_from: "2026-09-29T00:00:00Z",
+            limit: 100,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("pull_terminals (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("pull_terminals (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("pull_terminals (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("pull_terminals (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_terminals (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("pull_terminals (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("pull_terminals (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("pull_terminals (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/terminals/pull")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullTerminals({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("pull_financial_advice (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { partner_id: 7, fetched: 12, upserted: 12, complete: true, duration_ms: 420 };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pullFinancialAdvice({
+            version: "230",
+            partner_id: 7,
+            date_from: "2026-09-29T00:00:00Z",
+            limit: 100,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("pull_financial_advice (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("pull_financial_advice (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("pull_financial_advice (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("pull_financial_advice (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("pull_financial_advice (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("pull_financial_advice (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("pull_financial_advice (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("pull_financial_advice (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/sync/230/cpo/payments/financial-advice-confirmations/pull")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullFinancialAdvice({
+                version: "230",
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("pull_job_status (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            job_id: "pull-3f1c9e8a",
+            status: "RUNNING",
+            module: "locations",
+            ocpi_version: "2.2.1",
+            partner_id: 7,
+            pull_mode: "FULL",
+            triggered_by: "API",
+            created_at: "2026-09-30T10:00:00Z",
+            started_at: "2026-09-30T10:00:00Z",
+            skipped_total: 0,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/pull-3f1c9e8a")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pullJobStatus({
+            job_id: "pull-3f1c9e8a",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("pull_job_status (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/job_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullJobStatus({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("pull_job_status (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/job_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullJobStatus({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("pull_job_status (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/job_id")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullJobStatus({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("pull_job_status (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/job_id")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullJobStatus({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("pull_job_status (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/job_id")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullJobStatus({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("pull_job_status (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/pull-jobs/job_id")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pullJobStatus({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("push_job_failures (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            job_id: "pull-3f1c9e8a",
+            total: 1,
+            items: [
+                {
+                    object_type: "token",
+                    object_id: "04A2B3C4D5E6F7/RFID",
+                    partner_operation_id: 7,
+                    http_status: 400,
+                    ocpi_status_code: 2001,
+                    error: "invalid token",
+                    final: true,
+                    updated_at: "2026-09-30T10:00:00Z",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/pull-3f1c9e8a/failures")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.pushJobFailures({
+            job_id: "pull-3f1c9e8a",
+            limit: 100,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("push_job_failures (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/job_id/failures")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushJobFailures({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("push_job_failures (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/job_id/failures")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushJobFailures({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("push_job_failures (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/job_id/failures")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushJobFailures({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("push_job_failures (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/job_id/failures")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushJobFailures({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("push_job_failures (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/job_id/failures")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushJobFailures({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("push_job_failures (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/push-jobs/job_id/failures")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.pushJobFailures({
+                job_id: "job_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("delivery_status (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            delivery_id: "push:22222222-2222-2222-2222-222222222222:locations:LOC-AMS-1:7:1762848000000",
+            partners: [
+                {
+                    roaming_partner_id: 7,
+                    delivery_id: "push:22222222-2222-2222-2222-222222222222:locations:LOC-AMS-1:7:1762848000000",
+                    state: "DELIVERED",
+                    attempts: 1,
+                    http_status: 200,
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get(
+                "/ocpi/sync/deliveries/push%3A22222222-2222-2222-2222-222222222222%3Alocations%3ALOC-AMS-1%3A7%3A1762848000000",
+            )
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.sync.deliveryStatus({
+            delivery_id: "push:22222222-2222-2222-2222-222222222222:locations:LOC-AMS-1:7:1762848000000",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("delivery_status (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/deliveries/delivery_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.deliveryStatus({
+                delivery_id: "delivery_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("delivery_status (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/deliveries/delivery_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.deliveryStatus({
+                delivery_id: "delivery_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("delivery_status (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/deliveries/delivery_id")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.deliveryStatus({
+                delivery_id: "delivery_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("delivery_status (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/deliveries/delivery_id")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.deliveryStatus({
+                delivery_id: "delivery_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("delivery_status (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/deliveries/delivery_id")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.deliveryStatus({
+                delivery_id: "delivery_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("delivery_status (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/sync/deliveries/delivery_id")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.sync.deliveryStatus({
+                delivery_id: "delivery_id",
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });

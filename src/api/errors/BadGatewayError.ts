@@ -2,12 +2,9 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as Evcloud from "../index.js";
 
 export class BadGatewayError extends errors.EvcloudError {
-    public declare readonly body: Evcloud.HttpErrorResponse;
-
-    constructor(body: Evcloud.HttpErrorResponse, rawResponse?: core.RawResponse) {
+    constructor(body?: unknown, rawResponse?: core.RawResponse) {
         super({
             message: "BadGatewayError",
             statusCode: 502,

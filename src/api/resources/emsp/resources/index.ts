@@ -1,5 +1,8 @@
 export * from "./cdrs/client/requests/index.js";
 export * as cdrs from "./cdrs/index.js";
+export * from "./commands/client/requests/index.js";
+export * as commands from "./commands/index.js";
+export * from "./commands/types/index.js";
 export * from "./evses/client/requests/index.js";
 export * as evses from "./evses/index.js";
 export * as health from "./health/index.js";

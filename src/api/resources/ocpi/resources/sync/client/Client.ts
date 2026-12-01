@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../../../core/headers.js";
 import * as core from "../../../../../../core/index.js";
 import { mergeAdditionalBodyParameters } from "../../../../../../core/requestBody.js";
 import * as environments from "../../../../../../environments.js";
@@ -107,35 +107,20 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -237,35 +222,20 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -367,35 +337,20 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -507,35 +462,20 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -640,35 +580,20 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -695,6 +620,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -711,17 +637,18 @@ export class SyncClient {
     public pushAllTokens(
         request: Evcloud.ocpi.PushAllTokensSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPushAllResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPushAllAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pushAllTokens(request, requestOptions));
     }
 
     private async __pushAllTokens(
         request: Evcloud.ocpi.PushAllTokensSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPushAllResponse>> {
-        const { version, partner_id: partnerId } = request;
+    ): Promise<core.WithRawResponse<Evcloud.SyncPushAllAnswer>> {
+        const { version, partner_id: partnerId, background } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -750,7 +677,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPushAllResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPushAllAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -761,35 +688,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -816,6 +730,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -834,14 +749,14 @@ export class SyncClient {
     public pullTokens(
         request: Evcloud.ocpi.PullTokensSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullTokens(request, requestOptions));
     }
 
     private async __pullTokens(
         request: Evcloud.ocpi.PullTokensSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -850,6 +765,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -858,6 +774,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -886,7 +803,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -897,35 +814,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -952,6 +856,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -970,14 +875,14 @@ export class SyncClient {
     public pullLocations(
         request: Evcloud.ocpi.PullLocationsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullLocations(request, requestOptions));
     }
 
     private async __pullLocations(
         request: Evcloud.ocpi.PullLocationsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -986,6 +891,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -994,6 +900,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1022,7 +929,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1033,35 +940,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1088,6 +982,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -1106,14 +1001,14 @@ export class SyncClient {
     public pullSessions(
         request: Evcloud.ocpi.PullSessionsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullSessions(request, requestOptions));
     }
 
     private async __pullSessions(
         request: Evcloud.ocpi.PullSessionsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -1122,6 +1017,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1130,6 +1026,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1158,7 +1055,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1169,35 +1066,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1224,6 +1108,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -1242,14 +1127,14 @@ export class SyncClient {
     public pullCdrs(
         request: Evcloud.ocpi.PullCdrsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullCdrs(request, requestOptions));
     }
 
     private async __pullCdrs(
         request: Evcloud.ocpi.PullCdrsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -1258,6 +1143,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1266,6 +1152,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1294,7 +1181,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1305,35 +1192,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1360,6 +1234,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -1378,14 +1253,14 @@ export class SyncClient {
     public pullTariffs(
         request: Evcloud.ocpi.PullTariffsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullTariffs(request, requestOptions));
     }
 
     private async __pullTariffs(
         request: Evcloud.ocpi.PullTariffsSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -1394,6 +1269,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1402,6 +1278,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1430,7 +1307,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1441,35 +1318,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1496,6 +1360,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -1512,14 +1377,14 @@ export class SyncClient {
     public pullHubClientInfoAsEmsp(
         request: Evcloud.ocpi.PullHubClientInfoAsEmspSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullHubClientInfoAsEmsp(request, requestOptions));
     }
 
     private async __pullHubClientInfoAsEmsp(
         request: Evcloud.ocpi.PullHubClientInfoAsEmspSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -1528,6 +1393,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1536,6 +1402,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1564,7 +1431,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1575,35 +1442,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1630,6 +1484,7 @@ export class SyncClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -1646,14 +1501,14 @@ export class SyncClient {
     public pullHubClientInfoAsCpo(
         request: Evcloud.ocpi.PullHubClientInfoAsCpoSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.SyncPullResponse> {
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
         return core.HttpResponsePromise.fromPromise(this.__pullHubClientInfoAsCpo(request, requestOptions));
     }
 
     private async __pullHubClientInfoAsCpo(
         request: Evcloud.ocpi.PullHubClientInfoAsCpoSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.SyncPullResponse>> {
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
         const {
             version,
             partner_id: partnerId,
@@ -1662,6 +1517,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1670,6 +1526,7 @@ export class SyncClient {
             offset,
             limit,
             full_replace: fullReplace,
+            background,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1698,7 +1555,7 @@ export class SyncClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.SyncPullResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1709,35 +1566,22 @@ export class SyncClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new Evcloud.NotFoundError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
-                    throw new Evcloud.BadGatewayError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(
-                        _response.error.body as Evcloud.HttpErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1752,6 +1596,1389 @@ export class SyncClient {
             _response.rawResponse,
             "POST",
             "/ocpi/sync/{version}/cpo/hubclientinfo/pull",
+        );
+    }
+
+    /**
+     * Sends one command (START_SESSION, STOP_SESSION, RESERVE_NOW, ...) to a partner CPO and stores a tracking row, so the CPO's asynchronous CommandResult is matched to this request. Returns the CPO's immediate CommandResponse. The result URL is always the gateway's own; clients cannot set ``response_url``. 404 when ``partner_id`` is not an active CPO of this workspace at this version.
+     *
+     * @param {Evcloud.ocpi.SyncCommandPushRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pushCommand({
+     *         version: "221",
+     *         partner_id: 7,
+     *         command_type: "START_SESSION",
+     *         payload: {
+     *             token: {
+     *                 "country_code": "DE",
+     *                 "party_id": "EMS",
+     *                 "uid": "04A2B3C4D5E6F7",
+     *                 "type": "RFID",
+     *                 "contract_id": "DE-EMS-C12345678-X",
+     *                 "issuer": "Example eMSP GmbH",
+     *                 "valid": true,
+     *                 "whitelist": "ALLOWED",
+     *                 "last_updated": "2026-09-30T10:00:00Z"
+     *             },
+     *             location_id: "LOC-AMS-1",
+     *             evse_uid: "EVSE-AMS-1-1"
+     *         }
+     *     })
+     */
+    public pushCommand(
+        request: Evcloud.ocpi.SyncCommandPushRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.CommandSendResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pushCommand(request, requestOptions));
+    }
+
+    private async __pushCommand(
+        request: Evcloud.ocpi.SyncCommandPushRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.CommandSendResponse>> {
+        const { version, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/emsp/commands/push`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.CommandSendResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/emsp/commands/push",
+        );
+    }
+
+    /**
+     * Sends a ChargingProfiles SET, GET_ACTIVE or CLEAR for a session to a partner CPO and returns its immediate answer. The CPO's asynchronous result goes to the gateway's own URL; clients cannot set it. OCPI 2.2.1 and 2.3.0 only. 404 when ``partner_id`` is not an eligible CPO.
+     *
+     * @param {Evcloud.ocpi.SyncChargingProfilePushRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pushChargingProfile({
+     *         version: "221",
+     *         partner_id: 7,
+     *         operation: "GET_ACTIVE",
+     *         session_id: "SES-20260930-0001",
+     *         duration: 3600
+     *     })
+     */
+    public pushChargingProfile(
+        request: Evcloud.ocpi.SyncChargingProfilePushRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.ChargingProfileResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pushChargingProfile(request, requestOptions));
+    }
+
+    private async __pushChargingProfile(
+        request: Evcloud.ocpi.SyncChargingProfilePushRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.ChargingProfileResponse>> {
+        const { version, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/emsp/chargingprofiles/push`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.ChargingProfileResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/emsp/chargingprofiles/push",
+        );
+    }
+
+    /**
+     * Sends the current ClientInfo of one party registered on our Hub to every other connected party. Each recipient gets its own result; an ineligible one is ``SKIPPED``. 404 when the party is not registered on the Hub at this version.
+     *
+     * @param {Evcloud.ocpi.HubClientInfoPushRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pushHubClientInfo({
+     *         version: "221",
+     *         country_code: "NL",
+     *         party_id: "TNM",
+     *         role: "EMSP"
+     *     })
+     */
+    public pushHubClientInfo(
+        request: Evcloud.ocpi.HubClientInfoPushRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.HubClientInfoPushResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pushHubClientInfo(request, requestOptions));
+    }
+
+    private async __pushHubClientInfo(
+        request: Evcloud.ocpi.HubClientInfoPushRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.HubClientInfoPushResponse>> {
+        const { version, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/hub/hubclientinfo/push`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.HubClientInfoPushResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/hub/hubclientinfo/push",
+        );
+    }
+
+    /**
+     * Fetches one of our locations (or an EVSE / connector of it) from a partner eMSP. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.CheckLocationRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.checkLocation({
+     *         version: "221",
+     *         partner_id: 7,
+     *         location_id: "LOC-AMS-1"
+     *     })
+     */
+    public checkLocation(
+        request: Evcloud.ocpi.CheckLocationRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncCheckResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__checkLocation(request, requestOptions));
+    }
+
+    private async __checkLocation(
+        request: Evcloud.ocpi.CheckLocationRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncCheckResponse>> {
+        const { version, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/locations/check`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncCheckResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/cpo/locations/check",
+        );
+    }
+
+    /**
+     * Fetches one of our sessions from a partner eMSP. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.CheckSessionRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.checkSession({
+     *         version: "221",
+     *         partner_id: 7,
+     *         session_id: "SES-20260930-0001"
+     *     })
+     */
+    public checkSession(
+        request: Evcloud.ocpi.CheckSessionRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncCheckResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__checkSession(request, requestOptions));
+    }
+
+    private async __checkSession(
+        request: Evcloud.ocpi.CheckSessionRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncCheckResponse>> {
+        const { version, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/sessions/check`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncCheckResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/cpo/sessions/check",
+        );
+    }
+
+    /**
+     * Fetches one of our CDRs from a partner eMSP. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.CheckCdrRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.checkCdr({
+     *         version: "221",
+     *         partner_id: 7,
+     *         cdr_id: "CDR-1"
+     *     })
+     */
+    public checkCdr(
+        request: Evcloud.ocpi.CheckCdrRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncCheckResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__checkCdr(request, requestOptions));
+    }
+
+    private async __checkCdr(
+        request: Evcloud.ocpi.CheckCdrRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncCheckResponse>> {
+        const { version, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/cdrs/check`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncCheckResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/cpo/cdrs/check",
+        );
+    }
+
+    /**
+     * Fetches one token by uid from a partner eMSP's Tokens sender. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.CheckTokenAsCpoSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.checkTokenAsCpo({
+     *         version: "221",
+     *         body: {
+     *             partner_id: 7,
+     *             token_uid: "04A2B3C4D5E6F7",
+     *             type: "RFID"
+     *         }
+     *     })
+     */
+    public checkTokenAsCpo(
+        request: Evcloud.ocpi.CheckTokenAsCpoSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncCheckResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__checkTokenAsCpo(request, requestOptions));
+    }
+
+    private async __checkTokenAsCpo(
+        request: Evcloud.ocpi.CheckTokenAsCpoSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncCheckResponse>> {
+        const { version, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/tokens/check`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncCheckResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/cpo/tokens/check",
+        );
+    }
+
+    /**
+     * Fetches one token by uid from a partner CPO's Tokens receiver. Reads only: the partner's answer is returned and nothing is stored. ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.CheckTokenAsEmspSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.checkTokenAsEmsp({
+     *         version: "221",
+     *         body: {
+     *             partner_id: 7,
+     *             token_uid: "04A2B3C4D5E6F7",
+     *             type: "RFID"
+     *         }
+     *     })
+     */
+    public checkTokenAsEmsp(
+        request: Evcloud.ocpi.CheckTokenAsEmspSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncCheckResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__checkTokenAsEmsp(request, requestOptions));
+    }
+
+    private async __checkTokenAsEmsp(
+        request: Evcloud.ocpi.CheckTokenAsEmspSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncCheckResponse>> {
+        const { version, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/emsp/tokens/check`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncCheckResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/emsp/tokens/check",
+        );
+    }
+
+    /**
+     * Fetches Terminals from a partner PTP's Payments Sender, page by page. Results are stored in the OCPI store. Pulls are incremental from the last sync; set ``full_replace=true`` for a full resync (``date_from`` is then ignored). ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.PullTerminalsSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pullTerminals({
+     *         version: "230",
+     *         partner_id: 7,
+     *         date_from: "2026-09-29T00:00:00Z",
+     *         limit: 100
+     *     })
+     */
+    public pullTerminals(
+        request: Evcloud.ocpi.PullTerminalsSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
+        return core.HttpResponsePromise.fromPromise(this.__pullTerminals(request, requestOptions));
+    }
+
+    private async __pullTerminals(
+        request: Evcloud.ocpi.PullTerminalsSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
+        const {
+            version,
+            partner_id: partnerId,
+            date_from: dateFrom,
+            date_to: dateTo,
+            offset,
+            limit,
+            full_replace: fullReplace,
+            background,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            partner_id: partnerId,
+            date_from: dateFrom !== undefined ? dateFrom : undefined,
+            date_to: dateTo !== undefined ? dateTo : undefined,
+            offset,
+            limit,
+            full_replace: fullReplace,
+            background,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/payments/terminals/pull`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/cpo/payments/terminals/pull",
+        );
+    }
+
+    /**
+     * Fetches FinancialAdviceConfirmations from a partner PTP, page by page. Results are stored in the OCPI store. Pulls are incremental from the last sync; set ``full_replace=true`` for a full resync (``date_from`` is then ignored). ``partner_id`` is the roaming partner id (``roaming_partner_id``), not the operation id from ``GET /ocpi/partners``.
+     *
+     * @param {Evcloud.ocpi.PullFinancialAdviceSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pullFinancialAdvice({
+     *         version: "230",
+     *         partner_id: 7,
+     *         date_from: "2026-09-29T00:00:00Z",
+     *         limit: 100
+     *     })
+     */
+    public pullFinancialAdvice(
+        request: Evcloud.ocpi.PullFinancialAdviceSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncPullAnswer> {
+        return core.HttpResponsePromise.fromPromise(this.__pullFinancialAdvice(request, requestOptions));
+    }
+
+    private async __pullFinancialAdvice(
+        request: Evcloud.ocpi.PullFinancialAdviceSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncPullAnswer>> {
+        const {
+            version,
+            partner_id: partnerId,
+            date_from: dateFrom,
+            date_to: dateTo,
+            offset,
+            limit,
+            full_replace: fullReplace,
+            background,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            partner_id: partnerId,
+            date_from: dateFrom !== undefined ? dateFrom : undefined,
+            date_to: dateTo !== undefined ? dateTo : undefined,
+            offset,
+            limit,
+            full_replace: fullReplace,
+            background,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/payments/financial-advice-confirmations/pull`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncPullAnswer, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/sync/{version}/cpo/payments/financial-advice-confirmations/pull",
+        );
+    }
+
+    /**
+     * Poll the job a background pull answered with. 404 for an unknown job or one of another workspace.
+     *
+     * @param {Evcloud.ocpi.PullJobStatusSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pullJobStatus({
+     *         job_id: "pull-3f1c9e8a"
+     *     })
+     */
+    public pullJobStatus(
+        request: Evcloud.ocpi.PullJobStatusSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SyncJobResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pullJobStatus(request, requestOptions));
+    }
+
+    private async __pullJobStatus(
+        request: Evcloud.ocpi.PullJobStatusSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SyncJobResponse>> {
+        const { job_id: jobId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/pull-jobs/${core.url.encodePathParam(jobId)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SyncJobResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/ocpi/sync/pull-jobs/{job_id}");
+    }
+
+    /**
+     * Lists the objects a durable bulk token push did not deliver, ordered by object id. ``final`` tells a refusal the job did not retry from one still failing after its last retry pass. Pass ``next_after`` back as ``after`` for the next page.
+     *
+     * @param {Evcloud.ocpi.PushJobFailuresSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.pushJobFailures({
+     *         job_id: "pull-3f1c9e8a",
+     *         limit: 100
+     *     })
+     */
+    public pushJobFailures(
+        request: Evcloud.ocpi.PushJobFailuresSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.PushJobFailuresResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pushJobFailures(request, requestOptions));
+    }
+
+    private async __pushJobFailures(
+        request: Evcloud.ocpi.PushJobFailuresSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.PushJobFailuresResponse>> {
+        const { job_id: jobId, after, limit } = request;
+        const _queryParams: Record<string, unknown> = {
+            after,
+            limit,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/push-jobs/${core.url.encodePathParam(jobId)}/failures`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.PushJobFailuresResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/ocpi/sync/push-jobs/{job_id}/failures",
+        );
+    }
+
+    /**
+     * ``PENDING`` until a partner's push workflow ends, then its final state. 404 for an unknown delivery or one of another workspace.
+     *
+     * @param {Evcloud.ocpi.DeliveryStatusSyncRequest} request
+     * @param {SyncClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.sync.deliveryStatus({
+     *         delivery_id: "push:22222222-2222-2222-2222-222222222222:locations:LOC-AMS-1:7:1762848000000"
+     *     })
+     */
+    public deliveryStatus(
+        request: Evcloud.ocpi.DeliveryStatusSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.DeliveryStatusResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__deliveryStatus(request, requestOptions));
+    }
+
+    private async __deliveryStatus(
+        request: Evcloud.ocpi.DeliveryStatusSyncRequest,
+        requestOptions?: SyncClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.DeliveryStatusResponse>> {
+        const { delivery_id: deliveryId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/sync/deliveries/${core.url.encodePathParam(deliveryId)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.DeliveryStatusResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/ocpi/sync/deliveries/{delivery_id}",
         );
     }
 }

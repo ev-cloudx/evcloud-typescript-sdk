@@ -79,7 +79,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -105,7 +105,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -118,7 +118,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs").respondWith().statusCode(502).jsonBody(rawResponseBody).build();
 
@@ -131,7 +131,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -210,7 +210,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs/cdr_id").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -225,7 +225,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs/cdr_id").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
 
@@ -240,7 +240,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs/cdr_id").respondWith().statusCode(409).jsonBody(rawResponseBody).build();
 
@@ -270,7 +270,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs/cdr_id").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -285,7 +285,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs/cdr_id").respondWith().statusCode(502).jsonBody(rawResponseBody).build();
 
@@ -300,7 +300,7 @@ describe("CdrsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { detail: "detail" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/cpo/cdrs/cdr_id").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 

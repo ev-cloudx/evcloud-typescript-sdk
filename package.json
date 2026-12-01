@@ -1,6 +1,6 @@
 {
     "name": "evcloud",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -32,6 +32,50 @@
                 "default": "./dist/cjs/api/resources/health/exports.js"
             },
             "default": "./dist/cjs/api/resources/health/exports.js"
+        },
+        "./booking": {
+            "import": {
+                "types": "./dist/esm/api/resources/booking/exports.d.mts",
+                "default": "./dist/esm/api/resources/booking/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/booking/exports.d.ts",
+                "default": "./dist/cjs/api/resources/booking/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/booking/exports.js"
+        },
+        "./booking/locations": {
+            "import": {
+                "types": "./dist/esm/api/resources/booking/resources/locations/exports.d.mts",
+                "default": "./dist/esm/api/resources/booking/resources/locations/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/booking/resources/locations/exports.d.ts",
+                "default": "./dist/cjs/api/resources/booking/resources/locations/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/booking/resources/locations/exports.js"
+        },
+        "./booking/bookings": {
+            "import": {
+                "types": "./dist/esm/api/resources/booking/resources/bookings/exports.d.mts",
+                "default": "./dist/esm/api/resources/booking/resources/bookings/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/booking/resources/bookings/exports.d.ts",
+                "default": "./dist/cjs/api/resources/booking/resources/bookings/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/booking/resources/bookings/exports.js"
+        },
+        "./booking/health": {
+            "import": {
+                "types": "./dist/esm/api/resources/booking/resources/health/exports.d.mts",
+                "default": "./dist/esm/api/resources/booking/resources/health/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/booking/resources/health/exports.d.ts",
+                "default": "./dist/cjs/api/resources/booking/resources/health/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/booking/resources/health/exports.js"
         },
         "./cpo": {
             "import": {
@@ -120,6 +164,28 @@
                 "default": "./dist/cjs/api/resources/cpo/resources/locations/exports.js"
             },
             "default": "./dist/cjs/api/resources/cpo/resources/locations/exports.js"
+        },
+        "./cpo/ocpiChargingProfiles": {
+            "import": {
+                "types": "./dist/esm/api/resources/cpo/resources/ocpiChargingProfiles/exports.d.mts",
+                "default": "./dist/esm/api/resources/cpo/resources/ocpiChargingProfiles/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/cpo/resources/ocpiChargingProfiles/exports.d.ts",
+                "default": "./dist/cjs/api/resources/cpo/resources/ocpiChargingProfiles/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/cpo/resources/ocpiChargingProfiles/exports.js"
+        },
+        "./cpo/pushNotes": {
+            "import": {
+                "types": "./dist/esm/api/resources/cpo/resources/pushNotes/exports.d.mts",
+                "default": "./dist/esm/api/resources/cpo/resources/pushNotes/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/cpo/resources/pushNotes/exports.d.ts",
+                "default": "./dist/cjs/api/resources/cpo/resources/pushNotes/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/cpo/resources/pushNotes/exports.js"
         },
         "./cpo/sessions": {
             "import": {
@@ -219,6 +285,17 @@
                 "default": "./dist/cjs/api/resources/emsp/resources/tariffs/exports.js"
             },
             "default": "./dist/cjs/api/resources/emsp/resources/tariffs/exports.js"
+        },
+        "./emsp/commands": {
+            "import": {
+                "types": "./dist/esm/api/resources/emsp/resources/commands/exports.d.mts",
+                "default": "./dist/esm/api/resources/emsp/resources/commands/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/emsp/resources/commands/exports.d.ts",
+                "default": "./dist/cjs/api/resources/emsp/resources/commands/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/emsp/resources/commands/exports.js"
         },
         "./emsp/sessions": {
             "import": {
@@ -396,6 +473,105 @@
             },
             "default": "./dist/cjs/api/resources/ocpi/resources/sync/exports.js"
         },
+        "./ocpi/payments": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/payments/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/payments/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/payments/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/payments/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/payments/exports.js"
+        },
+        "./ocpi/ptp": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/ptp/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/ptp/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/ptp/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/ptp/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/ptp/exports.js"
+        },
+        "./ocpi/logs": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/logs/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/logs/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/logs/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/logs/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/logs/exports.js"
+        },
+        "./ocpi/workspace": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/workspace/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/workspace/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/workspace/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/workspace/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/workspace/exports.js"
+        },
+        "./ocpi/privacy": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/privacy/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/privacy/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/privacy/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/privacy/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/privacy/exports.js"
+        },
+        "./ocpi/roamingData": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/roamingData/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/roamingData/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/roamingData/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/roamingData/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/roamingData/exports.js"
+        },
+        "./ocpi/bookings": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/bookings/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/bookings/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/bookings/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/bookings/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/bookings/exports.js"
+        },
+        "./ocpi/broadcast": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/broadcast/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/broadcast/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/broadcast/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/broadcast/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/broadcast/exports.js"
+        },
+        "./ocpi/authorize": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/authorize/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/authorize/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/authorize/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/authorize/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/authorize/exports.js"
+        },
         "./ocpp": {
             "import": {
                 "types": "./dist/esm/api/resources/ocpp/exports.d.mts",
@@ -472,6 +648,28 @@
                 "default": "./dist/cjs/api/resources/proxy/resources/chargerPoints/exports.js"
             },
             "default": "./dist/cjs/api/resources/proxy/resources/chargerPoints/exports.js"
+        },
+        "./proxy/chargerAdmission": {
+            "import": {
+                "types": "./dist/esm/api/resources/proxy/resources/chargerAdmission/exports.d.mts",
+                "default": "./dist/esm/api/resources/proxy/resources/chargerAdmission/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/proxy/resources/chargerAdmission/exports.d.ts",
+                "default": "./dist/cjs/api/resources/proxy/resources/chargerAdmission/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/proxy/resources/chargerAdmission/exports.js"
+        },
+        "./proxy/registrationWindow": {
+            "import": {
+                "types": "./dist/esm/api/resources/proxy/resources/registrationWindow/exports.d.mts",
+                "default": "./dist/esm/api/resources/proxy/resources/registrationWindow/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/proxy/resources/registrationWindow/exports.d.ts",
+                "default": "./dist/cjs/api/resources/proxy/resources/registrationWindow/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/proxy/resources/registrationWindow/exports.js"
         },
         "./proxy/chargerRegistry": {
             "import": {

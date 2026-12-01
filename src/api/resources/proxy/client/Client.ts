@@ -4,12 +4,14 @@ import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { BackendSessionsClient } from "../resources/backendSessions/client/Client.js";
 import { BackendsClient } from "../resources/backends/client/Client.js";
+import { ChargerAdmissionClient } from "../resources/chargerAdmission/client/Client.js";
 import { ChargerPointsClient } from "../resources/chargerPoints/client/Client.js";
 import { ChargerRegistryClient } from "../resources/chargerRegistry/client/Client.js";
 import { ChargeSessionsClient } from "../resources/chargeSessions/client/Client.js";
 import { CommandsClient } from "../resources/commands/client/Client.js";
 import { ConfigurationClient } from "../resources/configuration/client/Client.js";
 import { FrameLogsClient } from "../resources/frameLogs/client/Client.js";
+import { RegistrationWindowClient } from "../resources/registrationWindow/client/Client.js";
 import { RoutingPoliciesClient } from "../resources/routingPolicies/client/Client.js";
 import { RoutingRulesClient } from "../resources/routingRules/client/Client.js";
 import { TokensClient } from "../resources/tokens/client/Client.js";
@@ -24,6 +26,8 @@ export class ProxyClient {
     protected _routingPolicies: RoutingPoliciesClient | undefined;
     protected _routingRules: RoutingRulesClient | undefined;
     protected _chargerPoints: ChargerPointsClient | undefined;
+    protected _chargerAdmission: ChargerAdmissionClient | undefined;
+    protected _registrationWindow: RegistrationWindowClient | undefined;
     protected _chargerRegistry: ChargerRegistryClient | undefined;
     protected _chargeSessions: ChargeSessionsClient | undefined;
     protected _backendSessions: BackendSessionsClient | undefined;
@@ -50,6 +54,14 @@ export class ProxyClient {
 
     public get chargerPoints(): ChargerPointsClient {
         return (this._chargerPoints ??= new ChargerPointsClient(this._options));
+    }
+
+    public get chargerAdmission(): ChargerAdmissionClient {
+        return (this._chargerAdmission ??= new ChargerAdmissionClient(this._options));
+    }
+
+    public get registrationWindow(): RegistrationWindowClient {
+        return (this._registrationWindow ??= new RegistrationWindowClient(this._options));
     }
 
     public get chargerRegistry(): ChargerRegistryClient {
