@@ -311,6 +311,29 @@ describe("ControlRequestsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.create({
+                charge_point_id: "x",
+                action: "SET_EVSE_INPUT_LIMIT",
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("create (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
         const rawResponseBody = {};
 
         server
@@ -330,7 +353,7 @@ describe("ControlRequestsClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("create (7)", async () => {
+    test("create (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
@@ -353,7 +376,7 @@ describe("ControlRequestsClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("create (8)", async () => {
+    test("create (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
@@ -376,7 +399,7 @@ describe("ControlRequestsClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("create (9)", async () => {
+    test("create (10)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
@@ -399,7 +422,7 @@ describe("ControlRequestsClient", () => {
         }).rejects.toThrow(Evcloud.ServiceUnavailableError);
     });
 
-    test("create (10)", async () => {
+    test("create (11)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charge_point_id: "x", action: "SET_EVSE_INPUT_LIMIT" };
@@ -596,6 +619,207 @@ describe("ControlRequestsClient", () => {
 
         await expect(async () => {
             return await client.energy.controlRequests.get({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("cancel (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            request_id: "6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            charge_point_id: "CP-AMS-001",
+            connector_id: 0,
+            action: "SET_EVSE_INPUT_LIMIT",
+            limit: 11000,
+            unit: "W",
+            valid_to: "2026-10-03T18:00:00Z",
+            result: "CANCELLED",
+            detail: "cancelled by the client",
+            tracking_id: "8f4e2a1c-6b3d-4c5e-9a7f-1b2c3d4e5f60",
+            created_at: "2026-10-03T10:00:00Z",
+            completed_at: "2026-10-03T10:00:04Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/cancel")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.energy.controlRequests.cancel({
+            request_id: "6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("cancel (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("cancel (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("cancel (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("cancel (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("cancel (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("cancel (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("cancel (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
+                request_id: "request_id",
+            });
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("cancel (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/energy-management/control-requests/request_id/cancel")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.energy.controlRequests.cancel({
                 request_id: "request_id",
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);

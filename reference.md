@@ -1902,7 +1902,7 @@ await client.cpo.chargePoints.create({
 </dl>
 </details>
 
-<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;string&gt;</code></summary>
+<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;Record&lt;string, unknown&gt;&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1918,7 +1918,7 @@ Server-Sent Events: every EVSE status and connector change of your workspace, as
 
 Filters narrow the stream and combine: ``location_id`` (one Location), ``location_id`` + ``evse_uid`` (one EVSE; a uid is unique within its Location only, so ``evse_uid`` alone is 422), ``charge_point_id`` (the EVSEs placed on that charge point when the stream opens; 404 when it is not in your workspace).
 
-Frames: ``retry: 3000`` first; then ``event: evse_status`` or ``event: connector``, ``id: <CloudEvent id>`` and ``data: <CloudEvent JSON>`` (an OCPI 2.3.0 EVSE or Connector in ``data``). ``event: resync`` means events may have been missed: reload the state. A ``: ping`` comment comes after 15 s without a frame. The server may end the stream: reconnect. Live events switched off, the event bus down or the stream cap reached answer 502: retry later, or poll the list routes. 503 (with ``Retry-After``) when this server already relays its maximum of open streams.
+Frames: ``retry: 3000`` first; then ``event: evse_status`` or ``event: connector``, ``id: <CloudEvent id>`` and ``data: <CloudEvent JSON>`` (an OCPI 2.3.0 EVSE or Connector in ``data``). ``event: resync`` means events may have been missed: reload the state. A ``: ping`` comment comes after 15 s without a frame. The server may end the stream: reconnect. 503 with ``Retry-After`` when the gateway's live events are switched off, its event bus is down or its stream cap is reached, and when this server already relays its maximum of open streams: retry later, or poll the list routes.
 </dd>
 </dl>
 </dd>
@@ -4228,7 +4228,7 @@ const response = page.response;
 </dl>
 </details>
 
-<details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;string&gt;</code></summary>
+<details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;Record&lt;string, unknown&gt;&gt;</code></summary>
 <dl>
 <dd>
 
@@ -4242,7 +4242,7 @@ const response = page.response;
 
 Server-Sent Events: every Session change of your workspace, as it is committed. ``location_id``, ``charge_point_id`` and ``session_id`` narrow it together (404 when ``charge_point_id`` is not a charger of your workspace). Changes only: open the stream first, then read the current state from the list routes.
 
-Frames: ``retry: 3000`` first; then one frame per change (``event``, ``id``, ``data``), ``event: resync`` when events may have been missed (reload the state), and a ``: ping`` comment after 15 s without a frame. The server may end the stream: reconnect. Live events switched off, the event bus down or the stream cap reached answer 502: retry later, or poll the list routes. 503 (with ``Retry-After``) when this server already relays its maximum of open streams.
+Frames: ``retry: 3000`` first; then one frame per change (``event``, ``id``, ``data``), ``event: resync`` when events may have been missed (reload the state), and a ``: ping`` comment after 15 s without a frame. The server may end the stream: reconnect. 503 with ``Retry-After`` when the gateway's live events are switched off, its event bus is down or its stream cap is reached, and when this server already relays its maximum of open streams: retry later, or poll the list routes.
 </dd>
 </dl>
 </dd>
@@ -9319,6 +9319,71 @@ await client.energy.controlRequests.get({
 <dd>
 
 **request:** `Evcloud.energy.GetControlRequestsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ControlRequestsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.energy.controlRequests.<a href="/src/api/resources/energy/resources/controlRequests/client/Client.ts">cancel</a>({ ...params }) -> Evcloud.ControlRequestResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stops tracking a PENDING request: its result becomes CANCELLED. A request that already finished keeps its outcome and the call returns 409; cancelling a CANCELLED request again returns it. A command already sent is not recalled: to remove a limit the charger accepted, send CLEAR_EVSE_INPUT_LIMIT.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.energy.controlRequests.cancel({
+    request_id: "6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.energy.CancelControlRequestsRequest` 
     
 </dd>
 </dl>

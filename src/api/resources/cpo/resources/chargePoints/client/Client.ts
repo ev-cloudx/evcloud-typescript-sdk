@@ -245,19 +245,19 @@ export class ChargePointsClient {
      *
      * Filters narrow the stream and combine: ``location_id`` (one Location), ``location_id`` + ``evse_uid`` (one EVSE; a uid is unique within its Location only, so ``evse_uid`` alone is 422), ``charge_point_id`` (the EVSEs placed on that charge point when the stream opens; 404 when it is not in your workspace).
      *
-     * Frames: ``retry: 3000`` first; then ``event: evse_status`` or ``event: connector``, ``id: <CloudEvent id>`` and ``data: <CloudEvent JSON>`` (an OCPI 2.3.0 EVSE or Connector in ``data``). ``event: resync`` means events may have been missed: reload the state. A ``: ping`` comment comes after 15 s without a frame. The server may end the stream: reconnect. Live events switched off, the event bus down or the stream cap reached answer 502: retry later, or poll the list routes. 503 (with ``Retry-After``) when this server already relays its maximum of open streams.
+     * Frames: ``retry: 3000`` first; then ``event: evse_status`` or ``event: connector``, ``id: <CloudEvent id>`` and ``data: <CloudEvent JSON>`` (an OCPI 2.3.0 EVSE or Connector in ``data``). ``event: resync`` means events may have been missed: reload the state. A ``: ping`` comment comes after 15 s without a frame. The server may end the stream: reconnect. 503 with ``Retry-After`` when the gateway's live events are switched off, its event bus is down or its stream cap is reached, and when this server already relays its maximum of open streams: retry later, or poll the list routes.
      */
     public streamEvents(
         request: Evcloud.cpo.StreamEventsChargePointsRequest = {},
         requestOptions?: ChargePointsClient.RequestOptions,
-    ): core.HttpResponsePromise<core.Stream<string>> {
+    ): core.HttpResponsePromise<core.Stream<Record<string, unknown>>> {
         return core.HttpResponsePromise.fromPromise(this.__streamEvents(request, requestOptions));
     }
 
     private async __streamEvents(
         request: Evcloud.cpo.StreamEventsChargePointsRequest = {},
         requestOptions?: ChargePointsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<core.Stream<string>>> {
+    ): Promise<core.WithRawResponse<core.Stream<Record<string, unknown>>>> {
         const {
             location_id: locationId,
             evse_uid: evseUid,
@@ -326,6 +326,8 @@ export class ChargePointsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:

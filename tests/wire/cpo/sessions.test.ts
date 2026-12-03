@@ -135,7 +135,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = 'event: \ndata: "string"\n\n';
+        const rawResponseBody = 'event: \ndata: {"key":"value"}\n\n';
 
         server
             .mockEndpoint()
@@ -150,7 +150,11 @@ describe("SessionsClient", () => {
         for await (const event of response) {
             events.push(event);
         }
-        expect(events).toEqual(["string"]);
+        expect(events).toEqual([
+            {
+                key: "value",
+            },
+        ]);
     });
 
     test("stream_events (2)", async () => {
@@ -249,6 +253,25 @@ describe("SessionsClient", () => {
     });
 
     test("stream_events (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/cpo/sessions/events")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cpo.sessions.streamEvents();
+        }).rejects.toThrow(Evcloud.ServiceUnavailableError);
+    });
+
+    test("stream_events (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 

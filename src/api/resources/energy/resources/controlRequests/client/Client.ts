@@ -155,6 +155,7 @@ export class ControlRequestsClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -233,6 +234,8 @@ export class ControlRequestsClient {
                     throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
@@ -355,6 +358,104 @@ export class ControlRequestsClient {
             _response.rawResponse,
             "GET",
             "/energy-management/control-requests/{request_id}",
+        );
+    }
+
+    /**
+     * Stops tracking a PENDING request: its result becomes CANCELLED. A request that already finished keeps its outcome and the call returns 409; cancelling a CANCELLED request again returns it. A command already sent is not recalled: to remove a limit the charger accepted, send CLEAR_EVSE_INPUT_LIMIT.
+     *
+     * @param {Evcloud.energy.CancelControlRequestsRequest} request
+     * @param {ControlRequestsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.ServiceUnavailableError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.energy.controlRequests.cancel({
+     *         request_id: "6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+     *     })
+     */
+    public cancel(
+        request: Evcloud.energy.CancelControlRequestsRequest,
+        requestOptions?: ControlRequestsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.ControlRequestResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__cancel(request, requestOptions));
+    }
+
+    private async __cancel(
+        request: Evcloud.energy.CancelControlRequestsRequest,
+        requestOptions?: ControlRequestsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.ControlRequestResponse>> {
+        const { request_id: requestId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `energy-management/control-requests/${core.url.encodePathParam(requestId)}/cancel`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.ControlRequestResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 502:
+                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/energy-management/control-requests/{request_id}/cancel",
         );
     }
 }

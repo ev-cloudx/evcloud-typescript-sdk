@@ -149,19 +149,19 @@ export class SessionsClient {
     /**
      * Server-Sent Events: every Session change of your workspace, as it is committed. ``location_id``, ``charge_point_id`` and ``session_id`` narrow it together (404 when ``charge_point_id`` is not a charger of your workspace). Changes only: open the stream first, then read the current state from the list routes.
      *
-     * Frames: ``retry: 3000`` first; then one frame per change (``event``, ``id``, ``data``), ``event: resync`` when events may have been missed (reload the state), and a ``: ping`` comment after 15 s without a frame. The server may end the stream: reconnect. Live events switched off, the event bus down or the stream cap reached answer 502: retry later, or poll the list routes. 503 (with ``Retry-After``) when this server already relays its maximum of open streams.
+     * Frames: ``retry: 3000`` first; then one frame per change (``event``, ``id``, ``data``), ``event: resync`` when events may have been missed (reload the state), and a ``: ping`` comment after 15 s without a frame. The server may end the stream: reconnect. 503 with ``Retry-After`` when the gateway's live events are switched off, its event bus is down or its stream cap is reached, and when this server already relays its maximum of open streams: retry later, or poll the list routes.
      */
     public streamEvents(
         request: Evcloud.cpo.StreamEventsSessionsRequest = {},
         requestOptions?: SessionsClient.RequestOptions,
-    ): core.HttpResponsePromise<core.Stream<string>> {
+    ): core.HttpResponsePromise<core.Stream<Record<string, unknown>>> {
         return core.HttpResponsePromise.fromPromise(this.__streamEvents(request, requestOptions));
     }
 
     private async __streamEvents(
         request: Evcloud.cpo.StreamEventsSessionsRequest = {},
         requestOptions?: SessionsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<core.Stream<string>>> {
+    ): Promise<core.WithRawResponse<core.Stream<Record<string, unknown>>>> {
         const {
             location_id: locationId,
             charge_point_id: chargePointId,
@@ -232,6 +232,8 @@ export class SessionsClient {
                     throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 502:
                     throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Evcloud.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
                     throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
