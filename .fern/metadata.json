@@ -12,10 +12,10 @@
             "environment": "EvcloudEnvironment"
         }
     },
-    "originGitCommit": "5774ff80e2711a42a6ddb22c1a07d34022bcf272",
+    "originGitCommit": "bbc2ddbf5b736334bb2993d3ad374fd53a634676",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "0.3.2",
+    "requestedVersion": "0.3.3",
     "ciProvider": "github",
-    "sdkVersion": "0.3.2"
+    "sdkVersion": "0.3.3"
 }
