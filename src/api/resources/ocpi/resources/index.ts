@@ -39,6 +39,8 @@ export * from "./ptp/types/index.js";
 export * from "./roamingData/client/requests/index.js";
 export * as roamingData from "./roamingData/index.js";
 export * from "./roamingData/types/index.js";
+export * from "./roamingPartners/client/requests/index.js";
+export * as roamingPartners from "./roamingPartners/index.js";
 export * from "./sync/client/requests/index.js";
 export * as sync from "./sync/index.js";
 export * from "./sync/types/index.js";

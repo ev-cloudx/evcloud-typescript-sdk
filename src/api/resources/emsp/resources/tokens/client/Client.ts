@@ -24,7 +24,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Tokens you issued, filtered by status, type or text in uid, contract id or printed number.
+     * Admin or SDK token. Tokens you issued, filtered by status, type or text in uid, contract id or printed number.
      *
      * @param {Evcloud.emsp.ListTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -139,7 +139,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Creates the token as PROVISIONED; with ``auto_activate`` it is pushed to roaming partners and stored ACTIVE. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+     * Admin or SDK token. Creates the token as PROVISIONED; with ``auto_activate`` it is pushed to roaming partners and stored ACTIVE. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
      *
      * @param {Evcloud.emsp.ProvisionTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -244,7 +244,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
+     * Admin or SDK token. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
      *
      * @param {Evcloud.emsp.ResyncTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -343,7 +343,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. The batch is validated and created as a whole. With ``auto_activate`` each token is pushed in turn; a failed push is listed and that token stays PROVISIONED.
+     * Admin or SDK token. The batch is validated and created as a whole. With ``auto_activate`` each token is pushed in turn; a failed push is listed and that token stays PROVISIONED.
      *
      * @param {Evcloud.emsp.EmspTokenBulkCreate} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -447,7 +447,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. One token you issued.
+     * Admin or SDK token. One token you issued.
      *
      * @param {Evcloud.emsp.GetTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -540,7 +540,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Only the fields sent change. ACTIVE and SUSPENDED tokens are pushed to partners again before the change is saved. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+     * Admin or SDK token. Only the fields sent change. ACTIVE and SUSPENDED tokens are pushed to partners again before the change is saved. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
      *
      * @param {Evcloud.emsp.EmspTokenUpdate} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -638,7 +638,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. PROVISIONED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+     * Admin or SDK token. PROVISIONED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
      *
      * @param {Evcloud.emsp.ActivateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -740,7 +740,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Lifecycle changes of the token, newest first.
+     * Admin or SDK token. Lifecycle changes of the token, newest first.
      *
      * @param {Evcloud.emsp.HistoryTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -862,7 +862,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. SUSPENDED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+     * Admin or SDK token. SUSPENDED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
      *
      * @param {Evcloud.emsp.ReactivateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -964,7 +964,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Final: any status except REVOKED. A token partners already have is pushed with ``valid: false`` first. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+     * Admin or SDK token. Final: any status except REVOKED. A token partners already have is pushed with ``valid: false`` first. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
      *
      * @param {Evcloud.emsp.RevokeTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1072,7 +1072,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. ACTIVE → SUSPENDED: pushed to partners with ``valid: false``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+     * Admin or SDK token. ACTIVE → SUSPENDED: pushed to partners with ``valid: false``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
      *
      * @param {Evcloud.emsp.SuspendTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.

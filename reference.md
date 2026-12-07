@@ -8357,7 +8357,7 @@ await client.emsp.cdrs.get({
 <dl>
 <dd>
 
-Admin only. Tokens you issued, filtered by status, type or text in uid, contract id or printed number.
+Admin or SDK token. Tokens you issued, filtered by status, type or text in uid, contract id or printed number.
 </dd>
 </dl>
 </dd>
@@ -8438,7 +8438,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Creates the token as PROVISIONED; with ``auto_activate`` it is pushed to roaming partners and stored ACTIVE. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+Admin or SDK token. Creates the token as PROVISIONED; with ``auto_activate`` it is pushed to roaming partners and stored ACTIVE. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
 </dd>
 </dl>
 </dd>
@@ -8511,7 +8511,7 @@ await client.emsp.tokens.provision({
 <dl>
 <dd>
 
-Admin only. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
+Admin or SDK token. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
 </dd>
 </dl>
 </dd>
@@ -8578,7 +8578,7 @@ await client.emsp.tokens.resync({
 <dl>
 <dd>
 
-Admin only. The batch is validated and created as a whole. With ``auto_activate`` each token is pushed in turn; a failed push is listed and that token stays PROVISIONED.
+Admin or SDK token. The batch is validated and created as a whole. With ``auto_activate`` each token is pushed in turn; a failed push is listed and that token stays PROVISIONED.
 </dd>
 </dl>
 </dd>
@@ -8650,7 +8650,7 @@ await client.emsp.tokens.bulkProvision({
 <dl>
 <dd>
 
-Admin only. One token you issued.
+Admin or SDK token. One token you issued.
 </dd>
 </dl>
 </dd>
@@ -8715,7 +8715,7 @@ await client.emsp.tokens.get({
 <dl>
 <dd>
 
-Admin only. Only the fields sent change. ACTIVE and SUSPENDED tokens are pushed to partners again before the change is saved. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+Admin or SDK token. Only the fields sent change. ACTIVE and SUSPENDED tokens are pushed to partners again before the change is saved. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
 </dd>
 </dl>
 </dd>
@@ -8781,7 +8781,7 @@ await client.emsp.tokens.update({
 <dl>
 <dd>
 
-Admin only. PROVISIONED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+Admin or SDK token. PROVISIONED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
 </dd>
 </dl>
 </dd>
@@ -8846,7 +8846,7 @@ await client.emsp.tokens.activate({
 <dl>
 <dd>
 
-Admin only. Lifecycle changes of the token, newest first.
+Admin or SDK token. Lifecycle changes of the token, newest first.
 </dd>
 </dl>
 </dd>
@@ -8927,7 +8927,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. SUSPENDED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+Admin or SDK token. SUSPENDED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
 </dd>
 </dl>
 </dd>
@@ -8992,7 +8992,7 @@ await client.emsp.tokens.reactivate({
 <dl>
 <dd>
 
-Admin only. Final: any status except REVOKED. A token partners already have is pushed with ``valid: false`` first. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+Admin or SDK token. Final: any status except REVOKED. A token partners already have is pushed with ``valid: false`` first. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
 </dd>
 </dl>
 </dd>
@@ -9060,7 +9060,7 @@ await client.emsp.tokens.revoke({
 <dl>
 <dd>
 
-Admin only. ACTIVE → SUSPENDED: pushed to partners with ``valid: false``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
+Admin or SDK token. ACTIVE → SUSPENDED: pushed to partners with ``valid: false``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
 </dd>
 </dl>
 </dd>
@@ -10114,6 +10114,273 @@ await client.ocpi.partners.update({
 <dd>
 
 **requestOptions:** `PartnersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi RoamingPartners
+<details><summary><code>client.ocpi.roamingPartners.<a href="/src/api/resources/ocpi/resources/roamingPartners/client/Client.ts">create</a>({ ...params }) -> Evcloud.RoamingPartnerResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds the party (``country_code`` + ``party_id``) to your workspace's roaming-partner catalog. A party whose catalog partner was removed is restored instead (same ``id``). 409 while the party already has a live catalog partner. File partner operations under it with ``roaming_partner_id`` in ``POST /ocpi/partners``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.roamingPartners.create({
+    name: "Example eMSP GmbH",
+    country_code: "DE",
+    party_id: "EMS",
+    roles: ["EMSP"],
+    ocpi_versions: ["2.2.1"],
+    website_url: "https://emsp.example.com"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.RoamingPartnerCreateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RoamingPartnersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.roamingPartners.<a href="/src/api/resources/ocpi/resources/roamingPartners/client/Client.ts">get</a>({ ...params }) -> Evcloud.RoamingPartnerResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One live catalog partner of your workspace; 404 when unknown or removed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.roamingPartners.get({
+    roaming_partner_id: 3
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetRoamingPartnersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RoamingPartnersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.roamingPartners.<a href="/src/api/resources/ocpi/resources/roamingPartners/client/Client.ts">remove</a>({ ...params }) -> Evcloud.RoamingPartnerResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Admin role required.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.roamingPartners.remove({
+    roaming_partner_id: 3
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.RemoveRoamingPartnersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RoamingPartnersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.roamingPartners.<a href="/src/api/resources/ocpi/resources/roamingPartners/client/Client.ts">update</a>({ ...params }) -> Evcloud.RoamingPartnerResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields you send: ``name``, ``website_url`` (``null`` clears it), ``country_code`` / ``party_id``. 409 when the new party belongs to another live catalog partner, or while a partner operation is still filed under the old party.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.roamingPartners.update({
+    roaming_partner_id: 3,
+    name: "Example eMSP AG"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.RoamingPartnerUpdateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RoamingPartnersClient.RequestOptions` 
     
 </dd>
 </dl>

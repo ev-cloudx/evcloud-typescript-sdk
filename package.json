@@ -1,6 +1,6 @@
 {
     "name": "evcloud",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "private": false,
     "repository": {
         "type": "git",
@@ -406,6 +406,17 @@
                 "default": "./dist/cjs/api/resources/ocpi/resources/partners/exports.js"
             },
             "default": "./dist/cjs/api/resources/ocpi/resources/partners/exports.js"
+        },
+        "./ocpi/roamingPartners": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/roamingPartners/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/roamingPartners/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/roamingPartners/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/roamingPartners/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/roamingPartners/exports.js"
         },
         "./ocpi/credentials": {
             "import": {

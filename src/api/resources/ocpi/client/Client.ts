@@ -17,6 +17,7 @@ import { PaymentsClient } from "../resources/payments/client/Client.js";
 import { PrivacyClient } from "../resources/privacy/client/Client.js";
 import { PtpClient } from "../resources/ptp/client/Client.js";
 import { RoamingDataClient } from "../resources/roamingData/client/Client.js";
+import { RoamingPartnersClient } from "../resources/roamingPartners/client/Client.js";
 import { SyncClient } from "../resources/sync/client/Client.js";
 import { WorkspaceClient } from "../resources/workspace/client/Client.js";
 
@@ -28,6 +29,7 @@ export class OcpiClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<OcpiClient.Options>;
     protected _invites: InvitesClient | undefined;
     protected _partners: PartnersClient | undefined;
+    protected _roamingPartners: RoamingPartnersClient | undefined;
     protected _credentials: CredentialsClient | undefined;
     protected _credentialTokens: CredentialTokensClient | undefined;
     protected _connections: ConnectionsClient | undefined;
@@ -54,6 +56,10 @@ export class OcpiClient {
 
     public get partners(): PartnersClient {
         return (this._partners ??= new PartnersClient(this._options));
+    }
+
+    public get roamingPartners(): RoamingPartnersClient {
+        return (this._roamingPartners ??= new RoamingPartnersClient(this._options));
     }
 
     public get credentials(): CredentialsClient {

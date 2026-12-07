@@ -1219,7 +1219,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server
@@ -1425,7 +1429,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server
@@ -1631,7 +1639,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server
@@ -1837,7 +1849,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server
@@ -2043,7 +2059,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server
@@ -2249,7 +2269,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server
@@ -2453,7 +2477,11 @@ describe("SyncClient", () => {
             upserted: 118,
             complete: true,
             duration_ms: 842,
+            status: "PARTIAL",
+            skipped_total: 2,
             skipped_invalid: 2,
+            skipped_invalid_samples: [{ id: "LOC-7", field: "address", message: "Field required" }],
+            skip_message: "2 objects failed validation",
         };
 
         server

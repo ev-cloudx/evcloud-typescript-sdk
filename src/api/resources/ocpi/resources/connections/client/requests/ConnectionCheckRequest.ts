@@ -13,7 +13,7 @@ import type * as Evcloud from "../../../../../../index.js";
 export interface ConnectionCheckRequest {
     /** OCPI version: ``211`` (2.1.1), ``221`` (2.2.1) or ``230`` (2.3.0). */
     version: Evcloud.ocpi.CheckConnectionsRequestVersion;
-    /** Our OCPI role for this partner (``hub``: 2.3.0 only). */
+    /** Our OCPI role for this partner (``hub``: 2.2.1 and 2.3.0). */
     role: Evcloud.ocpi.CheckConnectionsRequestRole;
     /** The partner's ``id`` from GET /ocpi/partners (not its ``roaming_partner_id``). */
     partner_id: number;
