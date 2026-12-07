@@ -19219,7 +19219,7 @@ await client.proxy.registrationWindow.setGroup({
 <dl>
 <dd>
 
-Adds the charger to the registry so the proxy accepts its connection. ``charge_point_id`` in the body must equal the one in the path. Send ``Idempotency-Key`` to retry safely.
+Adds the charger to the registry so the proxy accepts its connection. The path names the charger; ``charge_point_id`` in the body is optional and, when sent, must equal it. Send ``Idempotency-Key`` to retry safely.
 </dd>
 </dl>
 </dd>

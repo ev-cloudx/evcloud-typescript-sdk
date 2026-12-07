@@ -15,6 +15,6 @@ export interface StatusCredentialsRequest {
     version: Evcloud.ocpi.StatusCredentialsRequestVersion;
     /** Our OCPI role for this partner. */
     role: Evcloud.ocpi.StatusCredentialsRequestRole;
-    /** Roaming partner to talk to: the ``roaming_partner_id`` from ``GET /ocpi/partners``, not its ``id``. */
+    /** Roaming partner: its ``roaming_partner_id`` from ``GET /ocpi/partners``. An operation ``id`` is accepted too; pass one when the roaming partner has several operations for this version and role. */
     partner_id: number;
 }

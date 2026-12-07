@@ -88,6 +88,30 @@ describe("TokensClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { id_token: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/cpo/tokens")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cpo.tokens.create({
+                body: {
+                    id_token: "x",
+                },
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("create (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { id_token: "x" };
         const rawResponseBody = {};
 
         server
@@ -108,7 +132,7 @@ describe("TokensClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("create (5)", async () => {
+    test("create (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { id_token: "x" };
@@ -132,7 +156,7 @@ describe("TokensClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("create (6)", async () => {
+    test("create (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { id_token: "x" };
@@ -156,7 +180,7 @@ describe("TokensClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("create (7)", async () => {
+    test("create (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { id_token: "x" };

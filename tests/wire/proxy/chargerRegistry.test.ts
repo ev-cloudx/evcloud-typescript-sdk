@@ -50,7 +50,7 @@ describe("ChargerRegistryClient", () => {
     test("register (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { charge_point_id: "x" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -65,7 +65,6 @@ describe("ChargerRegistryClient", () => {
         await expect(async () => {
             return await client.proxy.chargerRegistry.register({
                 charge_point_idPathParam: "charge_point_idPathParam",
-                charge_point_id: "x",
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -73,7 +72,7 @@ describe("ChargerRegistryClient", () => {
     test("register (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { charge_point_id: "x" };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -88,7 +87,6 @@ describe("ChargerRegistryClient", () => {
         await expect(async () => {
             return await client.proxy.chargerRegistry.register({
                 charge_point_idPathParam: "charge_point_idPathParam",
-                charge_point_id: "x",
             });
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
@@ -96,7 +94,7 @@ describe("ChargerRegistryClient", () => {
     test("register (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { charge_point_id: "x" };
+        const rawRequestBody = {};
         const rawResponseBody = {};
 
         server
@@ -111,7 +109,6 @@ describe("ChargerRegistryClient", () => {
         await expect(async () => {
             return await client.proxy.chargerRegistry.register({
                 charge_point_idPathParam: "charge_point_idPathParam",
-                charge_point_id: "x",
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
@@ -119,7 +116,7 @@ describe("ChargerRegistryClient", () => {
     test("register (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { charge_point_id: "x" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -134,7 +131,6 @@ describe("ChargerRegistryClient", () => {
         await expect(async () => {
             return await client.proxy.chargerRegistry.register({
                 charge_point_idPathParam: "charge_point_idPathParam",
-                charge_point_id: "x",
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
@@ -142,7 +138,7 @@ describe("ChargerRegistryClient", () => {
     test("register (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { charge_point_id: "x" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -157,7 +153,6 @@ describe("ChargerRegistryClient", () => {
         await expect(async () => {
             return await client.proxy.chargerRegistry.register({
                 charge_point_idPathParam: "charge_point_idPathParam",
-                charge_point_id: "x",
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
@@ -165,7 +160,7 @@ describe("ChargerRegistryClient", () => {
     test("register (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { charge_point_id: "x" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -180,7 +175,6 @@ describe("ChargerRegistryClient", () => {
         await expect(async () => {
             return await client.proxy.chargerRegistry.register({
                 charge_point_idPathParam: "charge_point_idPathParam",
-                charge_point_id: "x",
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });

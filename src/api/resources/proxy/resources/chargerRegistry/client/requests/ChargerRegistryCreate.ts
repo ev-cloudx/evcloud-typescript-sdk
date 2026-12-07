@@ -9,7 +9,7 @@
  *     }
  */
 export interface ChargerRegistryCreate {
-    /** The charger's OCPP identity; the body's ``charge_point_id`` must equal it. */
+    /** The charger's OCPP identity; a body ``charge_point_id``, if sent, must equal it. */
     charge_point_idPathParam: string;
     /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
     "Idempotency-Key"?: string | null;
@@ -23,7 +23,8 @@ export interface ChargerRegistryCreate {
     security_profile?: number | null;
     metadata_?: Record<string, unknown> | null;
     workspace_id?: string | null;
-    charge_point_id: string;
+    /** Optional; when sent it must equal the path's charge_point_id. */
+    charge_point_id?: string | null;
     basic_auth_password?: string | null;
     created_at?: string | null;
 }

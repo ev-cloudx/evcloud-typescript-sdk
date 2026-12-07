@@ -31,6 +31,7 @@ export class TokensClient {
      *
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -96,6 +97,8 @@ export class TokensClient {
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,

@@ -7,7 +7,7 @@
  * shape differs between 2.1.1 and 2.2.1+); the gateway validates it.
  */
 export interface CredentialsHandshakeRequest {
-    /** Roaming partner: its ``roaming_partner_id`` from GET /ocpi/partners. */
+    /** Roaming partner: its ``roaming_partner_id`` from GET /ocpi/partners. An operation ``id`` is accepted too; pass one when the roaming partner has several operations for this version and role. */
     partner_id: number;
     /** Partner versions URL (required on POST). */
     partner_url?: (string | null) | undefined;
