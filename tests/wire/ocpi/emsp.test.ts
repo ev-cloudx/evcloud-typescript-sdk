@@ -78,7 +78,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -132,7 +132,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -159,7 +159,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -186,7 +186,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -268,7 +268,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -296,7 +296,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -352,7 +352,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -380,7 +380,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -408,7 +408,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { string: { key: "value" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -521,7 +521,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -546,7 +546,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -596,7 +596,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -621,7 +621,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -646,7 +646,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -727,7 +727,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { profile_type: "CHEAP" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -752,7 +752,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { profile_type: "CHEAP" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -802,7 +802,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { profile_type: "CHEAP" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -827,7 +827,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { profile_type: "CHEAP" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -852,7 +852,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { profile_type: "CHEAP" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -933,7 +933,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -957,7 +957,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1005,7 +1005,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1029,7 +1029,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1053,7 +1053,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1157,7 +1157,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charging_profile: { charging_rate_unit: "W" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1184,7 +1184,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charging_profile: { charging_rate_unit: "W" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1238,7 +1238,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charging_profile: { charging_rate_unit: "W" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1265,7 +1265,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charging_profile: { charging_rate_unit: "W" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1292,7 +1292,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { charging_profile: { charging_rate_unit: "W" } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1373,7 +1373,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1396,7 +1396,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1442,7 +1442,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1465,7 +1465,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1488,7 +1488,7 @@ describe("EmspClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -1503,6 +1503,159 @@ describe("EmspClient", () => {
                 version: "221",
                 session_id: "session_id",
                 partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("get_charging_profile_result (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            callback_suffix: "b1f6d7b0-4a52-4d7a-9a3e-2d3f1c9e8a11",
+            operation: "SET",
+            session_id: "SES-20260930-0001",
+            result: "ACCEPTED",
+            received_at: "2026-09-30T10:00:00Z",
+            partner_id: 7,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/b1f6d7b0-4a52-4d7a-9a3e-2d3f1c9e8a11")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.emsp.getChargingProfileResult({
+            callback_suffix: "b1f6d7b0-4a52-4d7a-9a3e-2d3f1c9e8a11",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_charging_profile_result (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/callback_suffix")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.getChargingProfileResult({
+                callback_suffix: "callback_suffix",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("get_charging_profile_result (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/callback_suffix")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.getChargingProfileResult({
+                callback_suffix: "callback_suffix",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("get_charging_profile_result (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/callback_suffix")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.getChargingProfileResult({
+                callback_suffix: "callback_suffix",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("get_charging_profile_result (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/callback_suffix")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.getChargingProfileResult({
+                callback_suffix: "callback_suffix",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("get_charging_profile_result (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/callback_suffix")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.getChargingProfileResult({
+                callback_suffix: "callback_suffix",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("get_charging_profile_result (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/emsp/charging-profiles/results/callback_suffix")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.getChargingProfileResult({
+                callback_suffix: "callback_suffix",
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });

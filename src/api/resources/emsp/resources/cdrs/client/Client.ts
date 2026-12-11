@@ -23,7 +23,7 @@ export class CdrsClient {
     }
 
     /**
-     * Charge detail records of your drivers, filtered by authorization, session, token or start time.
+     * Charge detail records of your drivers, filtered by party, location, invoice reference, authorization, session, token, start time or last update (date_from/date_to).
      *
      * @param {Evcloud.emsp.ListCdrsRequest} request
      * @param {CdrsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -54,6 +54,12 @@ export class CdrsClient {
                     token_uid: tokenUid,
                     from: from_,
                     to,
+                    date_from: dateFrom,
+                    date_to: dateTo,
+                    country_code: countryCode,
+                    party_id: partyId,
+                    location_id: locationId,
+                    invoice_reference_id: invoiceReferenceId,
                     after,
                     limit,
                 } = request;
@@ -63,6 +69,12 @@ export class CdrsClient {
                     token_uid: tokenUid,
                     from: from_ !== undefined ? from_ : undefined,
                     to: to !== undefined ? to : undefined,
+                    date_from: dateFrom !== undefined ? dateFrom : undefined,
+                    date_to: dateTo !== undefined ? dateTo : undefined,
+                    country_code: countryCode,
+                    party_id: partyId,
+                    location_id: locationId,
+                    invoice_reference_id: invoiceReferenceId,
                     after,
                     limit,
                 };
@@ -98,7 +110,10 @@ export class CdrsClient {
                 if (_response.error.reason === "status-code") {
                     switch (_response.error.statusCode) {
                         case 401:
-                            throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                            throw new Evcloud.UnauthorizedError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
                         case 422:
                             throw new Evcloud.UnprocessableEntityError(
                                 _response.error.body as Evcloud.HttpValidationError,
@@ -106,14 +121,17 @@ export class CdrsClient {
                             );
                         case 429:
                             throw new Evcloud.TooManyRequestsError(
-                                _response.error.body as unknown,
+                                _response.error.body as Evcloud.HttpErrorResponse,
                                 _response.rawResponse,
                             );
                         case 502:
-                            throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                            throw new Evcloud.BadGatewayError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
                         case 504:
                             throw new Evcloud.GatewayTimeoutError(
-                                _response.error.body as unknown,
+                                _response.error.body as Evcloud.HttpErrorResponse,
                                 _response.rawResponse,
                             );
                         default:
@@ -189,7 +207,7 @@ export class CdrsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `emsp/cdrs/${core.url.encodePathParam(cdrId)}`,
+                `emsp/cdrs/${core.url.encodePathParam(cdrId, errors.EvcloudError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -211,9 +229,15 @@ export class CdrsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 409:
                     throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -222,11 +246,20 @@ export class CdrsClient {
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

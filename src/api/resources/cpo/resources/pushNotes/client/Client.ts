@@ -67,7 +67,7 @@ export class PushNotesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `cpo/push-notes/${core.url.encodePathParam(noteId)}/resend`,
+                `cpo/push-notes/${core.url.encodePathParam(noteId, errors.EvcloudError)}/resend`,
             ),
             method: "POST",
             headers: _headers,
@@ -85,25 +85,40 @@ export class PushNotesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 403:
                     throw new Evcloud.ForbiddenError(
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -119,5 +134,113 @@ export class PushNotesClient {
             "POST",
             "/cpo/push-notes/{note_id}/resend",
         );
+    }
+
+    /**
+     * Admin only. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
+     *
+     * @param {Evcloud.cpo.DeletePushNotesRequest} request
+     * @param {PushNotesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.cpo.pushNotes.delete({
+     *         note_id: "topic-sessions-4821"
+     *     })
+     */
+    public delete(
+        request: Evcloud.cpo.DeletePushNotesRequest,
+        requestOptions?: PushNotesClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
+    }
+
+    private async __delete(
+        request: Evcloud.cpo.DeletePushNotesRequest,
+        requestOptions?: PushNotesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const { note_id: noteId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `cpo/push-notes/${core.url.encodePathParam(noteId, errors.EvcloudError)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/cpo/push-notes/{note_id}");
     }
 }

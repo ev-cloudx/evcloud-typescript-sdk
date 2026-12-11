@@ -12,48 +12,37 @@ describe("FrameLogsClient", () => {
         const rawResponseBody = {
             items: [
                 {
-                    charger_connection_id: "charger_connection_id",
+                    id: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+                    workspace_id: "0b6e7c1a-2f3d-4e5a-9b8c-7d6e5f4a3b2c",
+                    charge_point_id: "CP-AMS-001",
+                    charger_connection_id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a",
                     session_epoch: 1,
                     direction: "up",
-                    topic: "topic",
-                    message_type: 1,
-                    ocpp_message_id: "ocpp_message_id",
-                    action: "action",
-                    payload: { key: "value" },
-                    raw: "raw",
-                    id: "id",
-                    workspace_id: "workspace_id",
-                    charge_point_id: "charge_point_id",
-                    created_at: "2024-01-15T09:30:00Z",
+                    message_type: 2,
+                    ocpp_message_id: "19223201",
+                    action: "Heartbeat",
+                    payload: {},
+                    raw: '[2,"19223201","Heartbeat",{}]',
+                    created_at: "2026-10-03T10:00:00Z",
                 },
             ],
-            offset: 1,
-            limit: 1,
-            next_offset: 1,
+            offset: 0,
+            limit: 50,
         };
 
-        server
-            .mockEndpoint({ once: false })
-            .get("/proxy/logs")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
+        server.mockEndpoint().get("/proxy/logs").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
         const expected = rawResponseBody;
         const page = await client.proxy.frameLogs.list();
 
         expect(expected.items).toEqual(page.data);
-        expect(page.hasNextPage()).toBe(true);
-        const nextPage = await page.getNextPage();
-        expect(expected.items).toEqual(nextPage.data);
     });
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/logs").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -79,7 +68,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/logs").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -92,7 +81,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/logs").respondWith().statusCode(502).jsonBody(rawResponseBody).build();
 
@@ -105,7 +94,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/logs").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -119,31 +108,30 @@ describe("FrameLogsClient", () => {
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
-            charger_connection_id: "charger_connection_id",
+            id: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            workspace_id: "0b6e7c1a-2f3d-4e5a-9b8c-7d6e5f4a3b2c",
+            charge_point_id: "CP-AMS-001",
+            charger_connection_id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a",
             session_epoch: 1,
             direction: "up",
-            topic: "topic",
-            message_type: 1,
-            ocpp_message_id: "ocpp_message_id",
-            action: "action",
-            payload: { key: "value" },
-            raw: "raw",
-            id: "id",
-            workspace_id: "workspace_id",
-            charge_point_id: "charge_point_id",
-            created_at: "2024-01-15T09:30:00Z",
+            message_type: 2,
+            ocpp_message_id: "19223201",
+            action: "Heartbeat",
+            payload: {},
+            raw: '[2,"19223201","Heartbeat",{}]',
+            created_at: "2026-10-03T10:00:00Z",
         };
 
         server
             .mockEndpoint()
-            .get("/proxy/logs/frame_log_id")
+            .get("/proxy/logs/9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.proxy.frameLogs.get({
-            frame_log_id: "frame_log_id",
+            frame_log_id: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -152,7 +140,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -173,7 +161,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -215,7 +203,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -236,7 +224,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -257,7 +245,7 @@ describe("FrameLogsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()

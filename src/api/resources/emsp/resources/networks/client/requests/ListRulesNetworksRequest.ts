@@ -15,6 +15,14 @@ export interface ListRulesNetworksRequest {
     network_id: number;
     /** Only rules in effect now (ACTIVE), later, or ended; default ALL. */
     validity?: Evcloud.emsp.ListRulesNetworksRequestValidity | null;
+    /** Only INCLUDE or only EXCLUDE rules. */
+    rule_type?: Evcloud.emsp.ListRulesNetworksRequestRuleType | null;
+    /** Only rules that list this OCPI location id. */
+    location_id?: string | null;
+    /** Only rows updated at or after this time (inclusive). */
+    date_from?: string | null;
+    /** Only rows updated before this time (exclusive). */
+    date_to?: string | null;
     /** Cursor: the previous page's ``pagination.end_cursor``. Omit it for the first page. */
     after?: string | null;
     /** Maximum rows per page (default 50, max 200). */

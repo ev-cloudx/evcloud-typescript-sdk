@@ -70,7 +70,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/cpo/sessions").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -96,7 +96,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/cpo/sessions").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -109,7 +109,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/cpo/sessions").respondWith().statusCode(502).jsonBody(rawResponseBody).build();
 
@@ -122,7 +122,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/cpo/sessions").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -139,7 +139,7 @@ describe("SessionsClient", () => {
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(200)
             .sseBody(rawResponseBody)
@@ -161,11 +161,11 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -180,11 +180,11 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -203,7 +203,7 @@ describe("SessionsClient", () => {
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -218,11 +218,11 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(429)
             .jsonBody(rawResponseBody)
@@ -237,11 +237,11 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(502)
             .jsonBody(rawResponseBody)
@@ -260,7 +260,7 @@ describe("SessionsClient", () => {
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(503)
             .jsonBody(rawResponseBody)
@@ -275,11 +275,11 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
-            .get("/cpo/sessions/events")
+            .get("/cpo/events/sessions")
             .respondWith()
             .statusCode(504)
             .jsonBody(rawResponseBody)
@@ -349,7 +349,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -370,7 +370,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -433,7 +433,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -454,7 +454,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -475,7 +475,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -560,7 +560,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -581,7 +581,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -644,7 +644,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -665,7 +665,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -686,7 +686,7 @@ describe("SessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()

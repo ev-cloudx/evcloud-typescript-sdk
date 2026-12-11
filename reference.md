@@ -211,7 +211,7 @@ let page = await client.booking.locations.list({
     limit: 50
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -576,7 +576,7 @@ let page = await client.booking.bookings.list({
     limit: 50
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -1352,7 +1352,7 @@ let page = await client.cpo.authProviders.list({
     limit: 50
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -1639,7 +1639,7 @@ let page = await client.cpo.cdrs.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -1790,7 +1790,7 @@ let page = await client.cpo.chargePoints.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2449,7 +2449,7 @@ let page = await client.cpo.chargePoints.listCdrs({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2532,7 +2532,7 @@ let page = await client.cpo.chargePoints.listConnectors({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2615,7 +2615,7 @@ let page = await client.cpo.chargePoints.listEvses({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2702,7 +2702,7 @@ let page = await client.cpo.chargePoints.listSessions({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -2786,7 +2786,7 @@ let page = await client.cpo.connectors.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -3142,7 +3142,7 @@ let page = await client.cpo.evses.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -3551,7 +3551,7 @@ let page = await client.cpo.locations.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4140,6 +4140,71 @@ await client.cpo.pushNotes.resend({
 </dl>
 </details>
 
+<details><summary><code>client.cpo.pushNotes.<a href="/src/api/resources/cpo/resources/pushNotes/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cpo.pushNotes.delete({
+    note_id: "topic-sessions-4821"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.DeletePushNotesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PushNotesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Cpo Sessions
 <details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.SessionOut, Evcloud.SessionPage&gt;</code></summary>
 <dl>
@@ -4188,7 +4253,7 @@ let page = await client.cpo.sessions.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4470,7 +4535,7 @@ let page = await client.cpo.tariffs.listAssignments({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -4553,7 +4618,7 @@ let page = await client.cpo.tariffs.list({
     offset: 0
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -5673,7 +5738,7 @@ await client.emsp.health.get();
 <dl>
 <dd>
 
-Your own OCPP chargers and roaming CPOs' locations, filtered by area, text, CPO, connector, power, facilities and parking type, optionally scoped to a network. Each row carries a stable ``uid`` and its ``source`` (``OWN_OCPP`` or ``PARTNER_OCPI``).
+Your own OCPP chargers and roaming CPOs' locations, filtered by area, text, CPO, connector, power, facilities, parking type and last update (date_from/date_to), optionally scoped to a network. Each row carries a stable ``uid`` and its ``source`` (``OWN_OCPP`` or ``PARTNER_OCPI``).
 </dd>
 </dl>
 </dd>
@@ -5710,7 +5775,7 @@ let page = await client.emsp.locations.list({
     min_power: 50
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -6365,7 +6430,7 @@ await client.emsp.locations.get({
 <dl>
 <dd>
 
-Your base networks and the sub-networks that slice them.
+Your base networks and the sub-networks that slice them, filtered by name, CPO, country, type, parent, published state or last update (date_from/date_to).
 </dd>
 </dl>
 </dd>
@@ -6394,7 +6459,7 @@ let page = await client.emsp.networks.list({
     network_type: "TENANT"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -6713,7 +6778,7 @@ await client.emsp.networks.update({
 <dl>
 <dd>
 
-Partner locations of its CPOs, with its filters and active access rules applied.
+Partner locations of its CPOs, with its filters and active access rules applied, optionally by source, CPO, country or last update (date_from/date_to).
 </dd>
 </dl>
 </dd>
@@ -6744,7 +6809,7 @@ let page = await client.emsp.networks.listLocations({
     country: "NLD"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -6827,7 +6892,7 @@ let page = await client.emsp.networks.listRules({
     validity: "ACTIVE"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -7149,7 +7214,7 @@ await client.emsp.evses.status({
 <dl>
 <dd>
 
-Tariffs of the CPOs you reach, in OCPI 2.2.1 shape whatever version the CPO spoke, optionally for one CPO.
+Tariffs of the CPOs you reach, in OCPI 2.2.1 shape whatever version the CPO spoke, optionally for one CPO, type, currency or last update (date_from/date_to).
 </dd>
 </dl>
 </dd>
@@ -7180,7 +7245,7 @@ let page = await client.emsp.tariffs.list({
     party_id: "ABC"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -7372,7 +7437,7 @@ await client.emsp.tariffs.estimate({
 <dl>
 <dd>
 
-Commands you sent, newest first, filtered by type, status, route or time.
+Commands you sent, newest first, filtered by type, status, route, party, location, EVSE, session, token, creation time or last update (date_from/date_to).
 </dd>
 </dl>
 </dd>
@@ -7401,7 +7466,7 @@ let page = await client.emsp.commands.list({
     authorization_reference: "EZP-AUTH-0001"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8063,7 +8128,7 @@ await client.emsp.commands.clearChargingProfile({
 <dl>
 <dd>
 
-Sessions of your drivers on your own chargers and at partner CPOs, filtered by authorization, token, status or start time.
+Sessions of your drivers on your own chargers and at partner CPOs, filtered by party, location, EVSE, connector, authorization, token, status, start time or last update (date_from/date_to).
 </dd>
 </dl>
 </dd>
@@ -8092,7 +8157,7 @@ let page = await client.emsp.sessions.list({
     authorization_reference: "EZP-AUTH-0001"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8210,7 +8275,7 @@ await client.emsp.sessions.get({
 <dl>
 <dd>
 
-Charge detail records of your drivers, filtered by authorization, session, token or start time.
+Charge detail records of your drivers, filtered by party, location, invoice reference, authorization, session, token, start time or last update (date_from/date_to).
 </dd>
 </dl>
 </dd>
@@ -8239,7 +8304,7 @@ let page = await client.emsp.cdrs.list({
     session_id: "SESS-1"
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -8344,778 +8409,6 @@ await client.emsp.cdrs.get({
 </dl>
 </details>
 
-## Emsp Tokens
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.EmspTokenOut, Evcloud.EmspTokenPage&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. Tokens you issued, filtered by status, type or text in uid, contract id or printed number.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-const pageableResponse = await client.emsp.tokens.list({
-    status: "ACTIVE",
-    limit: 50
-});
-for await (const item of pageableResponse) {
-    console.log(item);
-}
-
-// Or you can manually iterate page-by-page
-let page = await client.emsp.tokens.list({
-    status: "ACTIVE",
-    limit: 50
-});
-while (page.hasNextPage()) {
-    page = page.getNextPage();
-}
-
-// You can also access the underlying response
-const response = page.response;
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.ListTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">provision</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. Creates the token as PROVISIONED; with ``auto_activate`` it is pushed to roaming partners and stored ACTIVE. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.provision({
-    body: {
-        uid: "ABC123",
-        type: "RFID",
-        contract_id: "NLSPIC00000001",
-        issuer: "Spirii",
-        country_code: "NL",
-        party_id: "SPI",
-        visual_number: "NL-SPI-000123"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.ProvisionTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">resync</a>({ ...params }) -> Evcloud.EmspTokenResyncOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.resync({
-    body: {
-        objects: ["tokens"]
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.ResyncTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">bulkProvision</a>({ ...params }) -> Evcloud.EmspTokenBulkOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. The batch is validated and created as a whole. With ``auto_activate`` each token is pushed in turn; a failed push is listed and that token stays PROVISIONED.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.bulkProvision({
-    tokens: [{
-            uid: "ABC123",
-            type: "RFID",
-            contract_id: "NLSPIC00000001",
-            issuer: "Spirii",
-            country_code: "NL",
-            party_id: "SPI"
-        }]
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.EmspTokenBulkCreate` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">get</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. One token you issued.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.get({
-    token_id: 1
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.GetTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">update</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. Only the fields sent change. ACTIVE and SUSPENDED tokens are pushed to partners again before the change is saved. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.update({
-    token_id: 1,
-    visual_number: "NL-SPI-000124"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.EmspTokenUpdate` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">activate</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. PROVISIONED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.activate({
-    token_id: 1
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.ActivateTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">history</a>({ ...params }) -> core.Page&lt;Evcloud.EmspTokenEventOut, Evcloud.EmspTokenEventPage&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. Lifecycle changes of the token, newest first.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-const pageableResponse = await client.emsp.tokens.history({
-    token_id: 1,
-    limit: 50
-});
-for await (const item of pageableResponse) {
-    console.log(item);
-}
-
-// Or you can manually iterate page-by-page
-let page = await client.emsp.tokens.history({
-    token_id: 1,
-    limit: 50
-});
-while (page.hasNextPage()) {
-    page = page.getNextPage();
-}
-
-// You can also access the underlying response
-const response = page.response;
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.HistoryTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">reactivate</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. SUSPENDED → ACTIVE: pushed to partners with ``valid: true``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.reactivate({
-    token_id: 1
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.ReactivateTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">revoke</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. Final: any status except REVOKED. A token partners already have is pushed with ``valid: false`` first. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.revoke({
-    token_id: 1,
-    body: {
-        reason: "Card lost"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.RevokeTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">suspend</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Admin or SDK token. ACTIVE → SUSPENDED: pushed to partners with ``valid: false``. If the push to roaming partners fails the call answers 502 and the token is left as it was; retry with the same Idempotency-Key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.emsp.tokens.suspend({
-    token_id: 1,
-    body: {
-        reason: "Unpaid invoice"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Evcloud.emsp.SuspendTokensRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TokensClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Energy ControlRequests
 <details><summary><code>client.energy.controlRequests.<a href="/src/api/resources/energy/resources/controlRequests/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.ControlRequestResponse, Evcloud.ControlRequestPage&gt;</code></summary>
 <dl>
@@ -9162,7 +8455,7 @@ let page = await client.energy.controlRequests.list({
     limit: 50
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -10737,6 +10030,80 @@ await client.ocpi.credentials.pullVersions({
 </dl>
 </details>
 
+<details><summary><code>client.ocpi.credentials.<a href="/src/api/resources/ocpi/resources/credentials/client/Client.ts">storeDirect</a>({ ...params }) -> Evcloud.DirectCredentialsOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For a handshake the caller ran itself, for a role the gateway has no mount for (NSP, NAP, SCSP, OTHER, HUB below 2.3.0). Stores the partner's Token C and our Token B with their versions URLs. ``our_token`` must be a live Token B issued for ``partner_operation_id``. The answer carries row ids only; both tokens are removed from any error the gateway answers.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.credentials.storeDirect({
+    version: "221",
+    partner_operation_id: 7,
+    partner_name: "Example NSP B.V.",
+    partner_role: "NSP",
+    partner_country_code: "DE",
+    partner_party_id: "NSP",
+    partner_token: "partner-token-c",
+    partner_versions_url: "https://partner.example.com/ocpi/versions",
+    our_token: "b_issued_for_partner",
+    our_versions_url: "https://ocpi.ev-cloud.io/ocpi/versions"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DirectCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Ocpi CredentialTokens
 <details><summary><code>client.ocpi.credentialTokens.<a href="/src/api/resources/ocpi/resources/credentialTokens/client/Client.ts">issue</a>({ ...params }) -> Evcloud.CredentialTokenIssueResponse</code></summary>
 <dl>
@@ -10853,6 +10220,72 @@ await client.ocpi.credentialTokens.revoke({
 <dd>
 
 **request:** `Evcloud.ocpi.CredentialTokenRevokeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialTokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.credentialTokens.<a href="/src/api/resources/ocpi/resources/credentialTokens/client/Client.ts">lookup</a>({ ...params }) -> Evcloud.TokenLookupOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Resolves a stored token by its value and answers its metadata. The token is a secret: it travels in the body, never in the URL, and is removed from any error the gateway answers. A token of another workspace is 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.credentialTokens.lookup({
+    token: "c_REPLACE_WITH_ISSUED_TOKEN",
+    token_type: "C"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CredentialTokenLookupRequest` 
     
 </dd>
 </dl>
@@ -12316,6 +11749,71 @@ await client.ocpi.emsp.clearChargingProfile({
 <dd>
 
 **request:** `Evcloud.ocpi.ClearChargingProfileEmspRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EmspClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.emsp.<a href="/src/api/resources/ocpi/resources/emsp/client/Client.ts">getChargingProfileResult</a>({ ...params }) -> Evcloud.EmspChargingProfileResultOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reads the partner CPO's ChargingProfileResult for a SET, GET_ACTIVE or CLEAR sent with a callback suffix. ``result``, ``profile`` and ``received_at`` are null while the CPO has not answered yet. 404 when no request of this workspace has that suffix.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.emsp.getChargingProfileResult({
+    callback_suffix: "b1f6d7b0-4a52-4d7a-9a3e-2d3f1c9e8a11"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetChargingProfileResultEmspRequest` 
     
 </dd>
 </dl>
@@ -13983,7 +13481,7 @@ await client.ocpi.sync.pullJobStatus({
 </dl>
 </details>
 
-<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushJobFailures</a>({ ...params }) -> Evcloud.PushJobFailuresResponse</code></summary>
+<details><summary><code>client.ocpi.sync.<a href="/src/api/resources/ocpi/resources/sync/client/Client.ts">pushJobFailures</a>({ ...params }) -> core.Page&lt;Evcloud.PushJobFailure, Evcloud.PushJobFailuresResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -14010,10 +13508,25 @@ Lists the objects a durable bulk token push did not deliver, ordered by object i
 <dd>
 
 ```typescript
-await client.ocpi.sync.pushJobFailures({
+const pageableResponse = await client.ocpi.sync.pushJobFailures({
     job_id: "pull-3f1c9e8a",
     limit: 100
 });
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.ocpi.sync.pushJobFailures({
+    job_id: "pull-3f1c9e8a",
+    limit: 100
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -14103,6 +13616,339 @@ await client.ocpi.sync.deliveryStatus({
 <dd>
 
 **requestOptions:** `SyncClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi SyncSchedules
+<details><summary><code>client.ocpi.syncSchedules.<a href="/src/api/resources/ocpi/resources/syncSchedules/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.CronScheduleOut, Evcloud.CronScheduleListOut&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pages the workspace's live schedules, ordered by id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.ocpi.syncSchedules.list({
+    module: "tokens"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.ocpi.syncSchedules.list({
+    module: "tokens"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ListSyncSchedulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncSchedulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncSchedules.<a href="/src/api/resources/ocpi/resources/syncSchedules/client/Client.ts">create</a>({ ...params }) -> Evcloud.CronScheduleOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stores a cron schedule that pulls or pushes one OCPI module. Without ``partner_operation_id`` it is the workspace-wide default.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncSchedules.create({
+    module: "tokens",
+    action: "PULL_DELTA",
+    cron: "*/15 * * * *",
+    partner_operation_id: 7,
+    name: "Pull tokens every 15 minutes",
+    lookback_seconds: 900
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncScheduleCreateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncSchedulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncSchedules.<a href="/src/api/resources/ocpi/resources/syncSchedules/client/Client.ts">get</a>({ ...params }) -> Evcloud.CronScheduleOut</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncSchedules.get({
+    schedule_id: 5
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.GetSyncSchedulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncSchedulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncSchedules.<a href="/src/api/resources/ocpi/resources/syncSchedules/client/Client.ts">delete</a>({ ...params }) -> Evcloud.CronScheduleOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 200 with the deleted schedule.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncSchedules.delete({
+    schedule_id: 5
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeleteSyncSchedulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncSchedulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncSchedules.<a href="/src/api/resources/ocpi/resources/syncSchedules/client/Client.ts">update</a>({ ...params }) -> Evcloud.CronScheduleOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields sent. Send ``expected_revision`` to refuse the change (409) when the schedule changed since you read it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncSchedules.update({
+    schedule_id: 5,
+    enabled: false,
+    expected_revision: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncScheduleUpdateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncSchedulesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -17508,7 +17354,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.backends.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -17918,7 +17764,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.routingPolicies.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -18258,7 +18104,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.routingRules.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -18596,7 +18442,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.chargerPoints.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -19601,6 +19447,464 @@ await client.proxy.chargerRegistry.revokeClientCertificate({
 </dl>
 </details>
 
+<details><summary><code>client.proxy.chargerRegistry.<a href="/src/api/resources/proxy/resources/chargerRegistry/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.ChargerPointOut, Evcloud.ChargerPointPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The chargers registered with the proxy, by charge point id. Passwords and certificates are never returned, only whether they are set.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.proxy.chargerRegistry.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.proxy.chargerRegistry.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ListChargerRegistryRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerRegistryClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerRegistry.<a href="/src/api/resources/proxy/resources/chargerRegistry/client/Client.ts">get</a>({ ...params }) -> Evcloud.ChargerPointOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One registered charger of your workspace; another workspace's charger is a 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerRegistry.get({
+    charge_point_id: "CP-AMS-001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetChargerRegistryRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerRegistryClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Proxy ChargerGroups
+<details><summary><code>client.proxy.chargerGroups.<a href="/src/api/resources/proxy/resources/chargerGroups/client/Client.ts">list</a>() -> Evcloud.ChargerGroupList</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every charger group of your workspace, by name.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerGroups.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerGroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerGroups.<a href="/src/api/resources/proxy/resources/chargerGroups/client/Client.ts">create</a>({ ...params }) -> Evcloud.ChargerGroupOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Group names are unique in your workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerGroups.create({
+    name: "Depot",
+    description: "Chargers at the Amsterdam depot"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ChargerGroupCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerGroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerGroups.<a href="/src/api/resources/proxy/resources/chargerGroups/client/Client.ts">get</a>({ ...params }) -> Evcloud.ChargerGroupOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One charger group of your workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerGroups.get({
+    group_id: "8d1e2f3a-4b5c-4d6e-9f70-a1b2c3d4e5f6"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetChargerGroupsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerGroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerGroups.<a href="/src/api/resources/proxy/resources/chargerGroups/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerGroups.delete({
+    group_id: "group_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.DeleteChargerGroupsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerGroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerGroups.<a href="/src/api/resources/proxy/resources/chargerGroups/client/Client.ts">update</a>({ ...params }) -> Evcloud.ChargerGroupOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin only. Changes only the fields sent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerGroups.update({
+    group_id: "8d1e2f3a-4b5c-4d6e-9f70-a1b2c3d4e5f6",
+    name: "Depot 2"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.ChargerGroupUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerGroupsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Proxy ChargeSessions
 <details><summary><code>client.proxy.chargeSessions.<a href="/src/api/resources/proxy/resources/chargeSessions/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.ChargerConnectionOut, Evcloud.ChargerConnectionPage&gt;</code></summary>
 <dl>
@@ -19637,7 +19941,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.chargeSessions.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -19705,7 +20009,7 @@ One charger connection to the proxy.
 
 ```typescript
 await client.proxy.chargeSessions.get({
-    charge_session_id: "charge_session_id"
+    charge_session_id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a"
 });
 
 ```
@@ -19778,7 +20082,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.backendSessions.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -19846,7 +20150,7 @@ One connection the proxy opened to a backend.
 
 ```typescript
 await client.proxy.backendSessions.get({
-    backend_session_id: "backend_session_id"
+    backend_session_id: "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b"
 });
 
 ```
@@ -19919,7 +20223,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.frameLogs.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -19987,7 +20291,7 @@ One frame, with its full payload.
 
 ```typescript
 await client.proxy.frameLogs.get({
-    frame_log_id: "frame_log_id"
+    frame_log_id: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
 });
 
 ```
@@ -20060,7 +20364,7 @@ for await (const item of pageableResponse) {
 // Or you can manually iterate page-by-page
 let page = await client.proxy.configuration.list();
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response
@@ -20211,7 +20515,7 @@ let page = await client.proxy.tokens.list({
     limit: 50
 });
 while (page.hasNextPage()) {
-    page = page.getNextPage();
+    page = await page.getNextPage();
 }
 
 // You can also access the underlying response

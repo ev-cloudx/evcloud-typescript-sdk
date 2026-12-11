@@ -94,7 +94,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/bookings/${core.url.encodePathParam(version)}/cpo/booking_locations`,
+                `ocpi/bookings/${core.url.encodePathParam(version, errors.EvcloudError)}/cpo/booking_locations`,
             ),
             method: "POST",
             headers: _headers,
@@ -124,18 +124,30 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -216,7 +228,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/bookings/${core.url.encodePathParam(version)}/cpo/booking_locations/${core.url.encodePathParam(bookingLocationId)}`,
+                `ocpi/bookings/${core.url.encodePathParam(version, errors.EvcloudError)}/cpo/booking_locations/${core.url.encodePathParam(bookingLocationId, errors.EvcloudError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -246,20 +258,35 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -360,7 +387,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/bookings/${core.url.encodePathParam(version)}/cpo/bookings`,
+                `ocpi/bookings/${core.url.encodePathParam(version, errors.EvcloudError)}/cpo/bookings`,
             ),
             method: "POST",
             headers: _headers,
@@ -390,18 +417,30 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -471,7 +510,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/bookings/${core.url.encodePathParam(version)}/cpo/bookings/${core.url.encodePathParam(bookingId)}`,
+                `ocpi/bookings/${core.url.encodePathParam(version, errors.EvcloudError)}/cpo/bookings/${core.url.encodePathParam(bookingId, errors.EvcloudError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -501,20 +540,35 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -591,7 +645,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/bookings/${core.url.encodePathParam(version)}/emsp/booking_requests`,
+                `ocpi/bookings/${core.url.encodePathParam(version, errors.EvcloudError)}/emsp/booking_requests`,
             ),
             method: "POST",
             headers: _headers,
@@ -621,18 +675,30 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -710,7 +776,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/sync/${core.url.encodePathParam(version)}/cpo/bookings/push`,
+                `ocpi/sync/${core.url.encodePathParam(version, errors.EvcloudError)}/cpo/bookings/push`,
             ),
             method: "POST",
             headers: _headers,
@@ -740,20 +806,35 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -842,7 +923,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/sync/${core.url.encodePathParam(version)}/emsp/booking_requests/push`,
+                `ocpi/sync/${core.url.encodePathParam(version, errors.EvcloudError)}/emsp/booking_requests/push`,
             ),
             method: "POST",
             headers: _headers,
@@ -872,20 +953,35 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -971,7 +1067,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/sync/${core.url.encodePathParam(version)}/emsp/bookings/pull`,
+                `ocpi/sync/${core.url.encodePathParam(version, errors.EvcloudError)}/emsp/bookings/pull`,
             ),
             method: "POST",
             headers: _headers,
@@ -998,9 +1094,15 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 409:
                     throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -1009,11 +1111,20 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,
@@ -1099,7 +1210,7 @@ export class BookingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `ocpi/sync/${core.url.encodePathParam(version)}/emsp/booking_locations/pull`,
+                `ocpi/sync/${core.url.encodePathParam(version, errors.EvcloudError)}/emsp/booking_locations/pull`,
             ),
             method: "POST",
             headers: _headers,
@@ -1126,9 +1237,15 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 409:
                     throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -1137,11 +1254,20 @@ export class BookingsClient {
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

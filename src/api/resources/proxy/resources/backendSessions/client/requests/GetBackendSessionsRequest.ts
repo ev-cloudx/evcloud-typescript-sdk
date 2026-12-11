@@ -3,7 +3,7 @@
 /**
  * @example
  *     {
- *         backend_session_id: "backend_session_id"
+ *         backend_session_id: "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b"
  *     }
  */
 export interface GetBackendSessionsRequest {

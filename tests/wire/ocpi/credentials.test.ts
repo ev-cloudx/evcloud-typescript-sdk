@@ -38,7 +38,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -61,7 +61,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -107,7 +107,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -130,7 +130,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -153,7 +153,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -240,7 +240,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -266,7 +266,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -318,7 +318,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -344,7 +344,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -370,7 +370,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -454,7 +454,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -480,7 +480,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -532,7 +532,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -558,7 +558,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -584,7 +584,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -668,7 +668,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -694,7 +694,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -746,7 +746,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -772,7 +772,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -798,7 +798,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_id: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -880,7 +880,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_url: "x", partner_token: "x" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -930,7 +930,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_url: "x", partner_token: "x" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -955,7 +955,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_url: "x", partner_token: "x" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -980,7 +980,7 @@ describe("CredentialsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { partner_url: "x", partner_token: "x" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -997,6 +997,420 @@ describe("CredentialsClient", () => {
                 role: "cpo",
                 partner_url: "x",
                 partner_token: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("store_direct (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 7,
+            partner_name: "Example NSP B.V.",
+            partner_role: "NSP",
+            partner_country_code: "DE",
+            partner_party_id: "NSP",
+            partner_token: "partner-token-c",
+            partner_versions_url: "https://partner.example.com/ocpi/versions",
+            our_token: "b_issued_for_partner",
+            our_versions_url: "https://ocpi.ev-cloud.io/ocpi/versions",
+        };
+        const rawResponseBody = {
+            partner_operation_id: 7,
+            ocpi_version: "2.2.1",
+            sender_credentials_id: 41,
+            receiver_credentials_id: 42,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/221")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.credentials.storeDirect({
+            version: "221",
+            partner_operation_id: 7,
+            partner_name: "Example NSP B.V.",
+            partner_role: "NSP",
+            partner_country_code: "DE",
+            partner_party_id: "NSP",
+            partner_token: "partner-token-c",
+            partner_versions_url: "https://partner.example.com/ocpi/versions",
+            our_token: "b_issued_for_partner",
+            our_versions_url: "https://ocpi.ev-cloud.io/ocpi/versions",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("store_direct (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("store_direct (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("store_direct (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("store_direct (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("store_direct (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("store_direct (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("store_direct (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("store_direct (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("store_direct (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            partner_operation_id: 1,
+            partner_name: "x",
+            partner_role: "x",
+            partner_country_code: "xy",
+            partner_party_id: "x",
+            partner_token: "x",
+            partner_versions_url: "x",
+            our_token: "x",
+            our_versions_url: "x",
+        };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/direct-credentials/211")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.storeDirect({
+                version: "211",
+                partner_operation_id: 1,
+                partner_name: "x",
+                partner_role: "x",
+                partner_country_code: "xy",
+                partner_party_id: "x",
+                partner_token: "x",
+                partner_versions_url: "x",
+                our_token: "x",
+                our_versions_url: "x",
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });

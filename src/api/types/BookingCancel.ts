@@ -3,4 +3,6 @@
 /**
  * OCPI cancellation object.
  */
-export type BookingCancel = Record<string, unknown>;
+export type BookingCancel = {
+    [key: string]: unknown;
+};

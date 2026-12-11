@@ -4,6 +4,8 @@ export * from "./backends/client/requests/index.js";
 export * as backends from "./backends/index.js";
 export * from "./chargerAdmission/client/requests/index.js";
 export * as chargerAdmission from "./chargerAdmission/index.js";
+export * from "./chargerGroups/client/requests/index.js";
+export * as chargerGroups from "./chargerGroups/index.js";
 export * from "./chargerPoints/client/requests/index.js";
 export * as chargerPoints from "./chargerPoints/index.js";
 export * from "./chargerPoints/types/index.js";

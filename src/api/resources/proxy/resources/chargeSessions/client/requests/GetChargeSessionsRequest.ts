@@ -3,7 +3,7 @@
 /**
  * @example
  *     {
- *         charge_session_id: "charge_session_id"
+ *         charge_session_id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a"
  *     }
  */
 export interface GetChargeSessionsRequest {

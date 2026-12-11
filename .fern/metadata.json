@@ -1,7 +1,7 @@
 {
-    "cliVersion": "5.159.1",
+    "cliVersion": "5.245.1",
     "generatorName": "fernapi/fern-typescript-sdk",
-    "generatorVersion": "3.88.1",
+    "generatorVersion": "3.110.0",
     "generatorConfig": {
         "retainOriginalCasing": true,
         "naming": {
@@ -12,10 +12,10 @@
             "environment": "EvcloudEnvironment"
         }
     },
-    "originGitCommit": "5e158a0024c54adce222e09dc3a1ca7c7233b377",
+    "originGitCommit": "30d3b1f545314bc7804fdfcf7c1bf1b335167bd9",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "0.3.5",
+    "requestedVersion": "0.4.0",
     "ciProvider": "github",
-    "sdkVersion": "0.3.5"
+    "sdkVersion": "0.4.0"
 }

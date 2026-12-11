@@ -103,7 +103,10 @@ export class FrameLogsClient {
                 if (_response.error.reason === "status-code") {
                     switch (_response.error.statusCode) {
                         case 401:
-                            throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                            throw new Evcloud.UnauthorizedError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
                         case 422:
                             throw new Evcloud.UnprocessableEntityError(
                                 _response.error.body as Evcloud.HttpValidationError,
@@ -111,14 +114,17 @@ export class FrameLogsClient {
                             );
                         case 429:
                             throw new Evcloud.TooManyRequestsError(
-                                _response.error.body as unknown,
+                                _response.error.body as Evcloud.HttpErrorResponse,
                                 _response.rawResponse,
                             );
                         case 502:
-                            throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                            throw new Evcloud.BadGatewayError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
                         case 504:
                             throw new Evcloud.GatewayTimeoutError(
-                                _response.error.body as unknown,
+                                _response.error.body as Evcloud.HttpErrorResponse,
                                 _response.rawResponse,
                             );
                         default:
@@ -163,7 +169,7 @@ export class FrameLogsClient {
      *
      * @example
      *     await client.proxy.frameLogs.get({
-     *         frame_log_id: "frame_log_id"
+     *         frame_log_id: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
      *     })
      */
     public get(
@@ -189,7 +195,7 @@ export class FrameLogsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `proxy/logs/${core.url.encodePathParam(frameLogId)}`,
+                `proxy/logs/${core.url.encodePathParam(frameLogId, errors.EvcloudError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -207,20 +213,35 @@ export class FrameLogsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

@@ -23,7 +23,7 @@ export class SessionsClient {
     }
 
     /**
-     * Sessions of your drivers on your own chargers and at partner CPOs, filtered by authorization, token, status or start time.
+     * Sessions of your drivers on your own chargers and at partner CPOs, filtered by party, location, EVSE, connector, authorization, token, status, start time or last update (date_from/date_to).
      *
      * @param {Evcloud.emsp.ListSessionsRequest} request
      * @param {SessionsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -51,18 +51,32 @@ export class SessionsClient {
                 request: Evcloud.emsp.ListSessionsRequest,
             ): Promise<core.WithRawResponse<Evcloud.EmspSessionPage>> => {
                 const {
+                    status,
                     authorization_reference: authorizationReference,
                     token_uid: tokenUid,
-                    status,
+                    date_from: dateFrom,
+                    date_to: dateTo,
+                    country_code: countryCode,
+                    party_id: partyId,
+                    location_id: locationId,
+                    evse_uid: evseUid,
+                    connector_id: connectorId,
                     from: from_,
                     to,
                     after,
                     limit,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
+                    status: Array.isArray(status) ? status.map((item) => item) : status != null ? status : undefined,
                     authorization_reference: authorizationReference,
                     token_uid: tokenUid,
-                    status,
+                    date_from: dateFrom !== undefined ? dateFrom : undefined,
+                    date_to: dateTo !== undefined ? dateTo : undefined,
+                    country_code: countryCode,
+                    party_id: partyId,
+                    location_id: locationId,
+                    evse_uid: evseUid,
+                    connector_id: connectorId,
                     from: from_ !== undefined ? from_ : undefined,
                     to: to !== undefined ? to : undefined,
                     after,
@@ -100,7 +114,10 @@ export class SessionsClient {
                 if (_response.error.reason === "status-code") {
                     switch (_response.error.statusCode) {
                         case 401:
-                            throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                            throw new Evcloud.UnauthorizedError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
                         case 422:
                             throw new Evcloud.UnprocessableEntityError(
                                 _response.error.body as Evcloud.HttpValidationError,
@@ -108,14 +125,17 @@ export class SessionsClient {
                             );
                         case 429:
                             throw new Evcloud.TooManyRequestsError(
-                                _response.error.body as unknown,
+                                _response.error.body as Evcloud.HttpErrorResponse,
                                 _response.rawResponse,
                             );
                         case 502:
-                            throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                            throw new Evcloud.BadGatewayError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
                         case 504:
                             throw new Evcloud.GatewayTimeoutError(
-                                _response.error.body as unknown,
+                                _response.error.body as Evcloud.HttpErrorResponse,
                                 _response.rawResponse,
                             );
                         default:
@@ -191,7 +211,7 @@ export class SessionsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.EvcloudEnvironment.Production,
-                `emsp/sessions/${core.url.encodePathParam(sessionId)}`,
+                `emsp/sessions/${core.url.encodePathParam(sessionId, errors.EvcloudError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -213,9 +233,15 @@ export class SessionsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Evcloud.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new Evcloud.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 409:
                     throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -224,11 +250,20 @@ export class SessionsClient {
                         _response.rawResponse,
                     );
                 case 429:
-                    throw new Evcloud.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 502:
-                    throw new Evcloud.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 504:
-                    throw new Evcloud.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.EvcloudError({
                         statusCode: _response.error.statusCode,

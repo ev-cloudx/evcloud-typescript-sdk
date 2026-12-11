@@ -19,6 +19,7 @@ import { PtpClient } from "../resources/ptp/client/Client.js";
 import { RoamingDataClient } from "../resources/roamingData/client/Client.js";
 import { RoamingPartnersClient } from "../resources/roamingPartners/client/Client.js";
 import { SyncClient } from "../resources/sync/client/Client.js";
+import { SyncSchedulesClient } from "../resources/syncSchedules/client/Client.js";
 import { WorkspaceClient } from "../resources/workspace/client/Client.js";
 
 export declare namespace OcpiClient {
@@ -36,6 +37,7 @@ export class OcpiClient {
     protected _cpoData: CpoDataClient | undefined;
     protected _emsp: EmspClient | undefined;
     protected _sync: SyncClient | undefined;
+    protected _syncSchedules: SyncSchedulesClient | undefined;
     protected _payments: PaymentsClient | undefined;
     protected _ptp: PtpClient | undefined;
     protected _logs: LogsClient | undefined;
@@ -84,6 +86,10 @@ export class OcpiClient {
 
     public get sync(): SyncClient {
         return (this._sync ??= new SyncClient(this._options));
+    }
+
+    public get syncSchedules(): SyncSchedulesClient {
+        return (this._syncSchedules ??= new SyncSchedulesClient(this._options));
     }
 
     public get payments(): PaymentsClient {

@@ -12,46 +12,33 @@ describe("ChargeSessionsClient", () => {
         const rawResponseBody = {
             items: [
                 {
+                    id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a",
+                    workspace_id: "0b6e7c1a-2f3d-4e5a-9b8c-7d6e5f4a3b2c",
+                    charge_point_id: "CP-AMS-001",
                     ocpp_version: "ocpp1.6",
-                    domain: "domain",
-                    remote_addr: "remote_addr",
-                    worker_id: "worker_id",
-                    id: "id",
-                    workspace_id: "workspace_id",
-                    charge_point_id: "charge_point_id",
-                    connected_at: "2024-01-15T09:30:00Z",
-                    disconnected_at: "2024-01-15T09:30:00Z",
-                    close_code: 1,
-                    close_reason: "close_reason",
+                    domain: "ocpp.example.com",
+                    remote_addr: "203.0.113.24",
+                    worker_id: "proxy-worker-1",
+                    connected_at: "2026-10-03T10:00:00Z",
                 },
             ],
-            offset: 1,
-            limit: 1,
-            next_offset: 1,
+            offset: 0,
+            limit: 50,
         };
 
-        server
-            .mockEndpoint({ once: false })
-            .get("/proxy/sessions")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
+        server.mockEndpoint().get("/proxy/sessions").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
         const expected = rawResponseBody;
         const page = await client.proxy.chargeSessions.list();
 
         expect(expected.items).toEqual(page.data);
-        expect(page.hasNextPage()).toBe(true);
-        const nextPage = await page.getNextPage();
-        expect(expected.items).toEqual(nextPage.data);
     });
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/sessions").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -77,7 +64,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/sessions").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
 
@@ -90,7 +77,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/sessions").respondWith().statusCode(502).jsonBody(rawResponseBody).build();
 
@@ -103,7 +90,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server.mockEndpoint().get("/proxy/sessions").respondWith().statusCode(504).jsonBody(rawResponseBody).build();
 
@@ -117,29 +104,26 @@ describe("ChargeSessionsClient", () => {
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
+            id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a",
+            workspace_id: "0b6e7c1a-2f3d-4e5a-9b8c-7d6e5f4a3b2c",
+            charge_point_id: "CP-AMS-001",
             ocpp_version: "ocpp1.6",
-            domain: "domain",
-            remote_addr: "remote_addr",
-            worker_id: "worker_id",
-            id: "id",
-            workspace_id: "workspace_id",
-            charge_point_id: "charge_point_id",
-            connected_at: "2024-01-15T09:30:00Z",
-            disconnected_at: "2024-01-15T09:30:00Z",
-            close_code: 1,
-            close_reason: "close_reason",
+            domain: "ocpp.example.com",
+            remote_addr: "203.0.113.24",
+            worker_id: "proxy-worker-1",
+            connected_at: "2026-10-03T10:00:00Z",
         };
 
         server
             .mockEndpoint()
-            .get("/proxy/sessions/charge_session_id")
+            .get("/proxy/sessions/c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.proxy.chargeSessions.get({
-            charge_session_id: "charge_session_id",
+            charge_session_id: "c4a7e2b1-6d3f-4a8e-9b2c-1f0e5d4c3b2a",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -148,7 +132,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -169,7 +153,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -211,7 +195,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -232,7 +216,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()
@@ -253,7 +237,7 @@ describe("ChargeSessionsClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = { detail: "detail" };
 
         server
             .mockEndpoint()

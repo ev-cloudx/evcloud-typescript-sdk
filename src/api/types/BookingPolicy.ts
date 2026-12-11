@@ -3,4 +3,6 @@
 /**
  * OCPI booking policy. Later fields are kept.
  */
-export type BookingPolicy = Record<string, unknown>;
+export type BookingPolicy = {
+    [key: string]: unknown;
+};

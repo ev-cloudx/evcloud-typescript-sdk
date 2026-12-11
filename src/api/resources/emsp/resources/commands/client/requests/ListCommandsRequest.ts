@@ -10,10 +10,10 @@ import type * as Evcloud from "../../../../../../index.js";
  *     }
  */
 export interface ListCommandsRequest {
-    /** Only this command type. */
-    command?: Evcloud.emsp.ListCommandsRequestCommand | null;
-    /** Only commands in this status. */
-    status?: Evcloud.emsp.ListCommandsRequestStatus | null;
+    /** Only these command types. Repeat for more than one. */
+    command?: Evcloud.emsp.ListCommandsRequestCommandItem | Evcloud.emsp.ListCommandsRequestCommandItem[];
+    /** Only commands in these statuses. Repeat for more than one. */
+    status?: Evcloud.emsp.ListCommandsRequestStatusItem | Evcloud.emsp.ListCommandsRequestStatusItem[];
     /** own: your own chargers. roaming: partner CPOs. */
     route?: Evcloud.emsp.ListCommandsRequestRoute | null;
     /** Only this authorization (the reference you sent the command with). */
@@ -22,6 +22,22 @@ export interface ListCommandsRequest {
     created_from?: string | null;
     /** Only commands created before this time. */
     created_to?: string | null;
+    /** Only rows updated at or after this time (inclusive). */
+    date_from?: string | null;
+    /** Only rows updated before this time (exclusive). */
+    date_to?: string | null;
+    /** Only rows of the party with this OCPI country code, e.g. NL. */
+    country_code?: string | null;
+    /** Only rows of the party with this OCPI party id, e.g. ABC. */
+    party_id?: string | null;
+    /** Only commands for this OCPI location id. */
+    location_id?: string | null;
+    /** Only commands for this OCPI EVSE uid. */
+    evse_uid?: string | null;
+    /** Only commands of this OCPI session id. */
+    session_id?: string | null;
+    /** Only commands of this token uid. */
+    token_uid?: string | null;
     /** Cursor: the previous page's ``pagination.end_cursor``. Omit it for the first page. */
     after?: string | null;
     /** Maximum rows per page (default 50, max 200). */

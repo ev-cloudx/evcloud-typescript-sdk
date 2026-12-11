@@ -3,4 +3,6 @@
 /**
  * OCPI booking option. The gateway stores the object it received.
  */
-export type BookingOption = Record<string, unknown>;
+export type BookingOption = {
+    [key: string]: unknown;
+};

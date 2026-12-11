@@ -16,6 +16,16 @@ export interface ListNetworksRequest {
     parent_network_id?: number | null;
     /** Only published (true) or unpublished (false) networks. */
     published?: boolean | null;
+    /** Only rows updated at or after this time (inclusive). */
+    date_from?: string | null;
+    /** Only rows updated before this time (exclusive). */
+    date_to?: string | null;
+    /** Case-insensitive text in the network name. */
+    q?: string | null;
+    /** Only networks that include this CPO, as ``CC*PID``. */
+    cpo_id?: string | null;
+    /** Only networks that include this ISO 3166-1 alpha-3 country, e.g. NLD. */
+    country?: string | null;
     /** Cursor: the previous page's ``pagination.end_cursor``. Omit it for the first page. */
     after?: string | null;
     /** Maximum rows per page (default 50, max 200). */

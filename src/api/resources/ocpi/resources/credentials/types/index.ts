@@ -6,5 +6,6 @@ export * from "./StartHandshakeCredentialsRequestRole.js";
 export * from "./StartHandshakeCredentialsRequestVersion.js";
 export * from "./StatusCredentialsRequestRole.js";
 export * from "./StatusCredentialsRequestVersion.js";
+export * from "./StoreDirectCredentialsRequestVersion.js";
 export * from "./UnregisterCredentialsRequestRole.js";
 export * from "./UnregisterCredentialsRequestVersion.js";

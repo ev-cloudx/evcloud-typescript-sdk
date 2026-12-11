@@ -44,5 +44,8 @@ export * as roamingPartners from "./roamingPartners/index.js";
 export * from "./sync/client/requests/index.js";
 export * as sync from "./sync/index.js";
 export * from "./sync/types/index.js";
+export * from "./syncSchedules/client/requests/index.js";
+export * as syncSchedules from "./syncSchedules/index.js";
+export * from "./syncSchedules/types/index.js";
 export * from "./workspace/client/requests/index.js";
 export * as workspace from "./workspace/index.js";

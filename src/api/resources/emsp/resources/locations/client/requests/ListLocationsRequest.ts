@@ -46,4 +46,8 @@ export interface ListLocationsRequest {
     availability?: boolean;
     /** Minimum connector power in kW. */
     min_power?: number | null;
+    /** Only rows updated at or after this time (inclusive). */
+    date_from?: string | null;
+    /** Only rows updated before this time (exclusive). */
+    date_to?: string | null;
 }

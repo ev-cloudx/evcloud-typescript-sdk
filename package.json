@@ -1,6 +1,6 @@
 {
     "name": "evcloud",
-    "version": "0.3.5",
+    "version": "0.4.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -319,17 +319,6 @@
             },
             "default": "./dist/cjs/api/resources/emsp/resources/cdrs/exports.js"
         },
-        "./emsp/tokens": {
-            "import": {
-                "types": "./dist/esm/api/resources/emsp/resources/tokens/exports.d.mts",
-                "default": "./dist/esm/api/resources/emsp/resources/tokens/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/emsp/resources/tokens/exports.d.ts",
-                "default": "./dist/cjs/api/resources/emsp/resources/tokens/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/emsp/resources/tokens/exports.js"
-        },
         "./energy": {
             "import": {
                 "types": "./dist/esm/api/resources/energy/exports.d.mts",
@@ -483,6 +472,17 @@
                 "default": "./dist/cjs/api/resources/ocpi/resources/sync/exports.js"
             },
             "default": "./dist/cjs/api/resources/ocpi/resources/sync/exports.js"
+        },
+        "./ocpi/syncSchedules": {
+            "import": {
+                "types": "./dist/esm/api/resources/ocpi/resources/syncSchedules/exports.d.mts",
+                "default": "./dist/esm/api/resources/ocpi/resources/syncSchedules/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/ocpi/resources/syncSchedules/exports.d.ts",
+                "default": "./dist/cjs/api/resources/ocpi/resources/syncSchedules/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/ocpi/resources/syncSchedules/exports.js"
         },
         "./ocpi/payments": {
             "import": {
@@ -692,6 +692,17 @@
                 "default": "./dist/cjs/api/resources/proxy/resources/chargerRegistry/exports.js"
             },
             "default": "./dist/cjs/api/resources/proxy/resources/chargerRegistry/exports.js"
+        },
+        "./proxy/chargerGroups": {
+            "import": {
+                "types": "./dist/esm/api/resources/proxy/resources/chargerGroups/exports.d.mts",
+                "default": "./dist/esm/api/resources/proxy/resources/chargerGroups/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/proxy/resources/chargerGroups/exports.d.ts",
+                "default": "./dist/cjs/api/resources/proxy/resources/chargerGroups/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/proxy/resources/chargerGroups/exports.js"
         },
         "./proxy/chargeSessions": {
             "import": {

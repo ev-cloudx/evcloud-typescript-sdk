@@ -5,6 +5,7 @@ import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } 
 import { BackendSessionsClient } from "../resources/backendSessions/client/Client.js";
 import { BackendsClient } from "../resources/backends/client/Client.js";
 import { ChargerAdmissionClient } from "../resources/chargerAdmission/client/Client.js";
+import { ChargerGroupsClient } from "../resources/chargerGroups/client/Client.js";
 import { ChargerPointsClient } from "../resources/chargerPoints/client/Client.js";
 import { ChargerRegistryClient } from "../resources/chargerRegistry/client/Client.js";
 import { ChargeSessionsClient } from "../resources/chargeSessions/client/Client.js";
@@ -29,6 +30,7 @@ export class ProxyClient {
     protected _chargerAdmission: ChargerAdmissionClient | undefined;
     protected _registrationWindow: RegistrationWindowClient | undefined;
     protected _chargerRegistry: ChargerRegistryClient | undefined;
+    protected _chargerGroups: ChargerGroupsClient | undefined;
     protected _chargeSessions: ChargeSessionsClient | undefined;
     protected _backendSessions: BackendSessionsClient | undefined;
     protected _frameLogs: FrameLogsClient | undefined;
@@ -66,6 +68,10 @@ export class ProxyClient {
 
     public get chargerRegistry(): ChargerRegistryClient {
         return (this._chargerRegistry ??= new ChargerRegistryClient(this._options));
+    }
+
+    public get chargerGroups(): ChargerGroupsClient {
+        return (this._chargerGroups ??= new ChargerGroupsClient(this._options));
     }
 
     public get chargeSessions(): ChargeSessionsClient {

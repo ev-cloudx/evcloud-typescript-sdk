@@ -18,6 +18,18 @@ export interface ListCdrsRequest {
     from?: string | null;
     /** Only CDRs of sessions started before this time. */
     to?: string | null;
+    /** Only rows updated at or after this time (inclusive). */
+    date_from?: string | null;
+    /** Only rows updated before this time (exclusive). */
+    date_to?: string | null;
+    /** Only rows of the party with this OCPI country code, e.g. NL. */
+    country_code?: string | null;
+    /** Only rows of the party with this OCPI party id, e.g. ABC. */
+    party_id?: string | null;
+    /** Only this OCPI location id. */
+    location_id?: string | null;
+    /** Only this OCPI invoice reference id. */
+    invoice_reference_id?: string | null;
     /** Cursor: the previous page's ``pagination.end_cursor``. Omit it for the first page. */
     after?: string | null;
     /** Maximum rows per page (default 50, max 200). */

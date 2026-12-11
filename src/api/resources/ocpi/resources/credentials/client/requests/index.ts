@@ -1,3 +1,4 @@
+export type { DirectCredentialsRequest } from "./DirectCredentialsRequest.js";
 export { PartnerVersionsPullRequest } from "./PartnerVersionsPullRequest.js";
 export type { RotateCredentialsRequest } from "./RotateCredentialsRequest.js";
 export type { StartHandshakeCredentialsRequest } from "./StartHandshakeCredentialsRequest.js";
