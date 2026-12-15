@@ -63,6 +63,7 @@ export class SyncClient {
             partner_id: partnerId,
             owner_country_code: ownerCountryCode,
             owner_party_id: ownerPartyId,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -73,6 +74,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -193,6 +195,7 @@ export class SyncClient {
             partner_id: partnerId,
             owner_country_code: ownerCountryCode,
             owner_party_id: ownerPartyId,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -203,6 +206,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -323,6 +327,7 @@ export class SyncClient {
             partner_id: partnerId,
             owner_country_code: ownerCountryCode,
             owner_party_id: ownerPartyId,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -333,6 +338,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -459,6 +465,7 @@ export class SyncClient {
             partner_id: partnerId,
             owner_country_code: ownerCountryCode,
             owner_party_id: ownerPartyId,
+            "Idempotency-Key": idempotencyKey,
             body: _body,
         } = request;
         const _queryParams: Record<string, unknown> = {
@@ -470,6 +477,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -594,7 +602,14 @@ export class SyncClient {
         request: Evcloud.ocpi.PushTokenSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.SyncPushResponse>> {
-        const { version, token_uid: tokenUid, partner_id: partnerId, type: type_, body: _body } = request;
+        const {
+            version,
+            token_uid: tokenUid,
+            partner_id: partnerId,
+            type: type_,
+            "Idempotency-Key": idempotencyKey,
+            body: _body,
+        } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
             type: type_,
@@ -603,6 +618,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -720,7 +736,7 @@ export class SyncClient {
         request: Evcloud.ocpi.PushAllTokensSyncRequest,
         requestOptions?: SyncClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.SyncPushAllAnswer>> {
-        const { version, partner_id: partnerId, background } = request;
+        const { version, partner_id: partnerId, background, "Idempotency-Key": idempotencyKey } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
             background,
@@ -729,6 +745,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -856,6 +873,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -870,6 +888,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -997,6 +1016,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1011,6 +1031,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1138,6 +1159,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1152,6 +1174,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1279,6 +1302,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1293,6 +1317,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1420,6 +1445,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1434,6 +1460,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1559,6 +1586,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1573,6 +1601,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1698,6 +1727,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -1712,6 +1742,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -2810,6 +2841,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -2824,6 +2856,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -2951,6 +2984,7 @@ export class SyncClient {
             limit,
             full_replace: fullReplace,
             background,
+            "Idempotency-Key": idempotencyKey,
         } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
@@ -2965,6 +2999,7 @@ export class SyncClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

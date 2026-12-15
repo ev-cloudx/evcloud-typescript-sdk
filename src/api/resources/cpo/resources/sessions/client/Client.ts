@@ -160,14 +160,14 @@ export class SessionsClient {
     public streamEvents(
         request: Evcloud.cpo.StreamEventsSessionsRequest = {},
         requestOptions?: SessionsClient.RequestOptions,
-    ): core.HttpResponsePromise<core.Stream<Record<string, unknown>>> {
+    ): core.HttpResponsePromise<core.Stream<Evcloud.LiveEvent>> {
         return core.HttpResponsePromise.fromPromise(this.__streamEvents(request, requestOptions));
     }
 
     private async __streamEvents(
         request: Evcloud.cpo.StreamEventsSessionsRequest = {},
         requestOptions?: SessionsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<core.Stream<Record<string, unknown>>>> {
+    ): Promise<core.WithRawResponse<core.Stream<Evcloud.LiveEvent>>> {
         const {
             location_id: locationId,
             charge_point_id: chargePointId,

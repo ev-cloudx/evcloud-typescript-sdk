@@ -10,5 +10,7 @@
 export interface TariffUnassignment {
     /** OCPI tariff id. */
     tariff_id: string;
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     charge_point_id: string;
 }

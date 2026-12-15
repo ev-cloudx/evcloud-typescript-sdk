@@ -186,10 +186,12 @@ export class ChargePointsClient {
         request: Evcloud.cpo.ChargePointCreate,
         requestOptions?: ChargePointsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.ChargePointCreatedOut>> {
+        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -204,7 +206,7 @@ export class ChargePointsClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: 0,
             abortSignal: requestOptions?.abortSignal,
@@ -271,14 +273,14 @@ export class ChargePointsClient {
     public streamEvents(
         request: Evcloud.cpo.StreamEventsChargePointsRequest = {},
         requestOptions?: ChargePointsClient.RequestOptions,
-    ): core.HttpResponsePromise<core.Stream<Record<string, unknown>>> {
+    ): core.HttpResponsePromise<core.Stream<Evcloud.LiveEvent>> {
         return core.HttpResponsePromise.fromPromise(this.__streamEvents(request, requestOptions));
     }
 
     private async __streamEvents(
         request: Evcloud.cpo.StreamEventsChargePointsRequest = {},
         requestOptions?: ChargePointsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<core.Stream<Record<string, unknown>>>> {
+    ): Promise<core.WithRawResponse<core.Stream<Evcloud.LiveEvent>>> {
         const {
             location_id: locationId,
             evse_uid: evseUid,

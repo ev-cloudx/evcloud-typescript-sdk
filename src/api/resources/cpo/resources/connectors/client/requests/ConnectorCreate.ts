@@ -18,6 +18,8 @@ import type * as Evcloud from "../../../../../../index.js";
  *     }
  */
 export interface ConnectorCreate {
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     evse_db_id: number;
     connector_id: number;
     evse_type_connector_id: number;

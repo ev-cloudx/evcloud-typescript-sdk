@@ -16,6 +16,8 @@ import type * as Evcloud from "../../../../../../index.js";
  *     }
  */
 export interface ChargePointCreate {
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     charge_point_id: string;
     ocpp_version?: Evcloud.OcppVersion | null;
     charge_point_vendor?: string | null;

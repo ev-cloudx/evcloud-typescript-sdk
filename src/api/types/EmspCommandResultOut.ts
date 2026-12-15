@@ -7,7 +7,8 @@
  * caller supplied on ``POST /internal/v1/{version}/emsp/commands/{command}``.
  * ``result`` / ``message`` / ``received_at`` stay ``null`` until the partner
  * CPO POSTs its CommandResult. ``message`` is the first DisplayText ``text``
- * (OCPI 2.2.1 / 2.3.0; always ``null`` for 2.1.1). ``partner_id`` is the
+ * (OCPI 2.2.1 / 2.3.0; always ``null`` for 2.1.1); ``response_message`` is the
+ * same for the synchronous CommandResponse (#631). ``partner_id`` is the
  * ``partner_operation_id`` the command was sent to.
  */
 export interface EmspCommandResultOut {
@@ -15,6 +16,7 @@ export interface EmspCommandResultOut {
     command: string;
     result?: (string | null) | undefined;
     message?: (string | null) | undefined;
+    response_message?: (string | null) | undefined;
     received_at?: (string | null) | undefined;
     partner_id?: (number | null) | undefined;
     /** Accepts any additional properties */

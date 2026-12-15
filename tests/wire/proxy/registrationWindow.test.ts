@@ -228,6 +228,25 @@ describe("RegistrationWindowClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/proxy/charger-admission/registration-window/close")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.registrationWindow.close();
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("close (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -243,7 +262,7 @@ describe("RegistrationWindowClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("close (5)", async () => {
+    test("close (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -262,7 +281,7 @@ describe("RegistrationWindowClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("close (6)", async () => {
+    test("close (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 

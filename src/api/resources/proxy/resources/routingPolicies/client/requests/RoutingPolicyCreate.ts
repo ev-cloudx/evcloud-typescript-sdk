@@ -10,6 +10,8 @@
  *     }
  */
 export interface RoutingPolicyCreate {
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     charge_point_id: string;
     backend_id: string;
     direction: RoutingPolicyCreate.Direction;

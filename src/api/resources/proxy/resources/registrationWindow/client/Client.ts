@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../../../core/headers.js";
 import * as core from "../../../../../../core/index.js";
 import { mergeAdditionalBodyParameters } from "../../../../../../core/requestBody.js";
 import * as environments from "../../../../../../environments.js";
@@ -55,10 +55,12 @@ export class RegistrationWindowClient {
         request: Evcloud.proxy.RegistrationWindowOpen,
         requestOptions?: RegistrationWindowClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.ChargerAdmissionOut>> {
+        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -73,7 +75,7 @@ export class RegistrationWindowClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: 0,
             abortSignal: requestOptions?.abortSignal,
@@ -136,10 +138,12 @@ export class RegistrationWindowClient {
     /**
      * Admin only. Stops letting unknown chargers register, now. Nothing is written when no window is open.
      *
+     * @param {Evcloud.proxy.CloseRegistrationWindowRequest} request
      * @param {RegistrationWindowClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
      * @throws {@link Evcloud.GatewayTimeoutError}
@@ -150,18 +154,22 @@ export class RegistrationWindowClient {
      *     await client.proxy.registrationWindow.close()
      */
     public close(
+        request: Evcloud.proxy.CloseRegistrationWindowRequest = {},
         requestOptions?: RegistrationWindowClient.RequestOptions,
     ): core.HttpResponsePromise<Evcloud.ChargerAdmissionOut> {
-        return core.HttpResponsePromise.fromPromise(this.__close(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__close(request, requestOptions));
     }
 
     private async __close(
+        request: Evcloud.proxy.CloseRegistrationWindowRequest = {},
         requestOptions?: RegistrationWindowClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.ChargerAdmissionOut>> {
+        const { "Idempotency-Key": idempotencyKey } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -194,6 +202,11 @@ export class RegistrationWindowClient {
                 case 403:
                     throw new Evcloud.ForbiddenError(
                         _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
                         _response.rawResponse,
                     );
                 case 429:

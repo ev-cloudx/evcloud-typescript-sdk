@@ -26,5 +26,7 @@ export interface PushTokenSyncRequest {
     partner_id: number;
     /** Token type (e.g. ``RFID``, ``APP_USER``), used to find the token when the OCPI body does not carry ``type``. */
     type?: string | null;
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     body: Evcloud.SyncPatchRequest | null;
 }

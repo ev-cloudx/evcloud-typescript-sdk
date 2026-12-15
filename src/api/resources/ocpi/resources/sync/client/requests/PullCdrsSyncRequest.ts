@@ -28,4 +28,6 @@ export interface PullCdrsSyncRequest {
     full_replace?: boolean;
     /** Run the pull as a background job: answers 202 with the job instead of waiting for every page; poll GET /ocpi/sync/pull-jobs/{job_id}. One pull per partner, module and version runs at a time: another answers 409 with the running ``job_id``. */
     background?: boolean;
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
 }

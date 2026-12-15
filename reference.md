@@ -1902,7 +1902,7 @@ await client.cpo.chargePoints.create({
 </dl>
 </details>
 
-<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;Record&lt;string, unknown&gt;&gt;</code></summary>
+<details><summary><code>client.cpo.chargePoints.<a href="/src/api/resources/cpo/resources/chargePoints/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;Evcloud.LiveEvent&gt;</code></summary>
 <dl>
 <dd>
 
@@ -4293,7 +4293,7 @@ const response = page.response;
 </dl>
 </details>
 
-<details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;Record&lt;string, unknown&gt;&gt;</code></summary>
+<details><summary><code>client.cpo.sessions.<a href="/src/api/resources/cpo/resources/sessions/client/Client.ts">streamEvents</a>({ ...params }) -> core.Stream&lt;Evcloud.LiveEvent&gt;</code></summary>
 <dl>
 <dd>
 
@@ -18932,7 +18932,7 @@ await client.proxy.registrationWindow.open({
 </dl>
 </details>
 
-<details><summary><code>client.proxy.registrationWindow.<a href="/src/api/resources/proxy/resources/registrationWindow/client/Client.ts">close</a>() -> Evcloud.ChargerAdmissionOut</code></summary>
+<details><summary><code>client.proxy.registrationWindow.<a href="/src/api/resources/proxy/resources/registrationWindow/client/Client.ts">close</a>({ ...params }) -> Evcloud.ChargerAdmissionOut</code></summary>
 <dl>
 <dd>
 
@@ -18971,6 +18971,14 @@ await client.proxy.registrationWindow.close();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.CloseRegistrationWindowRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

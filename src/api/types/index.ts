@@ -148,6 +148,7 @@ export * from "./HubClientInfoPushResponse.js";
 export * from "./InjectedBodyIdsOut.js";
 export * from "./JobConflictResponse.js";
 export * from "./LimitUnit.js";
+export * from "./LiveEvent.js";
 export * from "./LocationAvailability.js";
 export * from "./LocationBase.js";
 export * from "./LocationBroadcastResponse.js";

@@ -21,4 +21,6 @@ export interface PushTariffSyncRequest {
     owner_country_code?: string | null;
     /** Party id of the party that owns the object. Set together with ``owner_country_code``. */
     owner_party_id?: string | null;
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
 }

@@ -8,6 +8,8 @@
  *     }
  */
 export interface CredentialTokenRevokeRequest {
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     type: CredentialTokenRevokeRequest.Type;
     /** The partner's ``id`` from GET /ocpi/partners (not its ``roaming_partner_id``). */
     partner_id: number;

@@ -177,11 +177,12 @@ export class CredentialsClient {
         request: Evcloud.ocpi.StartHandshakeCredentialsRequest,
         requestOptions?: CredentialsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.CredentialsHandshakeResponse>> {
-        const { version, role, body: _body } = request;
+        const { version, role, "Idempotency-Key": idempotencyKey, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

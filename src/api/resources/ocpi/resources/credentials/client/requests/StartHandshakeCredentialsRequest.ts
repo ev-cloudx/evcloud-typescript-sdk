@@ -19,5 +19,7 @@ export interface StartHandshakeCredentialsRequest {
     version: Evcloud.ocpi.StartHandshakeCredentialsRequestVersion;
     /** Our OCPI role for this partner. */
     role: Evcloud.ocpi.StartHandshakeCredentialsRequestRole;
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     body: Evcloud.CredentialsHandshakeRequest;
 }

@@ -22,6 +22,8 @@ import type * as Evcloud from "../../../../../../index.js";
  *     }
  */
 export interface LocationCreate {
+    /** Your own key for this write. It is passed to the gateway, which answers a repeat with the first outcome instead of acting again. */
+    "Idempotency-Key"?: string | null;
     location_id: string;
     country_code?: string | null;
     party_id?: string | null;
