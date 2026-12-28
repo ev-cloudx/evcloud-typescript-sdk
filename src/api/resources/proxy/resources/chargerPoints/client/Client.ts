@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../../../core/headers.js";
 import * as core from "../../../../../../core/index.js";
 import { mergeAdditionalBodyParameters } from "../../../../../../core/requestBody.js";
 import * as environments from "../../../../../../environments.js";
@@ -146,7 +146,7 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Admin only. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
+     * Needs an SDK token or an admin login. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
      *
      * @param {Evcloud.proxy.ChargerBulkUpdate} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -364,7 +364,121 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Admin only. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
+     * Needs an SDK token or an admin login (Studio lets any workspace member delete a charger). Deletes the charger, its configuration keys, its routing rules and its id routes in one transaction; the proxy refuses its connection from now on. Session and log history is kept. Send ``Idempotency-Key`` to retry safely.
+     *
+     * @param {Evcloud.proxy.DeleteChargerPointsRequest} request
+     * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.proxy.chargerPoints.delete({
+     *         charge_point_id: "CP-AMS-001"
+     *     })
+     */
+    public delete(
+        request: Evcloud.proxy.DeleteChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.ChargerDeleteOut> {
+        return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
+    }
+
+    private async __delete(
+        request: Evcloud.proxy.DeleteChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.ChargerDeleteOut>> {
+        const { charge_point_id: chargePointId, "Idempotency-Key": idempotencyKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `proxy/charger-points/${core.url.encodePathParam(chargePointId, errors.EvcloudError)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.ChargerDeleteOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/proxy/charger-points/{charge_point_id}",
+        );
+    }
+
+    /**
+     * Needs an SDK token or an admin login. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
      *
      * @param {Evcloud.proxy.ChargerPointUpdate} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -480,6 +594,456 @@ export class ChargerPointsClient {
             _response.rawResponse,
             "PATCH",
             "/proxy/charger-points/{charge_point_id}",
+        );
+    }
+
+    /**
+     * Whether an OCPP 1.6 charger supports Plug & Charge, from the configuration keys it last reported; the charger is not asked. An OCPP 2.x charger answers 409.
+     *
+     * @param {Evcloud.proxy.GetPncCapabilityChargerPointsRequest} request
+     * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.proxy.chargerPoints.getPncCapability({
+     *         charge_point_id: "CP-AMS-001"
+     *     })
+     */
+    public getPncCapability(
+        request: Evcloud.proxy.GetPncCapabilityChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.ChargerPncOut> {
+        return core.HttpResponsePromise.fromPromise(this.__getPncCapability(request, requestOptions));
+    }
+
+    private async __getPncCapability(
+        request: Evcloud.proxy.GetPncCapabilityChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.ChargerPncOut>> {
+        const { charge_point_id: chargePointId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `proxy/charger-points/${core.url.encodePathParam(chargePointId, errors.EvcloudError)}/pnc`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.ChargerPncOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/proxy/charger-points/{charge_point_id}/pnc",
+        );
+    }
+
+    /**
+     * The SECC ids and organization the charger may put in its V2G certificate requests. 404 when none is stored.
+     *
+     * @param {Evcloud.proxy.GetSeccIdentityChargerPointsRequest} request
+     * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.proxy.chargerPoints.getSeccIdentity({
+     *         charge_point_id: "CP-AMS-001"
+     *     })
+     */
+    public getSeccIdentity(
+        request: Evcloud.proxy.GetSeccIdentityChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SeccIdentityOut> {
+        return core.HttpResponsePromise.fromPromise(this.__getSeccIdentity(request, requestOptions));
+    }
+
+    private async __getSeccIdentity(
+        request: Evcloud.proxy.GetSeccIdentityChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SeccIdentityOut>> {
+        const { charge_point_id: chargePointId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `proxy/charger-points/${core.url.encodePathParam(chargePointId, errors.EvcloudError)}/pnc/secc-identity`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SeccIdentityOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/proxy/charger-points/{charge_point_id}/pnc/secc-identity",
+        );
+    }
+
+    /**
+     * Needs an SDK token or an admin login. Replaces any earlier identity. The charger must be registered in the workspace; it need not have connected yet.
+     *
+     * @param {Evcloud.proxy.SeccIdentityUpdate} request
+     * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.proxy.chargerPoints.putSeccIdentity({
+     *         charge_point_id: "CP-AMS-001",
+     *         secc_ids: ["DE*ABC*E1"],
+     *         organization_name: "ABC Charging"
+     *     })
+     */
+    public putSeccIdentity(
+        request: Evcloud.proxy.SeccIdentityUpdate,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SeccIdentityOut> {
+        return core.HttpResponsePromise.fromPromise(this.__putSeccIdentity(request, requestOptions));
+    }
+
+    private async __putSeccIdentity(
+        request: Evcloud.proxy.SeccIdentityUpdate,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SeccIdentityOut>> {
+        const { charge_point_id: chargePointId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `proxy/charger-points/${core.url.encodePathParam(chargePointId, errors.EvcloudError)}/pnc/secc-identity`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SeccIdentityOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/proxy/charger-points/{charge_point_id}/pnc/secc-identity",
+        );
+    }
+
+    /**
+     * Needs an SDK token or an admin login. Answers the removed identity. The charger's V2G certificate requests are rejected from now on.
+     *
+     * @param {Evcloud.proxy.DeleteSeccIdentityChargerPointsRequest} request
+     * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.proxy.chargerPoints.deleteSeccIdentity({
+     *         charge_point_id: "CP-AMS-001"
+     *     })
+     */
+    public deleteSeccIdentity(
+        request: Evcloud.proxy.DeleteSeccIdentityChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.SeccIdentityOut> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteSeccIdentity(request, requestOptions));
+    }
+
+    private async __deleteSeccIdentity(
+        request: Evcloud.proxy.DeleteSeccIdentityChargerPointsRequest,
+        requestOptions?: ChargerPointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.SeccIdentityOut>> {
+        const { charge_point_id: chargePointId, "Idempotency-Key": idempotencyKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `proxy/charger-points/${core.url.encodePathParam(chargePointId, errors.EvcloudError)}/pnc/secc-identity`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.SeccIdentityOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/proxy/charger-points/{charge_point_id}/pnc/secc-identity",
         );
     }
 }

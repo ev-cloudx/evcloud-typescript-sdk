@@ -799,6 +799,7 @@ describe("BackendsClient", () => {
             auth: { header_names: ["Authorization"] },
             created_at: "2026-10-03T10:00:00Z",
             updated_at: "2026-10-03T10:00:00Z",
+            owned_chargers: 0,
         };
 
         server
@@ -821,6 +822,44 @@ describe("BackendsClient", () => {
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { command_permissions: ["read", "transactions"], ocpp_versions: ["ocpp2.0.1"] };
+        const rawResponseBody = {
+            revision: 2,
+            id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            workspace_id: "0b6e7c1a-2f3d-4e5a-9b8c-7d6e5f4a3b2c",
+            name: "primary-csms",
+            url: "wss://csms.example.com/ocpp",
+            enabled: true,
+            priority: 100,
+            has_auth: true,
+            auth: { header_names: ["Authorization"] },
+            command_permissions: ["read", "transactions"],
+            ocpp_versions: ["ocpp2.0.1"],
+            created_at: "2026-10-03T10:00:00Z",
+            updated_at: "2026-10-03T10:00:00Z",
+            owned_chargers: 12,
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/proxy/backends/3fa85f64-5717-4562-b3fc-2c963f66afa6")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.backends.update({
+            backend_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            command_permissions: ["read", "transactions"],
+            ocpp_versions: ["ocpp2.0.1"],
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("update (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
@@ -840,7 +879,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
 
-    test("update (3)", async () => {
+    test("update (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -862,7 +901,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.ForbiddenError);
     });
 
-    test("update (4)", async () => {
+    test("update (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -884,7 +923,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
 
-    test("update (5)", async () => {
+    test("update (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -906,7 +945,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.ConflictError);
     });
 
-    test("update (6)", async () => {
+    test("update (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -928,7 +967,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("update (7)", async () => {
+    test("update (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -950,7 +989,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("update (8)", async () => {
+    test("update (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -972,7 +1011,7 @@ describe("BackendsClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("update (9)", async () => {
+    test("update (10)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};

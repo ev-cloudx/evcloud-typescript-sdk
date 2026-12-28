@@ -134,7 +134,7 @@ export class BackendsClient {
     }
 
     /**
-     * Admin only. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
+     * Needs an SDK token or an admin login. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
      *
      * @param {Evcloud.proxy.BackendCreate} request
      * @param {BackendsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -459,7 +459,7 @@ export class BackendsClient {
     }
 
     /**
-     * Admin only.
+     * Needs an SDK token or an admin login.
      *
      * @param {Evcloud.proxy.DeleteBackendsRequest} request
      * @param {BackendsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -572,7 +572,7 @@ export class BackendsClient {
     }
 
     /**
-     * Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+     * Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it. ``command_permissions`` and ``ocpp_versions`` set the CSMS's command categories and OCPP versions; the answer's ``owned_chargers`` counts the chargers this CSMS owns, which a wrong ``ocpp_versions`` disconnects.
      *
      * @param {Evcloud.proxy.BackendUpdate} request
      * @param {BackendsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -594,18 +594,25 @@ export class BackendsClient {
      *         enabled: false,
      *         expected_revision: 1
      *     })
+     *
+     * @example
+     *     await client.proxy.backends.update({
+     *         backend_id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+     *         command_permissions: ["read", "transactions"],
+     *         ocpp_versions: ["ocpp2.0.1"]
+     *     })
      */
     public update(
         request: Evcloud.proxy.BackendUpdate,
         requestOptions?: BackendsClient.RequestOptions,
-    ): core.HttpResponsePromise<Evcloud.BackendOut> {
+    ): core.HttpResponsePromise<Evcloud.BackendUpdated> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
         request: Evcloud.proxy.BackendUpdate,
         requestOptions?: BackendsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Evcloud.BackendOut>> {
+    ): Promise<core.WithRawResponse<Evcloud.BackendUpdated>> {
         const { backend_id: backendId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -633,7 +640,7 @@ export class BackendsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Evcloud.BackendOut, rawResponse: _response.rawResponse };
+            return { data: _response.body as Evcloud.BackendUpdated, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

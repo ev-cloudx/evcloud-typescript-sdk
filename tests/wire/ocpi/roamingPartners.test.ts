@@ -824,4 +824,233 @@ describe("RoamingPartnersClient", () => {
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
+
+    test("purge (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "partner", id: 3 };
+        const rawResponseBody = { operations: [7], partners: [3] };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.roamingPartners.purge({
+            kind: "partner",
+            id: 3,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("purge (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "credentials", id: 41, version: "2.2.1" };
+        const rawResponseBody = { operations: [7], partners: [] };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.roamingPartners.purge({
+            kind: "credentials",
+            id: 41,
+            version: "2.2.1",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("purge (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("purge (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("purge (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("purge (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("purge (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("purge (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("purge (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("purge (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { kind: "operation", id: 1 };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/roaming-purge")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.roamingPartners.purge({
+                kind: "operation",
+                id: 1,
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
 });

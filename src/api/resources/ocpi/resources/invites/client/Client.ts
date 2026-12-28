@@ -135,7 +135,7 @@ export class InvitesClient {
     }
 
     /**
-     * Admin only. Issues a new Token A for a pending invite and invalidates the old one; send the new token to the partner.
+     * Needs an SDK token or an admin login. Issues a new Token A for a pending invite and invalidates the old one; send the new token to the partner.
      *
      * @param {Evcloud.ocpi.PartnerInviteUpdateRequest} request
      * @param {InvitesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -252,7 +252,7 @@ export class InvitesClient {
     }
 
     /**
-     * Admin only. Revokes a pending invite so its Token A can no longer start a credentials handshake.
+     * Needs an SDK token or an admin login. Revokes a pending invite so its Token A can no longer start a credentials handshake.
      *
      * @param {Evcloud.ocpi.RevokeInvitesRequest} request
      * @param {InvitesClient.RequestOptions} requestOptions - Request-specific configuration.

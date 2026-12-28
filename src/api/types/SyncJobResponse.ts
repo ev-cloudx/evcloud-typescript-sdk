@@ -18,6 +18,12 @@ export interface SyncJobResponse {
     error?: (string | null) | undefined;
     progress?: (Evcloud.PushRunProgress | null) | undefined;
     failed?: (number | null) | undefined;
+    /** Push: objects sent. */
+    sent?: (number | null) | undefined;
+    /** Push: objects the partner already held. */
+    up_to_date?: (number | null) | undefined;
+    /** Push: objects skipped. */
+    skipped?: (number | null) | undefined;
     created_at: string;
     started_at?: (string | null) | undefined;
     finished_at?: (string | null) | undefined;

@@ -15,6 +15,8 @@ export interface BackendOut {
     priority: number;
     has_auth: boolean;
     auth: Evcloud.BackendAuthSummary;
+    command_permissions?: (string[] | null) | undefined;
+    ocpp_versions?: (string[] | null) | undefined;
     created_at: string;
     updated_at: string;
     /** Accepts any additional properties */

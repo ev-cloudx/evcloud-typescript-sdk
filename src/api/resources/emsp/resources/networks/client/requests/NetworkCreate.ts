@@ -12,6 +12,8 @@
  *     }
  */
 export interface NetworkCreate {
+    /** Optional retry key you choose, unique per workspace: 1-36 URL-safe characters. Retrying with the same key returns the first answer instead of creating it twice. */
+    "Idempotency-Key"?: string | null;
     name: string;
     parent_network_id: number;
     cpo_ids?: string[] | null;

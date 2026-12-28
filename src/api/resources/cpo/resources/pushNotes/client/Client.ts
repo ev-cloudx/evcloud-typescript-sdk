@@ -23,7 +23,7 @@ export class PushNotesClient {
     }
 
     /**
-     * Admin only. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
+     * Needs an SDK token or an admin login. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
      *
      * @param {Evcloud.cpo.ResendPushNotesRequest} request
      * @param {PushNotesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -137,7 +137,7 @@ export class PushNotesClient {
     }
 
     /**
-     * Admin only. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
+     * Needs an SDK token or an admin login. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
      *
      * @param {Evcloud.cpo.DeletePushNotesRequest} request
      * @param {PushNotesClient.RequestOptions} requestOptions - Request-specific configuration.

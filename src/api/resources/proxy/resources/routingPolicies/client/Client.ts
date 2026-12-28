@@ -143,7 +143,7 @@ export class RoutingPoliciesClient {
     }
 
     /**
-     * Admin only. Uplink policies set ``role`` (``owner`` answers the charger, ``mirror`` only receives); downlink policies set ``allowed``. The backend needs a routing rule for the charger.
+     * Needs an SDK token or an admin login. Uplink policies set ``role`` (``owner`` answers the charger, ``mirror`` only receives); downlink policies set ``allowed``. The backend needs a routing rule for the charger.
      *
      * @param {Evcloud.proxy.RoutingPolicyCreate} request
      * @param {RoutingPoliciesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -362,7 +362,7 @@ export class RoutingPoliciesClient {
     }
 
     /**
-     * Admin only.
+     * Needs an SDK token or an admin login.
      *
      * @param {Evcloud.proxy.DeleteRoutingPoliciesRequest} request
      * @param {RoutingPoliciesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -475,7 +475,7 @@ export class RoutingPoliciesClient {
     }
 
     /**
-     * Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+     * Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
      *
      * @param {Evcloud.proxy.RoutingPolicyUpdate} request
      * @param {RoutingPoliciesClient.RequestOptions} requestOptions - Request-specific configuration.

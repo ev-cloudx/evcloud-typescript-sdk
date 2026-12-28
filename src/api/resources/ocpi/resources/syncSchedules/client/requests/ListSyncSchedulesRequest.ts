@@ -19,6 +19,6 @@ export interface ListSyncSchedulesRequest {
     enabled?: boolean | null;
     /** Rows per page. */
     limit?: number | null;
-    /** Rows to skip. */
+    /** Rows to skip. Pass the previous page's ``next_offset`` to continue. */
     offset?: number | null;
 }

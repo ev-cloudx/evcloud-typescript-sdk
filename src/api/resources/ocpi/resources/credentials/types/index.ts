@@ -1,3 +1,4 @@
+export * from "./EditStoredCredentialsRequestVersion.js";
 export * from "./PullVersionsCredentialsRequestRole.js";
 export * from "./PullVersionsCredentialsRequestVersion.js";
 export * from "./RotateCredentialsRequestRole.js";

@@ -39,7 +39,7 @@ describe("SyncSchedulesClient", () => {
         };
 
         server
-            .mockEndpoint({ once: false })
+            .mockEndpoint()
             .get("/ocpi/sync/schedules")
             .respondWith()
             .statusCode(200)
@@ -52,9 +52,6 @@ describe("SyncSchedulesClient", () => {
         });
 
         expect(expected.items).toEqual(page.data);
-        expect(page.hasNextPage()).toBe(true);
-        const nextPage = await page.getNextPage();
-        expect(expected.items).toEqual(nextPage.data);
     });
 
     test("list (2)", async () => {

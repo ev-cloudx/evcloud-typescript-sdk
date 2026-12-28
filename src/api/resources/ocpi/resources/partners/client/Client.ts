@@ -342,7 +342,7 @@ export class PartnersClient {
     }
 
     /**
-     * Soft-deletes the partner; its OCPI traffic stops. Admin role required.
+     * Soft-deletes the partner; its OCPI traffic stops. Needs an SDK token or an admin login.
      *
      * @param {Evcloud.ocpi.RemovePartnersRequest} request
      * @param {PartnersClient.RequestOptions} requestOptions - Request-specific configuration.

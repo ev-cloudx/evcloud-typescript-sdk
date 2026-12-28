@@ -2,14 +2,17 @@
 
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
+import { AuthProvidersClient } from "../resources/authProviders/client/Client.js";
 import { CdrsClient } from "../resources/cdrs/client/Client.js";
 import { CommandsClient } from "../resources/commands/client/Client.js";
 import { EvsesClient } from "../resources/evses/client/Client.js";
 import { HealthClient } from "../resources/health/client/Client.js";
 import { LocationsClient } from "../resources/locations/client/Client.js";
 import { NetworksClient } from "../resources/networks/client/Client.js";
+import { Ocpi230Client } from "../resources/ocpi230/client/Client.js";
 import { SessionsClient } from "../resources/sessions/client/Client.js";
 import { TariffsClient } from "../resources/tariffs/client/Client.js";
+import { TokensClient } from "../resources/tokens/client/Client.js";
 
 export declare namespace EmspClient {
     export type Options = BaseClientOptions;
@@ -25,6 +28,9 @@ export class EmspClient {
     protected _commands: CommandsClient | undefined;
     protected _sessions: SessionsClient | undefined;
     protected _cdrs: CdrsClient | undefined;
+    protected _tokens: TokensClient | undefined;
+    protected _authProviders: AuthProvidersClient | undefined;
+    protected _ocpi230: Ocpi230Client | undefined;
 
     constructor(options: EmspClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -60,5 +66,17 @@ export class EmspClient {
 
     public get cdrs(): CdrsClient {
         return (this._cdrs ??= new CdrsClient(this._options));
+    }
+
+    public get tokens(): TokensClient {
+        return (this._tokens ??= new TokensClient(this._options));
+    }
+
+    public get authProviders(): AuthProvidersClient {
+        return (this._authProviders ??= new AuthProvidersClient(this._options));
+    }
+
+    public get ocpi230(): Ocpi230Client {
+        return (this._ocpi230 ??= new Ocpi230Client(this._options));
     }
 }

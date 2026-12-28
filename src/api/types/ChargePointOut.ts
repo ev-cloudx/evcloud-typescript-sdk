@@ -43,6 +43,8 @@ export interface ChargePointOut {
     image_url?: (string | null) | undefined;
     proxy_urls?: (Record<string, unknown> | null) | undefined;
     responded_at?: (string | null) | undefined;
+    pnc_capable?: (boolean | null) | undefined;
+    pnc_enabled?: (boolean | null) | undefined;
     revision: number;
     /** Accepts any additional properties */
     [key: string]: any;

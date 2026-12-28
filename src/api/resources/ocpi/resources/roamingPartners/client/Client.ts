@@ -245,7 +245,7 @@ export class RoamingPartnersClient {
     }
 
     /**
-     * Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Admin role required.
+     * Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Needs an SDK token or an admin login.
      *
      * @param {Evcloud.ocpi.RemoveRoamingPartnersRequest} request
      * @param {RoamingPartnersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -474,5 +474,128 @@ export class RoamingPartnersClient {
             "PATCH",
             "/ocpi/roaming-partners/{roaming_partner_id}",
         );
+    }
+
+    /**
+     * Deletes the target of your workspace with every row keyed to it, in one transaction; this cannot be undone. A ``partner`` (or a ``credentials`` row filed under one of its operations) takes all its operations; the last live ``operation`` of a partner takes the partner. 404 when the target is not in your workspace. 409 ``roaming_purge_connected`` while a target holds a live handshake (its operation ids follow the code): disconnect first, or send ``force`` for an ``operation`` after the partner was told. 409 ``roaming_purge_referenced`` while a row still references it; nothing is deleted. Needs an SDK token or an admin login.
+     *
+     * @param {Evcloud.ocpi.RoamingPurgeRequest} request
+     * @param {RoamingPartnersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.roamingPartners.purge({
+     *         kind: "partner",
+     *         id: 3
+     *     })
+     *
+     * @example
+     *     await client.ocpi.roamingPartners.purge({
+     *         kind: "credentials",
+     *         id: 41,
+     *         version: "2.2.1"
+     *     })
+     */
+    public purge(
+        request: Evcloud.ocpi.RoamingPurgeRequest,
+        requestOptions?: RoamingPartnersClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.RoamingPurgeOut> {
+        return core.HttpResponsePromise.fromPromise(this.__purge(request, requestOptions));
+    }
+
+    private async __purge(
+        request: Evcloud.ocpi.RoamingPurgeRequest,
+        requestOptions?: RoamingPartnersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.RoamingPurgeOut>> {
+        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                "ocpi/roaming-purge",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.RoamingPurgeOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/ocpi/roaming-purge");
     }
 }

@@ -147,6 +147,128 @@ export class EmspClient {
     }
 
     /**
+     * OCPI has no token delete, so this withdraws the token: every OCPI version the gateway holds it in is stored with ``valid=false`` and removed from lists. Nothing is sent to partners; to tell a CPO first, update the token with ``valid=false`` and ``push_to_partner_id``. Creating the token again brings it back. Pass ``type`` when several tokens share the uid.
+     *
+     * @param {Evcloud.ocpi.DeleteTokenEmspRequest} request
+     * @param {EmspClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.emsp.deleteToken({
+     *         version: "221",
+     *         token_uid: "04A2B3C4D5E6F7",
+     *         type: "RFID"
+     *     })
+     */
+    public deleteToken(
+        request: Evcloud.ocpi.DeleteTokenEmspRequest,
+        requestOptions?: EmspClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.CpmsEmspTokenDeleteOut> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteToken(request, requestOptions));
+    }
+
+    private async __deleteToken(
+        request: Evcloud.ocpi.DeleteTokenEmspRequest,
+        requestOptions?: EmspClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.CpmsEmspTokenDeleteOut>> {
+        const { version, token_uid: tokenUid, type: type_ } = request;
+        const _queryParams: Record<string, unknown> = {
+            type: type_,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/emsp/${core.url.encodePathParam(version, errors.EvcloudError)}/tokens/${core.url.encodePathParam(tokenUid, errors.EvcloudError)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.CpmsEmspTokenDeleteOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/ocpi/emsp/{version}/tokens/{token_uid}",
+        );
+    }
+
+    /**
      * Applies a partial OCPI Token to a stored token, for example ``valid=false`` to block it; include ``last_updated``. Pass ``push_to_partner_id`` to also push it to that partner right away.
      *
      * @param {Evcloud.ocpi.UpdateTokenEmspRequest} request

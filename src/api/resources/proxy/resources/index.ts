@@ -30,3 +30,5 @@ export * from "./routingRules/client/requests/index.js";
 export * as routingRules from "./routingRules/index.js";
 export * from "./tokens/client/requests/index.js";
 export * as tokens from "./tokens/index.js";
+export * from "./translationSettings/client/requests/index.js";
+export * as translationSettings from "./translationSettings/index.js";

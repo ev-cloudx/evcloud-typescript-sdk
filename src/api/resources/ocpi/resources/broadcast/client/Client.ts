@@ -1111,7 +1111,7 @@ export class BroadcastClient {
     /**
      * @deprecated
      *
-     * Stores a Session (2.3.0 shape) and delivers it to the eMSP that owns its token. This is the gateway's pre-versioning delivery path, kept for callers that still use it: new code should use ``POST /ocpi/cpo/{version}/sessions``. Answers 503 while the gateway has the path switched off.
+     * Stores a Session (2.3.0 shape) and delivers it to the eMSP that owns its token, at that partner's newest version. Kept for callers that still use this path: new code should use ``POST /ocpi/cpo/{version}/sessions``.
      *
      * @param {Evcloud.ocpi.DeliverSessionBroadcastRequest} request
      * @param {BroadcastClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1248,7 +1248,7 @@ export class BroadcastClient {
     /**
      * @deprecated
      *
-     * Stores a CDR (2.3.0 shape) and delivers it to the eMSP that owns its token. This is the gateway's pre-versioning delivery path, kept for callers that still use it: new code should use ``POST /ocpi/cpo/{version}/cdrs``. Answers 503 while the gateway has the path switched off.
+     * Stores a CDR (2.3.0 shape) and delivers it to the eMSP that owns its token, at that partner's newest version. Kept for callers that still use this path: new code should use ``POST /ocpi/cpo/{version}/cdrs``.
      *
      * @param {Evcloud.ocpi.DeliverCdrBroadcastRequest} request
      * @param {BroadcastClient.RequestOptions} requestOptions - Request-specific configuration.

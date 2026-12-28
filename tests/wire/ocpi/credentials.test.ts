@@ -52,7 +52,6 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.status({
                 version: "211",
                 role: "cpo",
-                partner_id: 1,
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -75,12 +74,33 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.status({
                 version: "211",
                 role: "cpo",
-                partner_id: 1,
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
 
     test("status (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/ocpi/credentials/211/cpo")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.status({
+                version: "211",
+                role: "cpo",
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("status (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -98,12 +118,11 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.status({
                 version: "211",
                 role: "cpo",
-                partner_id: 1,
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("status (5)", async () => {
+    test("status (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -121,12 +140,11 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.status({
                 version: "211",
                 role: "cpo",
-                partner_id: 1,
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("status (6)", async () => {
+    test("status (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -144,12 +162,11 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.status({
                 version: "211",
                 role: "cpo",
-                partner_id: 1,
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("status (7)", async () => {
+    test("status (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -167,7 +184,6 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.status({
                 version: "211",
                 role: "cpo",
-                partner_id: 1,
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -213,7 +229,7 @@ describe("CredentialsClient", () => {
     test("start_handshake (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -229,9 +245,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadRequestError);
     });
@@ -239,7 +253,7 @@ describe("CredentialsClient", () => {
     test("start_handshake (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -255,9 +269,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -265,7 +277,7 @@ describe("CredentialsClient", () => {
     test("start_handshake (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -281,9 +293,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -291,7 +301,31 @@ describe("CredentialsClient", () => {
     test("start_handshake (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/credentials/211/cpo")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.startHandshake({
+                version: "211",
+                role: "cpo",
+                body: {},
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("start_handshake (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
         const rawResponseBody = {};
 
         server
@@ -307,17 +341,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("start_handshake (6)", async () => {
+    test("start_handshake (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -333,17 +365,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("start_handshake (7)", async () => {
+    test("start_handshake (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -359,17 +389,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("start_handshake (8)", async () => {
+    test("start_handshake (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -385,9 +413,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.startHandshake({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -427,7 +453,7 @@ describe("CredentialsClient", () => {
     test("rotate (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -443,9 +469,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadRequestError);
     });
@@ -453,7 +477,7 @@ describe("CredentialsClient", () => {
     test("rotate (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -469,9 +493,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -479,7 +501,7 @@ describe("CredentialsClient", () => {
     test("rotate (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -495,9 +517,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -505,7 +525,31 @@ describe("CredentialsClient", () => {
     test("rotate (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/ocpi/credentials/211/cpo")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.rotate({
+                version: "211",
+                role: "cpo",
+                body: {},
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("rotate (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
         const rawResponseBody = {};
 
         server
@@ -521,17 +565,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("rotate (6)", async () => {
+    test("rotate (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -547,17 +589,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("rotate (7)", async () => {
+    test("rotate (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -573,17 +613,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("rotate (8)", async () => {
+    test("rotate (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -599,9 +637,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.rotate({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -641,7 +677,7 @@ describe("CredentialsClient", () => {
     test("unregister (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -657,9 +693,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadRequestError);
     });
@@ -667,7 +701,7 @@ describe("CredentialsClient", () => {
     test("unregister (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -683,9 +717,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnauthorizedError);
     });
@@ -693,7 +725,7 @@ describe("CredentialsClient", () => {
     test("unregister (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -709,9 +741,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
@@ -719,7 +749,31 @@ describe("CredentialsClient", () => {
     test("unregister (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/credentials/211/cpo")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.unregister({
+                version: "211",
+                role: "cpo",
+                body: {},
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("unregister (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
         const rawResponseBody = {};
 
         server
@@ -735,17 +789,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("unregister (6)", async () => {
+    test("unregister (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -761,17 +813,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("unregister (7)", async () => {
+    test("unregister (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -787,17 +837,15 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("unregister (8)", async () => {
+    test("unregister (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { partner_id: 1 };
+        const rawRequestBody = {};
         const rawResponseBody = { detail: "detail" };
 
         server
@@ -813,9 +861,7 @@ describe("CredentialsClient", () => {
             return await client.ocpi.credentials.unregister({
                 version: "211",
                 role: "cpo",
-                body: {
-                    partner_id: 1,
-                },
+                body: {},
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
@@ -1411,6 +1457,267 @@ describe("CredentialsClient", () => {
                 partner_versions_url: "x",
                 our_token: "x",
                 our_versions_url: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("edit_stored (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            token: "c_REPLACE_WITH_NEW_TOKEN",
+            url: "https://partner.example.com/ocpi/versions",
+            partner_name: "Example eMSP GmbH",
+            country_code: "DE",
+            party_id: "EMS",
+            is_active: true,
+        };
+        const rawResponseBody = {
+            id: 41,
+            version: "2.2.1",
+            direction: "SENDER",
+            url: "https://partner.example.com/ocpi/versions",
+            partner_name: "Example eMSP GmbH",
+            is_active: true,
+            country_code: "DE",
+            party_id: "EMS",
+            token_changed: true,
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/221/41")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.credentials.editStored({
+            version: "221",
+            credentials_id: 41,
+            token: "c_REPLACE_WITH_NEW_TOKEN",
+            url: "https://partner.example.com/ocpi/versions",
+            partner_name: "Example eMSP GmbH",
+            country_code: "DE",
+            party_id: "EMS",
+            is_active: true,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("edit_stored (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("edit_stored (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("edit_stored (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("edit_stored (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("edit_stored (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("edit_stored (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("edit_stored (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("edit_stored (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { url: "x", country_code: "country_code", party_id: "party_id", is_active: true };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/credential-tokens/stored-credentials/211/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.credentials.editStored({
+                version: "211",
+                credentials_id: 1,
+                url: "x",
+                country_code: "country_code",
+                party_id: "party_id",
+                is_active: true,
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });

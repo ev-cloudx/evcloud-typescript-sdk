@@ -548,7 +548,7 @@ export class CommandsClient {
         request: Evcloud.emsp.ReserveNowRequest,
         requestOptions?: CommandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.CommandAccepted>> {
-        const { country_code: countryCode, party_id: partyId, ..._body } = request;
+        const { country_code: countryCode, party_id: partyId, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _queryParams: Record<string, unknown> = {
             country_code: countryCode,
             party_id: partyId,
@@ -557,6 +557,7 @@ export class CommandsClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -661,10 +662,12 @@ export class CommandsClient {
         request: Evcloud.emsp.CancelReservationRequest,
         requestOptions?: CommandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.CommandAccepted>> {
+        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -679,7 +682,7 @@ export class CommandsClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: 0,
             abortSignal: requestOptions?.abortSignal,
@@ -772,7 +775,7 @@ export class CommandsClient {
         request: Evcloud.emsp.UnlockConnectorRequest,
         requestOptions?: CommandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.CommandAccepted>> {
-        const { country_code: countryCode, party_id: partyId, ..._body } = request;
+        const { country_code: countryCode, party_id: partyId, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _queryParams: Record<string, unknown> = {
             country_code: countryCode,
             party_id: partyId,
@@ -781,6 +784,7 @@ export class CommandsClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

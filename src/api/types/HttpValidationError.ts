@@ -7,4 +7,12 @@ import type * as Evcloud from "../index.js";
  */
 export interface HttpValidationError {
     detail?: Evcloud.ValidationError[] | undefined;
+    /** eMSP commands only: the OCPI status code the partner answered (2xxx client, 3xxx server, 4xxx hub error). */
+    ocpi_status_code?: number | undefined;
+    /** eMSP commands only: the partner's own message, shortened; null when it sent none. */
+    ocpi_status_message?: (string | null) | undefined;
+    /** eMSP commands only: the stored command the partner refused. */
+    command_id?: string | undefined;
+    /** eMSP commands only: the command's stored status, FAILED or DELIVERY_UNKNOWN. */
+    status?: string | undefined;
 }

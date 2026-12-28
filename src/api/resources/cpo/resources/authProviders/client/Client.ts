@@ -24,7 +24,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Admin only. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
+     * Needs an SDK token or an admin login. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
      *
      * @param {Evcloud.cpo.ListAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -145,7 +145,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Admin only. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
+     * Needs an SDK token or an admin login. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
      *
      * @param {Evcloud.cpo.AuthProviderCreate} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -257,7 +257,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Admin only. One partner by ``id``, soft-deleted included.
+     * Needs an SDK token or an admin login. One partner by ``id``, soft-deleted included.
      *
      * @param {Evcloud.cpo.GetAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -370,7 +370,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Admin only. Enable or disable it, change its ``realtime_url``, or soft-delete it with ``deleted_at``. Tokens of a disabled or deleted partner answer Invalid.
+     * Needs an SDK token or an admin login. Enable or disable it, change its ``realtime_url``, ``headers`` or secret ``auth_header`` (null removes it), or soft-delete it with ``deleted_at``, which unlinks its tokens. Tokens of a disabled partner answer Invalid.
      *
      * @param {Evcloud.cpo.AuthProviderUpdate} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -485,5 +485,137 @@ export class AuthProvidersClient {
             "PATCH",
             "/cpo/auth-providers/{provider_id}",
         );
+    }
+
+    /**
+     * Needs an SDK token or an admin login. The live tokens whose ``provider_id`` is this partner.
+     *
+     * @param {Evcloud.cpo.ListTokensAuthProvidersRequest} request
+     * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.cpo.authProviders.listTokens({
+     *         provider_id: 3,
+     *         offset: 0,
+     *         limit: 50
+     *     })
+     */
+    public async listTokens(
+        request: Evcloud.cpo.ListTokensAuthProvidersRequest,
+        requestOptions?: AuthProvidersClient.RequestOptions,
+    ): Promise<core.Page<Evcloud.GatewayToken, Evcloud.GatewayTokenPage>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Evcloud.cpo.ListTokensAuthProvidersRequest,
+            ): Promise<core.WithRawResponse<Evcloud.GatewayTokenPage>> => {
+                const { provider_id: providerId, offset, limit } = request;
+                const _queryParams: Record<string, unknown> = {
+                    offset,
+                    limit,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.EvcloudEnvironment.Production,
+                        `cpo/auth-providers/${core.url.encodePathParam(providerId, errors.EvcloudError)}/tokens`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return { data: _response.body as Evcloud.GatewayTokenPage, rawResponse: _response.rawResponse };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new Evcloud.UnauthorizedError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 403:
+                            throw new Evcloud.ForbiddenError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 404:
+                            throw new Evcloud.NotFoundError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new Evcloud.UnprocessableEntityError(
+                                _response.error.body as Evcloud.HttpValidationError,
+                                _response.rawResponse,
+                            );
+                        case 429:
+                            throw new Evcloud.TooManyRequestsError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 502:
+                            throw new Evcloud.BadGatewayError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 504:
+                            throw new Evcloud.GatewayTimeoutError(
+                                _response.error.body as Evcloud.HttpErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.EvcloudError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/cpo/auth-providers/{provider_id}/tokens",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Evcloud.GatewayToken, Evcloud.GatewayTokenPage>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.next_offset != null &&
+                !(typeof response?.next_offset === "string" && response?.next_offset === ""),
+            getItems: (response) => response?.items ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "offset", response?.next_offset));
+            },
+        });
     }
 }

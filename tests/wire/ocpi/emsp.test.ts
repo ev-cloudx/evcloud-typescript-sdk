@@ -209,6 +209,186 @@ describe("EmspClient", () => {
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
 
+    test("delete_token (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            token_uid: "04A2B3C4D5E6F7",
+            type: "RFID",
+            deleted_versions: ["2.3.0", "2.2.1", "2.1.1"],
+        };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/221/tokens/04A2B3C4D5E6F7")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.emsp.deleteToken({
+            version: "221",
+            token_uid: "04A2B3C4D5E6F7",
+            type: "RFID",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("delete_token (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.BadRequestError);
+    });
+
+    test("delete_token (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("delete_token (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("delete_token (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("delete_token (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("delete_token (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("delete_token (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/ocpi/emsp/211/tokens/token_uid")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.emsp.deleteToken({
+                version: "211",
+                token_uid: "token_uid",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
     test("update_token (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });

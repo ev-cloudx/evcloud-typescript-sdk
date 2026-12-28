@@ -396,4 +396,205 @@ describe("WorkspaceClient", () => {
             return await client.ocpi.workspace.patchBusinessDetails();
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
+
+    test("provision (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            slug: "depot-2",
+            name: "Depot 2",
+            parent_id: "550e8400-e29b-41d4-a716-446655440000",
+            country_code: "NL",
+            party_id: "DP2",
+        };
+        const rawResponseBody = {
+            workspace_id: "6a1f0c2e-3b4d-4c5e-8f9a-0b1c2d3e4f5a",
+            account_id: "6a1f0c2e-3b4d-4c5e-8f9a-0b1c2d3e4f5a",
+            slug: "depot-2",
+            country_code: "NL",
+            party_id: "DP2",
+            created: true,
+            changed: true,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/6a1f0c2e-3b4d-4c5e-8f9a-0b1c2d3e4f5a/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ocpi.workspace.provision({
+            target_workspace_id: "6a1f0c2e-3b4d-4c5e-8f9a-0b1c2d3e4f5a",
+            slug: "depot-2",
+            name: "Depot 2",
+            parent_id: "550e8400-e29b-41d4-a716-446655440000",
+            country_code: "NL",
+            party_id: "DP2",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("provision (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("provision (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("provision (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("provision (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("provision (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("provision (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("provision (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { slug: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/workspaces/target_workspace_id/provision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.workspace.provision({
+                target_workspace_id: "target_workspace_id",
+                slug: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
 });

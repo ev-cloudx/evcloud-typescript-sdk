@@ -10,6 +10,8 @@ export interface CronScheduleListOut {
     total: number;
     limit: number;
     offset: number;
+    /** Offset for the next page. Null when this page is the last. */
+    next_offset?: (number | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;
 }

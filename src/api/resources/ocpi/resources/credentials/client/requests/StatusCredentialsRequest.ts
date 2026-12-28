@@ -15,6 +15,8 @@ export interface StatusCredentialsRequest {
     version: Evcloud.ocpi.StatusCredentialsRequestVersion;
     /** Our OCPI role for this partner. */
     role: Evcloud.ocpi.StatusCredentialsRequestRole;
-    /** Roaming partner: its ``roaming_partner_id`` from ``GET /ocpi/partners``. An operation ``id`` is accepted too; pass one when the roaming partner has several operations for this version and role. */
-    partner_id: number;
+    /** Roaming partner: its ``roaming_partner_id`` from GET /ocpi/partners. A number that is both a roaming partner and an operation of another roaming partner is refused (409), whatever the version and role: name an operation with ``partner_operation_id``. An operation ``id`` that is no other roaming partner's id is accepted too. Send exactly one of the two. */
+    partner_id?: number | null;
+    /** Exactly this partner operation: its ``id`` from GET /ocpi/partners. It must be live and fit the path version and role (404). Send it instead of ``partner_id``. */
+    partner_operation_id?: number | null;
 }

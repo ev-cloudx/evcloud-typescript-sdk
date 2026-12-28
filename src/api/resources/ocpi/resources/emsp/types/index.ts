@@ -1,4 +1,5 @@
 export * from "./ClearChargingProfileEmspRequestVersion.js";
+export * from "./DeleteTokenEmspRequestVersion.js";
 export * from "./GetActiveChargingProfileEmspRequestVersion.js";
 export * from "./SendCommandEmspRequestCommand.js";
 export * from "./SendCommandEmspRequestVersion.js";

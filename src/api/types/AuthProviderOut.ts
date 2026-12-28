@@ -11,6 +11,10 @@ export interface AuthProviderOut {
     kind: string;
     enabled: boolean;
     realtime_url?: (string | null) | undefined;
+    headers?: (Record<string, string | null> | null) | undefined;
+    auth_header_name?: (string | null) | undefined;
+    auth_header_hint?: (string | null) | undefined;
+    token_count?: (number | null) | undefined;
     deleted_at?: (string | null) | undefined;
     created_at: string;
     updated_at: string;

@@ -139,25 +139,16 @@ export class SyncSchedulesClient {
                 return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/ocpi/sync/schedules");
             },
         );
-        let _offset = request?.offset != null ? request?.offset : 1;
         const dataWithRawResponse = await list(request).withRawResponse();
         return new core.Page<Evcloud.CronScheduleOut, Evcloud.CronScheduleListOut>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
-                (response?.items ?? []).length > 0 &&
-                (request?.limit == null || (response?.items ?? []).length >= request?.limit),
+                response?.next_offset != null &&
+                !(typeof response?.next_offset === "string" && response?.next_offset === ""),
             getItems: (response) => response?.items ?? [],
             loadPage: (response) => {
-                const _nextOffset = _offset + (response?.items != null ? response.items.length : 1);
-                return core.HttpResponsePromise.fromPromise(
-                    list(core.setObjectProperty(request, "offset", _nextOffset))
-                        .withRawResponse()
-                        .then((_pageResponse) => {
-                            _offset = _nextOffset;
-                            return _pageResponse;
-                        }),
-                );
+                return list(core.setObjectProperty(request, "offset", response?.next_offset));
             },
         });
     }

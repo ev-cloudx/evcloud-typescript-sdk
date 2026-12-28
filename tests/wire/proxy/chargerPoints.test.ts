@@ -489,6 +489,173 @@ describe("ChargerPointsClient", () => {
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);
     });
 
+    test("delete (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { charge_point_id: "CP-AMS-001", routing_rules: 1, id_routes: 0 };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/CP-AMS-001")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.chargerPoints.delete({
+            charge_point_id: "CP-AMS-001",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("delete (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("delete (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("delete (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("delete (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("delete (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("delete (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("delete (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.delete({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -701,6 +868,704 @@ describe("ChargerPointsClient", () => {
 
         await expect(async () => {
             return await client.proxy.chargerPoints.update({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("get_pnc_capability (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            charger_id: "CP-AMS-001",
+            capability: "enabled",
+            iso15118_pnc_enabled: "true",
+            contract_validation_offline: "false",
+            central_contract_validation_allowed: "true",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/CP-AMS-001/pnc")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.chargerPoints.getPncCapability({
+            charge_point_id: "CP-AMS-001",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_pnc_capability (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("get_pnc_capability (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("get_pnc_capability (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.ConflictError);
+    });
+
+    test("get_pnc_capability (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("get_pnc_capability (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("get_pnc_capability (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("get_pnc_capability (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getPncCapability({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("get_secc_identity (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            workspace_id: "550e8400-e29b-41d4-a716-446655440000",
+            charge_point_id: "CP-AMS-001",
+            secc_ids: ["DE*ABC*E1"],
+            organization_name: "ABC Charging",
+            created_at: "2026-12-01T10:00:00Z",
+            updated_at: "2026-12-01T10:00:00Z",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/CP-AMS-001/pnc/secc-identity")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.chargerPoints.getSeccIdentity({
+            charge_point_id: "CP-AMS-001",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_secc_identity (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("get_secc_identity (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("get_secc_identity (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("get_secc_identity (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("get_secc_identity (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("get_secc_identity (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .get("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.getSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("put_secc_identity (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["DE*ABC*E1"], organization_name: "ABC Charging" };
+        const rawResponseBody = {
+            workspace_id: "550e8400-e29b-41d4-a716-446655440000",
+            charge_point_id: "CP-AMS-001",
+            secc_ids: ["DE*ABC*E1"],
+            organization_name: "ABC Charging",
+            created_at: "2026-12-01T10:00:00Z",
+            updated_at: "2026-12-01T10:00:00Z",
+        };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/CP-AMS-001/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.chargerPoints.putSeccIdentity({
+            charge_point_id: "CP-AMS-001",
+            secc_ids: ["DE*ABC*E1"],
+            organization_name: "ABC Charging",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("put_secc_identity (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("put_secc_identity (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("put_secc_identity (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("put_secc_identity (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("put_secc_identity (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("put_secc_identity (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("put_secc_identity (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { secc_ids: ["secc_ids", "secc_ids"], organization_name: "x" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .put("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.putSeccIdentity({
+                charge_point_id: "charge_point_id",
+                secc_ids: ["secc_ids", "secc_ids"],
+                organization_name: "x",
+            });
+        }).rejects.toThrow(Evcloud.GatewayTimeoutError);
+    });
+
+    test("delete_secc_identity (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            workspace_id: "550e8400-e29b-41d4-a716-446655440000",
+            charge_point_id: "CP-AMS-001",
+            secc_ids: ["DE*ABC*E1"],
+            organization_name: "ABC Charging",
+            created_at: "2026-12-01T10:00:00Z",
+            updated_at: "2026-12-01T10:00:00Z",
+        };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/CP-AMS-001/pnc/secc-identity")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.proxy.chargerPoints.deleteSeccIdentity({
+            charge_point_id: "CP-AMS-001",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("delete_secc_identity (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnauthorizedError);
+    });
+
+    test("delete_secc_identity (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("delete_secc_identity (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.NotFoundError);
+    });
+
+    test("delete_secc_identity (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.UnprocessableEntityError);
+    });
+
+    test("delete_secc_identity (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.TooManyRequestsError);
+    });
+
+    test("delete_secc_identity (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
+                charge_point_id: "charge_point_id",
+            });
+        }).rejects.toThrow(Evcloud.BadGatewayError);
+    });
+
+    test("delete_secc_identity (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .delete("/proxy/charger-points/charge_point_id/pnc/secc-identity")
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.proxy.chargerPoints.deleteSeccIdentity({
                 charge_point_id: "charge_point_id",
             });
         }).rejects.toThrow(Evcloud.GatewayTimeoutError);

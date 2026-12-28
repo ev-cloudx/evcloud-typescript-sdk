@@ -24,7 +24,7 @@ export class RegistrationWindowClient {
     }
 
     /**
-     * Admin only. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
+     * Needs an SDK token or an admin login. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
      *
      * @param {Evcloud.proxy.RegistrationWindowOpen} request
      * @param {RegistrationWindowClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -136,7 +136,7 @@ export class RegistrationWindowClient {
     }
 
     /**
-     * Admin only. Stops letting unknown chargers register, now. Nothing is written when no window is open.
+     * Needs an SDK token or an admin login. Stops letting unknown chargers register, now. Nothing is written when no window is open.
      *
      * @param {Evcloud.proxy.CloseRegistrationWindowRequest} request
      * @param {RegistrationWindowClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -242,7 +242,7 @@ export class RegistrationWindowClient {
     }
 
     /**
-     * Admin only. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
+     * Needs an SDK token or an admin login. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
      *
      * @param {Evcloud.proxy.RegistrationWindowGroupUpdate} request
      * @param {RegistrationWindowClient.RequestOptions} requestOptions - Request-specific configuration.

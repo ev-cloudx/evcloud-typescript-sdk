@@ -11,6 +11,8 @@
 export interface NetworkRuleCreate {
     /** The network's ``network_id``. */
     network_id: number;
+    /** Optional retry key you choose, unique per workspace: 1-36 URL-safe characters. Retrying with the same key returns the first answer instead of creating it twice. */
+    "Idempotency-Key"?: string | null;
     rule_type: NetworkRuleCreate.RuleType;
     location_ids: string[];
     priority?: number | null;

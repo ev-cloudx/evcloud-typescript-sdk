@@ -3,7 +3,6 @@
 import { BookingClient } from "./api/resources/booking/client/Client.js";
 import { CpoClient } from "./api/resources/cpo/client/Client.js";
 import { EmspClient } from "./api/resources/emsp/client/Client.js";
-import { EnergyClient } from "./api/resources/energy/client/Client.js";
 import { HealthClient } from "./api/resources/health/client/Client.js";
 import { OcpiClient } from "./api/resources/ocpi/client/Client.js";
 import { OcppClient } from "./api/resources/ocpp/client/Client.js";
@@ -24,7 +23,6 @@ export class EvcloudClient {
     protected _booking: BookingClient | undefined;
     protected _cpo: CpoClient | undefined;
     protected _emsp: EmspClient | undefined;
-    protected _energy: EnergyClient | undefined;
     protected _ocpi: OcpiClient | undefined;
     protected _ocpp: OcppClient | undefined;
     protected _proxy: ProxyClient | undefined;
@@ -47,10 +45,6 @@ export class EvcloudClient {
 
     public get emsp(): EmspClient {
         return (this._emsp ??= new EmspClient(this._options));
-    }
-
-    public get energy(): EnergyClient {
-        return (this._energy ??= new EnergyClient(this._options));
     }
 
     public get ocpi(): OcpiClient {

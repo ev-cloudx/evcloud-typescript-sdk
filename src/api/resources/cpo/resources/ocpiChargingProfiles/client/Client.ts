@@ -24,7 +24,7 @@ export class OcpiChargingProfilesClient {
     }
 
     /**
-     * Admin only. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+     * Needs an SDK token or an admin login. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
      *
      * @param {Evcloud.cpo.GetActiveOcpiChargingProfilesRequest} request
      * @param {OcpiChargingProfilesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -168,7 +168,7 @@ export class OcpiChargingProfilesClient {
     }
 
     /**
-     * Admin only. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+     * Needs an SDK token or an admin login. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
      *
      * @param {Evcloud.cpo.SetOcpiChargingProfile} request
      * @param {OcpiChargingProfilesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -315,7 +315,7 @@ export class OcpiChargingProfilesClient {
     }
 
     /**
-     * Admin only. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+     * Needs an SDK token or an admin login. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
      *
      * @param {Evcloud.cpo.ClearOcpiChargingProfilesRequest} request
      * @param {OcpiChargingProfilesClient.RequestOptions} requestOptions - Request-specific configuration.

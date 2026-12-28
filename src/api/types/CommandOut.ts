@@ -19,6 +19,7 @@ export interface CommandOut {
     token_uid?: (string | null) | undefined;
     token_type?: (string | null) | undefined;
     command_response?: (Evcloud.CommandResponseOut | null) | undefined;
+    partner_error?: (Evcloud.PartnerOcpiStatus | null) | undefined;
     result?: (string | null) | undefined;
     message?: (unknown | null) | undefined;
     session_id?: (string | null) | undefined;

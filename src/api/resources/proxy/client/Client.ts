@@ -16,6 +16,7 @@ import { RegistrationWindowClient } from "../resources/registrationWindow/client
 import { RoutingPoliciesClient } from "../resources/routingPolicies/client/Client.js";
 import { RoutingRulesClient } from "../resources/routingRules/client/Client.js";
 import { TokensClient } from "../resources/tokens/client/Client.js";
+import { TranslationSettingsClient } from "../resources/translationSettings/client/Client.js";
 
 export declare namespace ProxyClient {
     export type Options = BaseClientOptions;
@@ -35,6 +36,7 @@ export class ProxyClient {
     protected _backendSessions: BackendSessionsClient | undefined;
     protected _frameLogs: FrameLogsClient | undefined;
     protected _configuration: ConfigurationClient | undefined;
+    protected _translationSettings: TranslationSettingsClient | undefined;
     protected _tokens: TokensClient | undefined;
     protected _commands: CommandsClient | undefined;
 
@@ -88,6 +90,10 @@ export class ProxyClient {
 
     public get configuration(): ConfigurationClient {
         return (this._configuration ??= new ConfigurationClient(this._options));
+    }
+
+    public get translationSettings(): TranslationSettingsClient {
+        return (this._translationSettings ??= new TranslationSettingsClient(this._options));
     }
 
     public get tokens(): TokensClient {

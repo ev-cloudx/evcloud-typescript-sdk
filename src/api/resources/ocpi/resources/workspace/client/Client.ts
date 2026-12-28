@@ -254,4 +254,123 @@ export class WorkspaceClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/ocpi/business-details");
     }
+
+    /**
+     * Creates the OCPI side of a workspace Studio has just created, with the party (``country_code`` + ``party_id``) its owner chose; without ``party_id`` the gateway derives a free one. Idempotent: an existing workspace keeps its party and only follows the slug. 409 ``party_taken`` when another workspace holds the chosen party, ``org_slug_taken`` when another workspace holds the slug; nothing is created. Only an admin token Studio signed may call it (403 for SDK and OAuth tokens).
+     *
+     * @param {Evcloud.ocpi.WorkspaceProvisionRequest} request
+     * @param {WorkspaceClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.ConflictError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.workspace.provision({
+     *         target_workspace_id: "6a1f0c2e-3b4d-4c5e-8f9a-0b1c2d3e4f5a",
+     *         slug: "depot-2",
+     *         name: "Depot 2",
+     *         parent_id: "550e8400-e29b-41d4-a716-446655440000",
+     *         country_code: "NL",
+     *         party_id: "DP2"
+     *     })
+     */
+    public provision(
+        request: Evcloud.ocpi.WorkspaceProvisionRequest,
+        requestOptions?: WorkspaceClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.WorkspaceProvisionOut> {
+        return core.HttpResponsePromise.fromPromise(this.__provision(request, requestOptions));
+    }
+
+    private async __provision(
+        request: Evcloud.ocpi.WorkspaceProvisionRequest,
+        requestOptions?: WorkspaceClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.WorkspaceProvisionOut>> {
+        const { target_workspace_id: targetWorkspaceId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/workspaces/${core.url.encodePathParam(targetWorkspaceId, errors.EvcloudError)}/provision`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.WorkspaceProvisionOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/ocpi/workspaces/{target_workspace_id}/provision",
+        );
+    }
 }

@@ -13,6 +13,8 @@ export interface UnlockConnectorRequest {
     country_code?: string | null;
     /** Owner party's OCPI party id; send it when two parties used the id. */
     party_id?: string | null;
+    /** Optional retry key you choose, unique per workspace: 1-36 URL-safe characters. Retrying with the same key returns the first command instead of sending it twice. */
+    "Idempotency-Key"?: string | null;
     location_id: string;
     evse_uid: string;
     connector_id: string;

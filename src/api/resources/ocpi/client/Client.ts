@@ -5,6 +5,7 @@ import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } 
 import { AuthorizeClient } from "../resources/authorize/client/Client.js";
 import { BookingsClient } from "../resources/bookings/client/Client.js";
 import { BroadcastClient } from "../resources/broadcast/client/Client.js";
+import { CommandResultsClient } from "../resources/commandResults/client/Client.js";
 import { ConnectionsClient } from "../resources/connections/client/Client.js";
 import { CpoDataClient } from "../resources/cpoData/client/Client.js";
 import { CredentialsClient } from "../resources/credentials/client/Client.js";
@@ -19,6 +20,7 @@ import { PtpClient } from "../resources/ptp/client/Client.js";
 import { RoamingDataClient } from "../resources/roamingData/client/Client.js";
 import { RoamingPartnersClient } from "../resources/roamingPartners/client/Client.js";
 import { SyncClient } from "../resources/sync/client/Client.js";
+import { SyncJobsClient } from "../resources/syncJobs/client/Client.js";
 import { SyncSchedulesClient } from "../resources/syncSchedules/client/Client.js";
 import { WorkspaceClient } from "../resources/workspace/client/Client.js";
 
@@ -34,8 +36,10 @@ export class OcpiClient {
     protected _credentials: CredentialsClient | undefined;
     protected _credentialTokens: CredentialTokensClient | undefined;
     protected _connections: ConnectionsClient | undefined;
+    protected _commandResults: CommandResultsClient | undefined;
     protected _cpoData: CpoDataClient | undefined;
     protected _emsp: EmspClient | undefined;
+    protected _syncJobs: SyncJobsClient | undefined;
     protected _sync: SyncClient | undefined;
     protected _syncSchedules: SyncSchedulesClient | undefined;
     protected _payments: PaymentsClient | undefined;
@@ -76,12 +80,20 @@ export class OcpiClient {
         return (this._connections ??= new ConnectionsClient(this._options));
     }
 
+    public get commandResults(): CommandResultsClient {
+        return (this._commandResults ??= new CommandResultsClient(this._options));
+    }
+
     public get cpoData(): CpoDataClient {
         return (this._cpoData ??= new CpoDataClient(this._options));
     }
 
     public get emsp(): EmspClient {
         return (this._emsp ??= new EmspClient(this._options));
+    }
+
+    public get syncJobs(): SyncJobsClient {
+        return (this._syncJobs ??= new SyncJobsClient(this._options));
     }
 
     public get sync(): SyncClient {

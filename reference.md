@@ -1323,7 +1323,7 @@ await client.booking.health.get();
 <dl>
 <dd>
 
-Admin only. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
+Needs an SDK token or an admin login. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
 </dd>
 </dl>
 </dd>
@@ -1404,7 +1404,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
+Needs an SDK token or an admin login. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
 </dd>
 </dl>
 </dd>
@@ -1472,7 +1472,7 @@ await client.cpo.authProviders.create({
 <dl>
 <dd>
 
-Admin only. One partner by ``id``, soft-deleted included.
+Needs an SDK token or an admin login. One partner by ``id``, soft-deleted included.
 </dd>
 </dl>
 </dd>
@@ -1537,7 +1537,7 @@ await client.cpo.authProviders.get({
 <dl>
 <dd>
 
-Admin only. Enable or disable it, change its ``realtime_url``, or soft-delete it with ``deleted_at``. Tokens of a disabled or deleted partner answer Invalid.
+Needs an SDK token or an admin login. Enable or disable it, change its ``realtime_url``, ``headers`` or secret ``auth_header`` (null removes it), or soft-delete it with ``deleted_at``, which unlinks its tokens. Tokens of a disabled partner answer Invalid.
 </dd>
 </dl>
 </dd>
@@ -1572,6 +1572,89 @@ await client.cpo.authProviders.update({
 <dd>
 
 **request:** `Evcloud.cpo.AuthProviderUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cpo.authProviders.<a href="/src/api/resources/cpo/resources/authProviders/client/Client.ts">listTokens</a>({ ...params }) -> core.Page&lt;Evcloud.GatewayToken, Evcloud.GatewayTokenPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. The live tokens whose ``provider_id`` is this partner.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.cpo.authProviders.listTokens({
+    provider_id: 3,
+    offset: 0,
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.cpo.authProviders.listTokens({
+    provider_id: 3,
+    offset: 0,
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.cpo.ListTokensAuthProvidersRequest` 
     
 </dd>
 </dl>
@@ -2183,7 +2266,7 @@ await client.cpo.chargePoints.update({
 <dl>
 <dd>
 
-Admin only. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
+Needs an SDK token or an admin login. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
 </dd>
 </dl>
 </dd>
@@ -2259,7 +2342,7 @@ await client.cpo.chargePoints.save({
 <dl>
 <dd>
 
-Admin only. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
+Needs an SDK token or an admin login. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -2328,7 +2411,7 @@ await client.cpo.chargePoints.issueStationCertificate({
 <dl>
 <dd>
 
-Admin only. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
+Needs an SDK token or an admin login, except that EV Cloud Studio may send it for any workspace member, who can edit chargers there. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
 </dd>
 </dl>
 </dd>
@@ -3879,7 +3962,7 @@ await client.cpo.locations.update({
 <dl>
 <dd>
 
-Admin only. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+Needs an SDK token or an admin login. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
 </dd>
 </dl>
 </dd>
@@ -3946,7 +4029,7 @@ await client.cpo.ocpiChargingProfiles.getActive({
 <dl>
 <dd>
 
-Admin only. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+Needs an SDK token or an admin login. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
 </dd>
 </dl>
 </dd>
@@ -4020,7 +4103,7 @@ await client.cpo.ocpiChargingProfiles.set({
 <dl>
 <dd>
 
-Admin only. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+Needs an SDK token or an admin login. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
 </dd>
 </dl>
 </dd>
@@ -4087,7 +4170,7 @@ await client.cpo.ocpiChargingProfiles.clear({
 <dl>
 <dd>
 
-Admin only. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
+Needs an SDK token or an admin login. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -4152,7 +4235,7 @@ await client.cpo.pushNotes.resend({
 <dl>
 <dd>
 
-Admin only. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
+Needs an SDK token or an admin login. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
 </dd>
 </dl>
 </dd>
@@ -5083,7 +5166,7 @@ await client.cpo.tariffs.unassign({
 <dl>
 <dd>
 
-Admin only. Adds a card or idTag the chargers of this workspace accept.
+Needs an SDK token or an admin login. Adds a card or idTag the chargers of this workspace accept.
 </dd>
 </dl>
 </dd>
@@ -5150,7 +5233,7 @@ await client.cpo.tokens.create({
 <dl>
 <dd>
 
-Admin only. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
+Needs an SDK token or an admin login. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
 </dd>
 </dl>
 </dd>
@@ -5215,7 +5298,7 @@ await client.cpo.tokens.lookup({
 <dl>
 <dd>
 
-Admin only. One card or idTag of this workspace.
+Needs an SDK token or an admin login. One card or idTag of this workspace.
 </dd>
 </dl>
 </dd>
@@ -5280,7 +5363,7 @@ await client.cpo.tokens.get({
 <dl>
 <dd>
 
-Admin only. Soft-deletes the token, or removes it with ``hard=true``. Chargers that accepted the card are told to clear their cache.
+Needs an SDK token or an admin login. Soft-deletes the token, or removes it with ``hard=true``. Chargers that accepted the card are told to clear their cache.
 </dd>
 </dl>
 </dd>
@@ -5345,7 +5428,7 @@ await client.cpo.tokens.delete({
 <dl>
 <dd>
 
-Admin only. Changes only the fields sent.
+Needs an SDK token or an admin login. Changes only the fields sent.
 </dd>
 </dl>
 </dd>
@@ -5413,7 +5496,7 @@ await client.cpo.tokens.update({
 <dl>
 <dd>
 
-Admin only. Makes an unused card usable, optionally until ``valid_until``.
+Needs an SDK token or an admin login. Makes an unused card usable, optionally until ``valid_until``.
 </dd>
 </dl>
 </dd>
@@ -5479,7 +5562,7 @@ await client.cpo.tokens.activate({
 <dl>
 <dd>
 
-Admin only. Chargers refuse the card from now on; ``reason`` is recorded.
+Needs an SDK token or an admin login. Chargers refuse the card from now on; ``reason`` is recorded.
 </dd>
 </dl>
 </dd>
@@ -5547,7 +5630,7 @@ await client.cpo.tokens.block({
 <dl>
 <dd>
 
-Admin only. Chargers accept the card again.
+Needs an SDK token or an admin login. Chargers accept the card again.
 </dd>
 </dl>
 </dd>
@@ -5613,7 +5696,7 @@ await client.cpo.tokens.unblock({
 <dl>
 <dd>
 
-Admin only. Puts a new ``id_token`` on the same token, for a lost or reissued card.
+Needs an SDK token or an admin login. Puts a new ``id_token`` on the same token, for a lost or reissued card.
 </dd>
 </dl>
 </dd>
@@ -8409,8 +8492,8 @@ await client.emsp.cdrs.get({
 </dl>
 </details>
 
-## Energy ControlRequests
-<details><summary><code>client.energy.controlRequests.<a href="/src/api/resources/energy/resources/controlRequests/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.ControlRequestResponse, Evcloud.ControlRequestPage&gt;</code></summary>
+## Emsp Tokens
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.TokenOut, Evcloud.TokenPage&gt;</code></summary>
 <dl>
 <dd>
 
@@ -8422,7 +8505,7 @@ await client.emsp.cdrs.get({
 <dl>
 <dd>
 
-Your workspace's limit requests, newest first. PENDING requests are resolved within seconds of the charger answering.
+Admin or SDK token. The tokens you issued; send ``source=ocpi`` for the ones roaming partners shared, or both sources for all. ``token_id`` is the id the write routes take (null for a partner's token).
 </dd>
 </dl>
 </dd>
@@ -8437,10 +8520,8 @@ Your workspace's limit requests, newest first. PENDING requests are resolved wit
 <dd>
 
 ```typescript
-const pageableResponse = await client.energy.controlRequests.list({
-    charge_point_id: "CP-AMS-001",
-    result: "ACCEPTED",
-    offset: 0,
+const pageableResponse = await client.emsp.tokens.list({
+    status: "ACTIVE",
     limit: 50
 });
 for await (const item of pageableResponse) {
@@ -8448,10 +8529,8 @@ for await (const item of pageableResponse) {
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.energy.controlRequests.list({
-    charge_point_id: "CP-AMS-001",
-    result: "ACCEPTED",
-    offset: 0,
+let page = await client.emsp.tokens.list({
+    status: "ACTIVE",
     limit: 50
 });
 while (page.hasNextPage()) {
@@ -8475,7 +8554,7 @@ const response = page.response;
 <dl>
 <dd>
 
-**request:** `Evcloud.energy.ListControlRequestsRequest` 
+**request:** `Evcloud.emsp.ListTokensRequest` 
     
 </dd>
 </dl>
@@ -8483,7 +8562,7 @@ const response = page.response;
 <dl>
 <dd>
 
-**requestOptions:** `ControlRequestsClient.RequestOptions` 
+**requestOptions:** `TokensClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8495,7 +8574,7 @@ const response = page.response;
 </dl>
 </details>
 
-<details><summary><code>client.energy.controlRequests.<a href="/src/api/resources/energy/resources/controlRequests/client/Client.ts">create</a>({ ...params }) -> Evcloud.ControlRequestResponse</code></summary>
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">provision</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
 <dl>
 <dd>
 
@@ -8507,7 +8586,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Sends an OCPP charging profile to the charger. The result is PENDING until the charger answers: read it back with ``GET /energy-management/control-requests/{request_id}``, or subscribe a webhook to ``energy.control_response``.
+Admin or SDK token. Creates the token as PROVISIONED (not usable); with ``auto_activate`` it is ACTIVE at once. Roaming partners get the change after the response; ``last_push_error`` on the token says when that failed.
 </dd>
 </dl>
 </dd>
@@ -8522,14 +8601,14 @@ Sends an OCPP charging profile to the charger. The result is PENDING until the c
 <dd>
 
 ```typescript
-await client.energy.controlRequests.create({
-    "Idempotency-Key": "limit-cp-ams-001-2026-10-03T10:00",
-    charge_point_id: "CP-AMS-001",
-    action: "SET_EVSE_INPUT_LIMIT",
-    connector_id: 0,
-    limit: 11000,
-    unit: "W",
-    valid_to: "2026-10-03T18:00:00Z"
+await client.emsp.tokens.provision({
+    uid: "ABC123",
+    type: "RFID",
+    contract_id: "NLSPIC00000001",
+    issuer: "Spirii",
+    country_code: "NL",
+    party_id: "SPI",
+    visual_number: "NL-SPI-000123"
 });
 
 ```
@@ -8546,7 +8625,7 @@ await client.energy.controlRequests.create({
 <dl>
 <dd>
 
-**request:** `Evcloud.energy.ControlRequestCreate` 
+**request:** `Evcloud.EmspTokenCreate` 
     
 </dd>
 </dl>
@@ -8554,7 +8633,7 @@ await client.energy.controlRequests.create({
 <dl>
 <dd>
 
-**requestOptions:** `ControlRequestsClient.RequestOptions` 
+**requestOptions:** `TokensClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8566,7 +8645,7 @@ await client.energy.controlRequests.create({
 </dl>
 </details>
 
-<details><summary><code>client.energy.controlRequests.<a href="/src/api/resources/energy/resources/controlRequests/client/Client.ts">get</a>({ ...params }) -> Evcloud.ControlRequestResponse</code></summary>
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">resync</a>({ ...params }) -> Evcloud.EmspTokenResyncOut</code></summary>
 <dl>
 <dd>
 
@@ -8578,7 +8657,7 @@ await client.energy.controlRequests.create({
 <dl>
 <dd>
 
-While the request is PENDING, the charger's answer is checked on read.
+Admin or SDK token. Pushes again, with its current state, every token roaming partners are owed: each one in roaming, and each that left roaming without the partners being told. Use it to recover a push lost while the OCPI gateway was down. A repeat is harmless: a partner is only sent what it lacks. Answers 202; the pushes run after the response.
 </dd>
 </dl>
 </dd>
@@ -8593,8 +8672,8 @@ While the request is PENDING, the charger's answer is checked on read.
 <dd>
 
 ```typescript
-await client.energy.controlRequests.get({
-    request_id: "6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+await client.emsp.tokens.resync({
+    objects: ["tokens"]
 });
 
 ```
@@ -8611,7 +8690,7 @@ await client.energy.controlRequests.get({
 <dl>
 <dd>
 
-**request:** `Evcloud.energy.GetControlRequestsRequest` 
+**request:** `Evcloud.EmspTokenResync | null` 
     
 </dd>
 </dl>
@@ -8619,7 +8698,7 @@ await client.energy.controlRequests.get({
 <dl>
 <dd>
 
-**requestOptions:** `ControlRequestsClient.RequestOptions` 
+**requestOptions:** `TokensClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8631,7 +8710,7 @@ await client.energy.controlRequests.get({
 </dl>
 </details>
 
-<details><summary><code>client.energy.controlRequests.<a href="/src/api/resources/energy/resources/controlRequests/client/Client.ts">cancel</a>({ ...params }) -> Evcloud.ControlRequestResponse</code></summary>
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">bulkProvision</a>({ ...params }) -> Evcloud.EmspTokenBulkOut</code></summary>
 <dl>
 <dd>
 
@@ -8643,7 +8722,7 @@ await client.energy.controlRequests.get({
 <dl>
 <dd>
 
-Stops tracking a PENDING request: its result becomes CANCELLED. A request that already finished keeps its outcome and the call returns 409; cancelling a CANCELLED request again returns it. A command already sent is not recalled: to remove a limit the charger accepted, send CLEAR_EVSE_INPUT_LIMIT.
+Admin or SDK token. The batch is validated and created as a whole. With ``auto_activate`` each token is then activated in turn; one that cannot be is listed in ``failures`` and stays PROVISIONED.
 </dd>
 </dl>
 </dd>
@@ -8658,8 +8737,15 @@ Stops tracking a PENDING request: its result becomes CANCELLED. A request that a
 <dd>
 
 ```typescript
-await client.energy.controlRequests.cancel({
-    request_id: "6b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+await client.emsp.tokens.bulkProvision({
+    tokens: [{
+            uid: "ABC123",
+            type: "RFID",
+            contract_id: "NLSPIC00000001",
+            issuer: "Spirii",
+            country_code: "NL",
+            party_id: "SPI"
+        }]
 });
 
 ```
@@ -8676,7 +8762,7 @@ await client.energy.controlRequests.cancel({
 <dl>
 <dd>
 
-**request:** `Evcloud.energy.CancelControlRequestsRequest` 
+**request:** `Evcloud.emsp.EmspTokenBulkCreate` 
     
 </dd>
 </dl>
@@ -8684,7 +8770,7 @@ await client.energy.controlRequests.cancel({
 <dl>
 <dd>
 
-**requestOptions:** `ControlRequestsClient.RequestOptions` 
+**requestOptions:** `TokensClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8696,8 +8782,7 @@ await client.energy.controlRequests.cancel({
 </dl>
 </details>
 
-## Energy Health
-<details><summary><code>client.energy.health.<a href="/src/api/resources/energy/resources/health/client/Client.ts">get</a>() -> Evcloud.HealthOk</code></summary>
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">getByUid</a>({ ...params }) -> Evcloud.TokenOut</code></summary>
 <dl>
 <dd>
 
@@ -8709,7 +8794,7 @@ await client.energy.controlRequests.cancel({
 <dl>
 <dd>
 
-Answers ``ok`` when the energy management service is up.
+Admin or SDK token. One token, yours or a partner's. When several tokens use the uid the call answers 409: send ``type``, ``country_code`` or ``party_id`` too.
 </dd>
 </dl>
 </dd>
@@ -8724,7 +8809,9 @@ Answers ``ok`` when the energy management service is up.
 <dd>
 
 ```typescript
-await client.energy.health.get();
+await client.emsp.tokens.getByUid({
+    uid: "ABC123"
+});
 
 ```
 </dd>
@@ -8740,7 +8827,15 @@ await client.energy.health.get();
 <dl>
 <dd>
 
-**requestOptions:** `HealthClient.RequestOptions` 
+**request:** `Evcloud.emsp.GetByUidTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8752,8 +8847,7 @@ await client.energy.health.get();
 </dl>
 </details>
 
-## Energy PowerMeasurements
-<details><summary><code>client.energy.powerMeasurements.<a href="/src/api/resources/energy/resources/powerMeasurements/client/Client.ts">list</a>({ ...params }) -> Evcloud.PowerMeasurementList</code></summary>
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">update</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
 <dl>
 <dd>
 
@@ -8765,7 +8859,7 @@ await client.energy.health.get();
 <dl>
 <dd>
 
-Active import power the charger reported, in kW, newest first. ``date_from`` is inclusive and ``date_to`` exclusive. Returns at most ``limit`` readings with no next page: move the date window to read older ones.
+Admin or SDK token. Only the fields sent change. A revoked or expired token cannot change (409). Roaming partners get the change after the response; ``last_push_error`` on the token says when that failed.
 </dd>
 </dl>
 </dd>
@@ -8780,10 +8874,786 @@ Active import power the charger reported, in kW, newest first. ``date_from`` is 
 <dd>
 
 ```typescript
-await client.energy.powerMeasurements.list({
-    charge_point_id: "CP-AMS-001",
-    connector_id: 1,
-    date_from: "2026-10-03T00:00:00Z",
+await client.emsp.tokens.update({
+    token_id: 1,
+    visual_number: "NL-SPI-000124"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.EmspTokenUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">activate</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. PROVISIONED → ACTIVE. Roaming partners get the change after the response; ``last_push_error`` on the token says when that failed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.activate({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ActivateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">history</a>({ ...params }) -> core.Page&lt;Evcloud.EmspTokenEventOut, Evcloud.EmspTokenEventPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. Lifecycle changes of the token, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.emsp.tokens.history({
+    token_id: 1,
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.emsp.tokens.history({
+    token_id: 1,
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.HistoryTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">reactivate</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. SUSPENDED → ACTIVE. Roaming partners get the change after the response; ``last_push_error`` on the token says when that failed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.reactivate({
+    token_id: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ReactivateTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">revoke</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. Final: any status except REVOKED. Roaming partners get the change after the response; ``last_push_error`` on the token says when that failed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.revoke({
+    token_id: 1,
+    body: {
+        reason: "Card lost"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.RevokeTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.tokens.<a href="/src/api/resources/emsp/resources/tokens/client/Client.ts">suspend</a>({ ...params }) -> Evcloud.EmspTokenOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. ACTIVE → SUSPENDED; chargers then refuse it. Roaming partners get the change after the response; ``last_push_error`` on the token says when that failed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.tokens.suspend({
+    token_id: 1,
+    body: {
+        reason: "Unpaid invoice"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.SuspendTokensRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TokensClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Emsp AuthProviders
+<details><summary><code>client.emsp.authProviders.<a href="/src/api/resources/emsp/resources/authProviders/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.EmspAuthProviderOut, Evcloud.EmspAuthProviderPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. Endpoints asked for a live verdict on the eMSP tokens linked to them. ``linking_enabled`` says whether tokens may be linked to one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.emsp.authProviders.list({
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.emsp.authProviders.list({
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListAuthProvidersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.authProviders.<a href="/src/api/resources/emsp/resources/authProviders/client/Client.ts">create</a>({ ...params }) -> Evcloud.EmspAuthProviderOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. ``provider_slug`` is unique in the workspace, CPO providers included. ``auth_header`` is stored encrypted and never returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.authProviders.create({
+    provider_slug: "emsp-app",
+    name: "Driver app",
+    kind: "app",
+    realtime_url: "https://app.example/authorize",
+    auth_header: {
+        name: "Authorization",
+        value: "Bearer SECRET"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.EmspAuthProviderCreate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.authProviders.<a href="/src/api/resources/emsp/resources/authProviders/client/Client.ts">get</a>({ ...params }) -> Evcloud.EmspAuthProviderOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. One provider by ``id``, soft-deleted included.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.authProviders.get({
+    provider_id: 7
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetAuthProvidersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.authProviders.<a href="/src/api/resources/emsp/resources/authProviders/client/Client.ts">update</a>({ ...params }) -> Evcloud.EmspAuthProviderOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. Only the fields sent change; ``auth_header: null`` removes the secret header. ``deleted_at`` soft-deletes the provider: its tokens are unlinked and refused until linked to another one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.authProviders.update({
+    provider_id: 7,
+    enabled: false
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.EmspAuthProviderUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.authProviders.<a href="/src/api/resources/emsp/resources/authProviders/client/Client.ts">listTokens</a>({ ...params }) -> core.Page&lt;Evcloud.EmspTokenOut, Evcloud.EmspAuthProviderTokenPage&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. The live tokens linked to the provider, lowest id first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.emsp.authProviders.listTokens({
+    provider_id: 7,
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.emsp.authProviders.listTokens({
+    provider_id: 7,
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListTokensAuthProvidersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthProvidersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Emsp Ocpi230
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">listLocations</a>({ ...params }) -> Evcloud.OcpiEnvelopeListOcpiLocation230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every location of your workspace in OCPI 2.3.0 shape, whatever version it came in. EVSE statuses are live.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.listLocations({
+    offset: 0,
     limit: 50
 });
 
@@ -8801,7 +9671,7 @@ await client.energy.powerMeasurements.list({
 <dl>
 <dd>
 
-**request:** `Evcloud.energy.ListPowerMeasurementsRequest` 
+**request:** `Evcloud.emsp.ListLocationsOcpi230Request` 
     
 </dd>
 </dl>
@@ -8809,7 +9679,7 @@ await client.energy.powerMeasurements.list({
 <dl>
 <dd>
 
-**requestOptions:** `PowerMeasurementsClient.RequestOptions` 
+**requestOptions:** `Ocpi230Client.RequestOptions` 
     
 </dd>
 </dl>
@@ -8821,7 +9691,7 @@ await client.energy.powerMeasurements.list({
 </dl>
 </details>
 
-<details><summary><code>client.energy.powerMeasurements.<a href="/src/api/resources/energy/resources/powerMeasurements/client/Client.ts">latest</a>({ ...params }) -> Evcloud.PowerMeasurementList</code></summary>
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getLocation</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiLocation230</code></summary>
 <dl>
 <dd>
 
@@ -8833,7 +9703,7 @@ await client.energy.powerMeasurements.list({
 <dl>
 <dd>
 
-The newest active power reading of each connector on the charger, in kW.
+One location in OCPI 2.3.0 shape, by its owner party and id.
 </dd>
 </dl>
 </dd>
@@ -8848,8 +9718,10 @@ The newest active power reading of each connector on the charger, in kW.
 <dd>
 
 ```typescript
-await client.energy.powerMeasurements.latest({
-    charge_point_id: "CP-AMS-001"
+await client.emsp.ocpi230.getLocation({
+    country_code: "NL",
+    party_id: "CPO",
+    location_id: "LOC-1"
 });
 
 ```
@@ -8866,7 +9738,7 @@ await client.energy.powerMeasurements.latest({
 <dl>
 <dd>
 
-**request:** `Evcloud.energy.LatestPowerMeasurementsRequest` 
+**request:** `Evcloud.emsp.GetLocationOcpi230Request` 
     
 </dd>
 </dl>
@@ -8874,7 +9746,677 @@ await client.energy.powerMeasurements.latest({
 <dl>
 <dd>
 
-**requestOptions:** `PowerMeasurementsClient.RequestOptions` 
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getEvse</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiEvse230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One EVSE of a location, with its live status.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.getEvse({
+    country_code: "NL",
+    party_id: "CPO",
+    location_id: "LOC-1",
+    evse_uid: "LOC-1-E1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetEvseOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getConnector</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiConnector230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One connector of an EVSE.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.getConnector({
+    country_code: "NL",
+    party_id: "CPO",
+    location_id: "LOC-1",
+    evse_uid: "LOC-1-E1",
+    connector_id: "1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetConnectorOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">listSessions</a>({ ...params }) -> Evcloud.OcpiEnvelopeListOcpiSession230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every session of your workspace in OCPI 2.3.0 shape, whatever version it came in. ``date_from`` is required.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.listSessions({
+    date_from: "2026-12-01T00:00:00Z",
+    offset: 0,
+    limit: 50
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListSessionsOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getSession</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiSession230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One session in OCPI 2.3.0 shape, by its owner party and id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.getSession({
+    country_code: "NL",
+    party_id: "CPO",
+    session_id: "SESS-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetSessionOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">listCdrs</a>({ ...params }) -> Evcloud.OcpiEnvelopeListOcpiCdr230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every CDR of your workspace in OCPI 2.3.0 shape, whatever version it came in.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.listCdrs({
+    offset: 0,
+    limit: 50
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListCdrsOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getCdr</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiCdr230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One CDR in OCPI 2.3.0 shape, by its owner party and id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.getCdr({
+    country_code: "NL",
+    party_id: "CPO",
+    cdr_id: "CDR-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetCdrOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">listTokens</a>({ ...params }) -> Evcloud.OcpiEnvelopeListOcpiToken230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. Every token of your workspace in OCPI 2.3.0 shape, whatever version it came in.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.listTokens({
+    offset: 0,
+    limit: 50
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListTokensOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getToken</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiToken230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Admin or SDK token. One token in OCPI 2.3.0 shape, by its owner party and id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.getToken({
+    country_code: "NL",
+    party_id: "MSP",
+    token_uid: "012345678"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetTokenOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">listTariffs</a>({ ...params }) -> Evcloud.OcpiEnvelopeListOcpiTariff230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every tariff of your workspace in OCPI 2.3.0 shape, whatever version it came in.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.listTariffs({
+    offset: 0,
+    limit: 50
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.ListTariffsOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.emsp.ocpi230.<a href="/src/api/resources/emsp/resources/ocpi230/client/Client.ts">getTariff</a>({ ...params }) -> Evcloud.OcpiEnvelopeOcpiTariff230</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One tariff in OCPI 2.3.0 shape, by its owner party and id.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.emsp.ocpi230.getTariff({
+    country_code: "NL",
+    party_id: "CPO",
+    tariff_id: "TARIFF-1"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.emsp.GetTariffOcpi230Request` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `Ocpi230Client.RequestOptions` 
     
 </dd>
 </dl>
@@ -8968,7 +10510,7 @@ await client.ocpi.invites.create({
 <dl>
 <dd>
 
-Admin only. Issues a new Token A for a pending invite and invalidates the old one; send the new token to the partner.
+Needs an SDK token or an admin login. Issues a new Token A for a pending invite and invalidates the old one; send the new token to the partner.
 </dd>
 </dl>
 </dd>
@@ -9034,7 +10576,7 @@ await client.ocpi.invites.rotate({
 <dl>
 <dd>
 
-Admin only. Revokes a pending invite so its Token A can no longer start a credentials handshake.
+Needs an SDK token or an admin login. Revokes a pending invite so its Token A can no longer start a credentials handshake.
 </dd>
 </dl>
 </dd>
@@ -9299,7 +10841,7 @@ await client.ocpi.partners.get({
 <dl>
 <dd>
 
-Soft-deletes the partner; its OCPI traffic stops. Admin role required.
+Soft-deletes the partner; its OCPI traffic stops. Needs an SDK token or an admin login.
 </dd>
 </dl>
 </dd>
@@ -9566,7 +11108,7 @@ await client.ocpi.roamingPartners.get({
 <dl>
 <dd>
 
-Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Admin role required.
+Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Needs an SDK token or an admin login.
 </dd>
 </dl>
 </dd>
@@ -9666,6 +11208,72 @@ await client.ocpi.roamingPartners.update({
 <dd>
 
 **request:** `Evcloud.ocpi.RoamingPartnerUpdateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RoamingPartnersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.roamingPartners.<a href="/src/api/resources/ocpi/resources/roamingPartners/client/Client.ts">purge</a>({ ...params }) -> Evcloud.RoamingPurgeOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the target of your workspace with every row keyed to it, in one transaction; this cannot be undone. A ``partner`` (or a ``credentials`` row filed under one of its operations) takes all its operations; the last live ``operation`` of a partner takes the partner. 404 when the target is not in your workspace. 409 ``roaming_purge_connected`` while a target holds a live handshake (its operation ids follow the code): disconnect first, or send ``force`` for an ``operation`` after the partner was told. 409 ``roaming_purge_referenced`` while a row still references it; nothing is deleted. Needs an SDK token or an admin login.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.roamingPartners.purge({
+    kind: "partner",
+    id: 3
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.RoamingPurgeRequest` 
     
 </dd>
 </dl>
@@ -10104,6 +11712,78 @@ await client.ocpi.credentials.storeDirect({
 </dl>
 </details>
 
+<details><summary><code>client.ocpi.credentials.<a href="/src/api/resources/ocpi/resources/credentials/client/Client.ts">editStored</a>({ ...params }) -> Evcloud.StoredCredentialsOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Edits a partner's stored credentials row of your workspace in place: the token (left out keeps it), the versions URL, the partner name, the active flag and the partner's party (``country_code`` + ``party_id``). No partner is called. 404 when the row is unknown or another workspace's. The answer never carries the token, and a new token is removed from any error the gateway answers.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.credentials.editStored({
+    version: "221",
+    credentials_id: 41,
+    token: "c_REPLACE_WITH_NEW_TOKEN",
+    url: "https://partner.example.com/ocpi/versions",
+    partner_name: "Example eMSP GmbH",
+    country_code: "DE",
+    party_id: "EMS",
+    is_active: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.StoredCredentialsEditRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Ocpi CredentialTokens
 <details><summary><code>client.ocpi.credentialTokens.<a href="/src/api/resources/ocpi/resources/credentialTokens/client/Client.ts">issue</a>({ ...params }) -> Evcloud.CredentialTokenIssueResponse</code></summary>
 <dl>
@@ -10362,6 +12042,73 @@ await client.ocpi.connections.check({
 <dd>
 
 **requestOptions:** `ConnectionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi CommandResults
+<details><summary><code>client.ocpi.commandResults.<a href="/src/api/resources/ocpi/resources/commandResults/client/Client.ts">deliver</a>({ ...params }) -> Evcloud.CommandResultDeliveryResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For a command a partner eMSP sent to you: POSTs the CommandResult to the eMSP's ``response_url`` (re-delivery, or a result the charger never sent). Read ``outcome``: ``sent`` (acknowledged), ``queued`` (not yet; the gateway keeps re-sending), ``failed`` / ``skipped`` (deadline or attempts spent). First result wins: a delivered command is never re-sent, and a queued one re-sends its first result. 404 when the command is not in your workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.commandResults.deliver({
+    tracking_id: 42,
+    result: "ACCEPTED"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.CommandResultDeliverRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CommandResultsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -11333,6 +13080,73 @@ await client.ocpi.emsp.upsertToken({
 </dl>
 </details>
 
+<details><summary><code>client.ocpi.emsp.<a href="/src/api/resources/ocpi/resources/emsp/client/Client.ts">deleteToken</a>({ ...params }) -> Evcloud.CpmsEmspTokenDeleteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+OCPI has no token delete, so this withdraws the token: every OCPI version the gateway holds it in is stored with ``valid=false`` and removed from lists. Nothing is sent to partners; to tell a CPO first, update the token with ``valid=false`` and ``push_to_partner_id``. Creating the token again brings it back. Pass ``type`` when several tokens share the uid.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.emsp.deleteToken({
+    version: "221",
+    token_uid: "04A2B3C4D5E6F7",
+    type: "RFID"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeleteTokenEmspRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EmspClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.ocpi.emsp.<a href="/src/api/resources/ocpi/resources/emsp/client/Client.ts">updateToken</a>({ ...params }) -> Evcloud.TokenWriteResponse</code></summary>
 <dl>
 <dd>
@@ -11822,6 +13636,472 @@ await client.ocpi.emsp.getChargingProfileResult({
 <dd>
 
 **requestOptions:** `EmspClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Ocpi SyncJobs
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">create</a>({ ...params }) -> Evcloud.SyncJobOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Names, and optionally schedules, the sync of one partner, module, direction and OCPI version. Creating the scope of a deleted job brings it back as a new job: its last outcome and cursor are reset, so its next pull starts over. Pulls and pushes record the job's outcome themselves.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.create({
+    partner_operation_id: 7,
+    module: "locations",
+    direction: "PULL",
+    name: "Nightly locations",
+    schedule_cron: "0 3 * * *",
+    schedule_enabled: true,
+    next_scheduled_at: "2026-10-01T03:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncJobCreateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">delete</a>({ ...params }) -> Evcloud.SyncJobOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 200 with the deleted job. Its run history stays.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.delete({
+    job_id: 42
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.DeleteSyncJobsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">update</a>({ ...params }) -> Evcloud.SyncJobOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields sent; null clears a field. Turning the schedule off clears ``next_scheduled_at``.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.update({
+    job_id: 42,
+    schedule_enabled: false
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncJobUpdateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">pushLocations</a>({ ...params }) -> Evcloud.SyncJobResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts one recorded push of all your locations to the partner of a locations PUSH job; one it already holds is not sent. Answers 202 with the run: poll GET /ocpi/sync/pull-jobs/{job_id} for its status and counts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.pushLocations({
+    job_id: 42
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.PushLocationsSyncJobsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">startRun</a>({ ...params }) -> Evcloud.SyncRunOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Records a QUEUED run you walk yourself, page by page: pass its ``job_id`` to the pull, then report with PATCH /ocpi/sync/runs/{run_id}. 409 while another run of the same partner, module and version is going: ``run_id`` names it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.startRun({
+    job_id: 42,
+    triggered_by: "API"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncJobRunRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">park</a>({ ...params }) -> Evcloud.SyncJobOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For your own scheduler, before it runs a due job: moves ``next_scheduled_at`` to the cron's next time (UTC). 409 when the schedule is off or the job is not due, because another tick claimed it: do not run it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.park({
+    job_id: 42
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.ParkSyncJobsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ocpi.syncJobs.<a href="/src/api/resources/ocpi/resources/syncJobs/client/Client.ts">reportRun</a>({ ...params }) -> Evcloud.SyncRunOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+``paused`` keeps the run RUNNING; any other outcome ends it and is recorded on its job. Sending the same final outcome again changes nothing. 409 when the run ended otherwise or was not started with the runs route.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.syncJobs.reportRun({
+    run_id: 812,
+    outcome: "ok",
+    record_count: 1200
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.SyncRunReportRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SyncJobsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15294,6 +17574,76 @@ await client.ocpi.workspace.patchBusinessDetails({
 </dl>
 </details>
 
+<details><summary><code>client.ocpi.workspace.<a href="/src/api/resources/ocpi/resources/workspace/client/Client.ts">provision</a>({ ...params }) -> Evcloud.WorkspaceProvisionOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the OCPI side of a workspace Studio has just created, with the party (``country_code`` + ``party_id``) its owner chose; without ``party_id`` the gateway derives a free one. Idempotent: an existing workspace keeps its party and only follows the slug. 409 ``party_taken`` when another workspace holds the chosen party, ``org_slug_taken`` when another workspace holds the slug; nothing is created. Only an admin token Studio signed may call it (403 for SDK and OAuth tokens).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.ocpi.workspace.provision({
+    target_workspace_id: "6a1f0c2e-3b4d-4c5e-8f9a-0b1c2d3e4f5a",
+    slug: "depot-2",
+    name: "Depot 2",
+    parent_id: "550e8400-e29b-41d4-a716-446655440000",
+    country_code: "NL",
+    party_id: "DP2"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.ocpi.WorkspaceProvisionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WorkspaceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Ocpi Privacy
 <details><summary><code>client.ocpi.privacy.<a href="/src/api/resources/ocpi/resources/privacy/client/Client.ts">eraseToken</a>({ ...params }) -> Evcloud.TokenErasureResponse</code></summary>
 <dl>
@@ -16777,7 +19127,7 @@ await client.ocpi.broadcast.removeTariffBroadcast({
 <dl>
 <dd>
 
-Stores a Session (2.3.0 shape) and delivers it to the eMSP that owns its token. This is the gateway's pre-versioning delivery path, kept for callers that still use it: new code should use ``POST /ocpi/cpo/{version}/sessions``. Answers 503 while the gateway has the path switched off.
+Stores a Session (2.3.0 shape) and delivers it to the eMSP that owns its token, at that partner's newest version. Kept for callers that still use this path: new code should use ``POST /ocpi/cpo/{version}/sessions``.
 </dd>
 </dl>
 </dd>
@@ -16860,7 +19210,7 @@ await client.ocpi.broadcast.deliverSession({
 <dl>
 <dd>
 
-Stores a CDR (2.3.0 shape) and delivers it to the eMSP that owns its token. This is the gateway's pre-versioning delivery path, kept for callers that still use it: new code should use ``POST /ocpi/cpo/{version}/cdrs``. Answers 503 while the gateway has the path switched off.
+Stores a CDR (2.3.0 shape) and delivers it to the eMSP that owns its token, at that partner's newest version. Kept for callers that still use this path: new code should use ``POST /ocpi/cpo/{version}/cdrs``.
 </dd>
 </dl>
 </dd>
@@ -17193,7 +19543,7 @@ await client.ocpi.authorize.authorizeTokenForVersion({
 <dl>
 <dd>
 
-Admin only. Sends one OCPP CALL (``command`` with payload ``msg``) to ``charger_id``. The payload is validated against the OCPP schema of ``ocpp_version``; the charger must be registered, enabled and connected (409 otherwise). ``results[0].status`` is ``sent``, or ``failed`` when it could not be queued. Follow the outcome with ``ocpp.commands.get`` using ``results[0].ocpp_message_id``. Reuse ``idempotency_key`` to retry safely.
+Needs an SDK token or an admin login. Sends one OCPP CALL (``command`` with payload ``msg``) to ``charger_id``. The payload is validated against the OCPP schema of ``ocpp_version``; the charger must be registered, enabled and connected (409 otherwise). ``results[0].status`` is ``sent``, or ``failed`` when it could not be queued. Follow the outcome with ``ocpp.commands.get`` using ``results[0].ocpp_message_id``. Reuse ``idempotency_key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -17406,7 +19756,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
+Needs an SDK token or an admin login. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
 </dd>
 </dl>
 </dd>
@@ -17608,7 +19958,7 @@ await client.proxy.backends.get({
 <dl>
 <dd>
 
-Admin only.
+Needs an SDK token or an admin login.
 </dd>
 </dl>
 </dd>
@@ -17661,7 +20011,7 @@ await client.proxy.backends.delete({
 </dl>
 </details>
 
-<details><summary><code>client.proxy.backends.<a href="/src/api/resources/proxy/resources/backends/client/Client.ts">update</a>({ ...params }) -> Evcloud.BackendOut</code></summary>
+<details><summary><code>client.proxy.backends.<a href="/src/api/resources/proxy/resources/backends/client/Client.ts">update</a>({ ...params }) -> Evcloud.BackendUpdated</code></summary>
 <dl>
 <dd>
 
@@ -17673,7 +20023,7 @@ await client.proxy.backends.delete({
 <dl>
 <dd>
 
-Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it. ``command_permissions`` and ``ocpp_versions`` set the CSMS's command categories and OCPP versions; the answer's ``owned_chargers`` counts the chargers this CSMS owns, which a wrong ``ocpp_versions`` disconnects.
 </dd>
 </dl>
 </dd>
@@ -17816,7 +20166,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Uplink policies set ``role`` (``owner`` answers the charger, ``mirror`` only receives); downlink policies set ``allowed``. The backend needs a routing rule for the charger.
+Needs an SDK token or an admin login. Uplink policies set ``role`` (``owner`` answers the charger, ``mirror`` only receives); downlink policies set ``allowed``. The backend needs a routing rule for the charger.
 </dd>
 </dl>
 </dd>
@@ -17949,7 +20299,7 @@ await client.proxy.routingPolicies.get({
 <dl>
 <dd>
 
-Admin only.
+Needs an SDK token or an admin login.
 </dd>
 </dl>
 </dd>
@@ -18014,7 +20364,7 @@ await client.proxy.routingPolicies.delete({
 <dl>
 <dd>
 
-Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -18156,7 +20506,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Routes a charger to a backend; ``downlink_actions`` limits the CALLs that backend may send.
+Needs an SDK token or an admin login. Routes a charger to a backend; ``downlink_actions`` limits the CALLs that backend may send.
 </dd>
 </dl>
 </dd>
@@ -18287,7 +20637,7 @@ await client.proxy.routingRules.get({
 <dl>
 <dd>
 
-Admin only.
+Needs an SDK token or an admin login.
 </dd>
 </dl>
 </dd>
@@ -18352,7 +20702,7 @@ await client.proxy.routingRules.delete({
 <dl>
 <dd>
 
-Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -18494,7 +20844,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
+Needs an SDK token or an admin login. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
 </dd>
 </dl>
 </dd>
@@ -18613,6 +20963,71 @@ await client.proxy.chargerPoints.get({
 </dl>
 </details>
 
+<details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">delete</a>({ ...params }) -> Evcloud.ChargerDeleteOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login (Studio lets any workspace member delete a charger). Deletes the charger, its configuration keys, its routing rules and its id routes in one transaction; the proxy refuses its connection from now on. Session and log history is kept. Send ``Idempotency-Key`` to retry safely.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerPoints.delete({
+    charge_point_id: "CP-AMS-001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.DeleteChargerPointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">update</a>({ ...params }) -> Evcloud.ChargerPointOut</code></summary>
 <dl>
 <dd>
@@ -18625,7 +21040,7 @@ await client.proxy.chargerPoints.get({
 <dl>
 <dd>
 
-Admin only. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
+Needs an SDK token or an admin login. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -18660,6 +21075,268 @@ await client.proxy.chargerPoints.update({
 <dd>
 
 **request:** `Evcloud.proxy.ChargerPointUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">getPncCapability</a>({ ...params }) -> Evcloud.ChargerPncOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Whether an OCPP 1.6 charger supports Plug & Charge, from the configuration keys it last reported; the charger is not asked. An OCPP 2.x charger answers 409.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerPoints.getPncCapability({
+    charge_point_id: "CP-AMS-001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetPncCapabilityChargerPointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">getSeccIdentity</a>({ ...params }) -> Evcloud.SeccIdentityOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The SECC ids and organization the charger may put in its V2G certificate requests. 404 when none is stored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerPoints.getSeccIdentity({
+    charge_point_id: "CP-AMS-001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.GetSeccIdentityChargerPointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">putSeccIdentity</a>({ ...params }) -> Evcloud.SeccIdentityOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. Replaces any earlier identity. The charger must be registered in the workspace; it need not have connected yet.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerPoints.putSeccIdentity({
+    charge_point_id: "CP-AMS-001",
+    secc_ids: ["DE*ABC*E1"],
+    organization_name: "ABC Charging"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.SeccIdentityUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChargerPointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.chargerPoints.<a href="/src/api/resources/proxy/resources/chargerPoints/client/Client.ts">deleteSeccIdentity</a>({ ...params }) -> Evcloud.SeccIdentityOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. Answers the removed identity. The charger's V2G certificate requests are rejected from now on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.chargerPoints.deleteSeccIdentity({
+    charge_point_id: "CP-AMS-001"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.DeleteSeccIdentityChargerPointsRequest` 
     
 </dd>
 </dl>
@@ -18747,7 +21424,7 @@ await client.proxy.chargerAdmission.get();
 <dl>
 <dd>
 
-Admin only. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
+Needs an SDK token or an admin login. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
 </dd>
 </dl>
 </dd>
@@ -18812,7 +21489,7 @@ await client.proxy.chargerAdmission.setMode({
 <dl>
 <dd>
 
-Admin only. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
+Needs an SDK token or an admin login. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
 </dd>
 </dl>
 </dd>
@@ -18878,7 +21555,7 @@ await client.proxy.chargerAdmission.setIpAllowlist({
 <dl>
 <dd>
 
-Admin only. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
+Needs an SDK token or an admin login. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
 </dd>
 </dl>
 </dd>
@@ -18944,7 +21621,7 @@ await client.proxy.registrationWindow.open({
 <dl>
 <dd>
 
-Admin only. Stops letting unknown chargers register, now. Nothing is written when no window is open.
+Needs an SDK token or an admin login. Stops letting unknown chargers register, now. Nothing is written when no window is open.
 </dd>
 </dl>
 </dd>
@@ -19007,7 +21684,7 @@ await client.proxy.registrationWindow.close();
 <dl>
 <dd>
 
-Admin only. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
+Needs an SDK token or an admin login. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
 </dd>
 </dl>
 </dd>
@@ -19205,7 +21882,7 @@ await client.proxy.chargerRegistry.delete({
 <dl>
 <dd>
 
-Changes only the fields sent. Send ``expected_revision`` to refuse the write (409) if the entry changed since you read it.
+Changes only the fields sent. Send ``expected_revision`` to refuse the write (409) if the entry changed since you read it. Needs an SDK token or an admin login; a Studio member may only set the security profile, password and OCPP version of an entry nobody has set up yet.
 </dd>
 </dl>
 </dd>
@@ -19663,7 +22340,7 @@ await client.proxy.chargerGroups.list();
 <dl>
 <dd>
 
-Admin only. Group names are unique in your workspace.
+Needs an SDK token or an admin login (Studio lets any workspace member manage groups). Group names are unique in your workspace.
 </dd>
 </dl>
 </dd>
@@ -19794,7 +22471,7 @@ await client.proxy.chargerGroups.get({
 <dl>
 <dd>
 
-Admin only.
+Needs an SDK token or an admin login (Studio lets any workspace member manage groups).
 </dd>
 </dl>
 </dd>
@@ -19859,7 +22536,7 @@ await client.proxy.chargerGroups.delete({
 <dl>
 <dd>
 
-Admin only. Changes only the fields sent.
+Needs an SDK token or an admin login (Studio lets any workspace member manage groups). Changes only the fields sent.
 </dd>
 </dl>
 </dd>
@@ -20424,7 +23101,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Sets the value the proxy stores for one charger's key; ``value: null`` clears it.
+Needs an SDK token or an admin login. Sets the value the proxy stores for one charger's key; ``value: null`` clears it.
 </dd>
 </dl>
 </dd>
@@ -20479,6 +23156,127 @@ await client.proxy.configuration.update({
 </dl>
 </details>
 
+## Proxy TranslationSettings
+<details><summary><code>client.proxy.translationSettings.<a href="/src/api/resources/proxy/resources/translationSettings/client/Client.ts">get</a>() -> Evcloud.TranslationSettingsOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+How the proxy translates between a charger and a CSMS without a common OCPP version. Off, with the default values, until it is set.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.translationSettings.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `TranslationSettingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.proxy.translationSettings.<a href="/src/api/resources/proxy/resources/translationSettings/client/Client.ts">update</a>({ ...params }) -> Evcloud.TranslationSettingsOut</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs an SDK token or an admin login. Changes only the fields sent, for the whole workspace. Before turning it off, give the chargers whose owner speaks another version another owner: they are disconnected once their open work is done.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.proxy.translationSettings.update({
+    enabled: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Evcloud.proxy.TranslationSettingsUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TranslationSettingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Proxy Tokens
 <details><summary><code>client.proxy.tokens.<a href="/src/api/resources/proxy/resources/tokens/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Evcloud.GatewayToken, Evcloud.GatewayTokenPage&gt;</code></summary>
 <dl>
@@ -20492,7 +23290,7 @@ await client.proxy.configuration.update({
 <dl>
 <dd>
 
-Admin only. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
+Needs an SDK token or an admin login. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
 </dd>
 </dl>
 </dd>
@@ -20575,7 +23373,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Admin only. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
+Needs an SDK token or an admin login. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
 </dd>
 </dl>
 </dd>
@@ -20642,7 +23440,7 @@ await client.proxy.tokens.create({
 <dl>
 <dd>
 
-Admin only. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
+Needs an SDK token or an admin login. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
 </dd>
 </dl>
 </dd>
@@ -20707,7 +23505,7 @@ await client.proxy.tokens.getByIdTag({
 <dl>
 <dd>
 
-Admin only. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
+Needs an SDK token or an admin login. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
 </dd>
 </dl>
 </dd>
@@ -20772,7 +23570,7 @@ await client.proxy.tokens.getByCardNumber({
 <dl>
 <dd>
 
-Admin only. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
+Needs an SDK token or an admin login. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
 </dd>
 </dl>
 </dd>
@@ -20837,7 +23635,7 @@ await client.proxy.tokens.get({
 <dl>
 <dd>
 
-Admin only. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
+Needs an SDK token or an admin login. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
 </dd>
 </dl>
 </dd>
@@ -20902,7 +23700,7 @@ await client.proxy.tokens.delete({
 <dl>
 <dd>
 
-Admin only. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
+Needs an SDK token or an admin login. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -20971,7 +23769,7 @@ await client.proxy.tokens.update({
 <dl>
 <dd>
 
-Admin only. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
+Needs an SDK token or an admin login. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
 </dd>
 </dl>
 </dd>
@@ -21039,7 +23837,7 @@ await client.proxy.tokens.activate({
 <dl>
 <dd>
 
-Admin only. Status becomes Blocked and ``reason`` is recorded.
+Needs an SDK token or an admin login. Status becomes Blocked and ``reason`` is recorded.
 </dd>
 </dl>
 </dd>
@@ -21107,7 +23905,7 @@ await client.proxy.tokens.block({
 <dl>
 <dd>
 
-Admin only. A Blocked token goes back to Accepted. The body is optional.
+Needs an SDK token or an admin login. A Blocked token goes back to Accepted. The body is optional.
 </dd>
 </dl>
 </dd>
@@ -21173,7 +23971,7 @@ await client.proxy.tokens.unblock({
 <dl>
 <dd>
 
-Admin only. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
+Needs an SDK token or an admin login. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
 </dd>
 </dl>
 </dd>
@@ -21242,7 +24040,7 @@ await client.proxy.tokens.reprovision({
 <dl>
 <dd>
 
-Admin only. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
+Needs an SDK token or an admin login. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
 </dd>
 </dl>
 </dd>

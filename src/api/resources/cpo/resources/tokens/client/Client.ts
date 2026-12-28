@@ -24,7 +24,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Adds a card or idTag the chargers of this workspace accept.
+     * Needs an SDK token or an admin login. Adds a card or idTag the chargers of this workspace accept.
      *
      * @param {Evcloud.cpo.CreateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -135,7 +135,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
+     * Needs an SDK token or an admin login. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
      *
      * @param {Evcloud.cpo.LookupTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -258,7 +258,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. One card or idTag of this workspace.
+     * Needs an SDK token or an admin login. One card or idTag of this workspace.
      *
      * @param {Evcloud.cpo.GetTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -366,7 +366,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Soft-deletes the token, or removes it with ``hard=true``. Chargers that accepted the card are told to clear their cache.
+     * Needs an SDK token or an admin login. Soft-deletes the token, or removes it with ``hard=true``. Chargers that accepted the card are told to clear their cache.
      *
      * @param {Evcloud.cpo.DeleteTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -482,7 +482,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Changes only the fields sent.
+     * Needs an SDK token or an admin login. Changes only the fields sent.
      *
      * @param {Evcloud.cpo.UpdateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -600,7 +600,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Makes an unused card usable, optionally until ``valid_until``.
+     * Needs an SDK token or an admin login. Makes an unused card usable, optionally until ``valid_until``.
      *
      * @param {Evcloud.cpo.ActivateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -721,7 +721,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Chargers refuse the card from now on; ``reason`` is recorded.
+     * Needs an SDK token or an admin login. Chargers refuse the card from now on; ``reason`` is recorded.
      *
      * @param {Evcloud.cpo.BlockTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -839,7 +839,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Chargers accept the card again.
+     * Needs an SDK token or an admin login. Chargers accept the card again.
      *
      * @param {Evcloud.cpo.UnblockTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -960,7 +960,7 @@ export class TokensClient {
     }
 
     /**
-     * Admin only. Puts a new ``id_token`` on the same token, for a lost or reissued card.
+     * Needs an SDK token or an admin login. Puts a new ``id_token`` on the same token, for a lost or reissued card.
      *
      * @param {Evcloud.cpo.ReprovisionTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.

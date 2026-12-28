@@ -8,6 +8,7 @@ import type * as Evcloud from "../index.js";
 export interface PushOut {
     partner_id?: (number | null) | undefined;
     roaming_partner_id?: (number | null) | undefined;
+    credential_partner_operation_id?: (number | null) | undefined;
     module?: (string | null) | undefined;
     object_id?: (string | null) | undefined;
     status?: (PushOut.Status | null) | undefined;

@@ -31,6 +31,7 @@ export class CredentialsClient {
      *
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -56,9 +57,10 @@ export class CredentialsClient {
         request: Evcloud.ocpi.StatusCredentialsRequest,
         requestOptions?: CredentialsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Evcloud.CredentialsHandshakeResponse>> {
-        const { version, role, partner_id: partnerId } = request;
+        const { version, role, partner_id: partnerId, partner_operation_id: partnerOperationId } = request;
         const _queryParams: Record<string, unknown> = {
             partner_id: partnerId,
+            partner_operation_id: partnerOperationId,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -102,6 +104,8 @@ export class CredentialsClient {
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
@@ -148,6 +152,7 @@ export class CredentialsClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -225,6 +230,8 @@ export class CredentialsClient {
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
@@ -271,6 +278,7 @@ export class CredentialsClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -345,6 +353,8 @@ export class CredentialsClient {
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
@@ -391,6 +401,7 @@ export class CredentialsClient {
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
      * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
      * @throws {@link Evcloud.BadGatewayError}
@@ -465,6 +476,8 @@ export class CredentialsClient {
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new Evcloud.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Evcloud.UnprocessableEntityError(
                         _response.error.body as Evcloud.HttpValidationError,
@@ -747,6 +760,136 @@ export class CredentialsClient {
             _response.rawResponse,
             "POST",
             "/ocpi/direct-credentials/{version}",
+        );
+    }
+
+    /**
+     * Edits a partner's stored credentials row of your workspace in place: the token (left out keeps it), the versions URL, the partner name, the active flag and the partner's party (``country_code`` + ``party_id``). No partner is called. 404 when the row is unknown or another workspace's. The answer never carries the token, and a new token is removed from any error the gateway answers.
+     *
+     * @param {Evcloud.ocpi.StoredCredentialsEditRequest} request
+     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Evcloud.BadRequestError}
+     * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
+     * @throws {@link Evcloud.NotFoundError}
+     * @throws {@link Evcloud.UnprocessableEntityError}
+     * @throws {@link Evcloud.TooManyRequestsError}
+     * @throws {@link Evcloud.BadGatewayError}
+     * @throws {@link Evcloud.GatewayTimeoutError}
+     * @throws {@link errors.EvcloudError}
+     * @throws {@link errors.EvcloudTimeoutError}
+     *
+     * @example
+     *     await client.ocpi.credentials.editStored({
+     *         version: "221",
+     *         credentials_id: 41,
+     *         token: "c_REPLACE_WITH_NEW_TOKEN",
+     *         url: "https://partner.example.com/ocpi/versions",
+     *         partner_name: "Example eMSP GmbH",
+     *         country_code: "DE",
+     *         party_id: "EMS",
+     *         is_active: true
+     *     })
+     */
+    public editStored(
+        request: Evcloud.ocpi.StoredCredentialsEditRequest,
+        requestOptions?: CredentialsClient.RequestOptions,
+    ): core.HttpResponsePromise<Evcloud.StoredCredentialsOut> {
+        return core.HttpResponsePromise.fromPromise(this.__editStored(request, requestOptions));
+    }
+
+    private async __editStored(
+        request: Evcloud.ocpi.StoredCredentialsEditRequest,
+        requestOptions?: CredentialsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Evcloud.StoredCredentialsOut>> {
+        const { version, credentials_id: credentialsId, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey ?? undefined }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.EvcloudEnvironment.Production,
+                `ocpi/credential-tokens/stored-credentials/${core.url.encodePathParam(version, errors.EvcloudError)}/${core.url.encodePathParam(credentialsId, errors.EvcloudError)}`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Evcloud.StoredCredentialsOut, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Evcloud.BadRequestError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Evcloud.NotFoundError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new Evcloud.UnprocessableEntityError(
+                        _response.error.body as Evcloud.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Evcloud.TooManyRequestsError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Evcloud.BadGatewayError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Evcloud.GatewayTimeoutError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.EvcloudError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
+            "/ocpi/credential-tokens/stored-credentials/{version}/{credentials_id}",
         );
     }
 }
