@@ -4,6 +4,10 @@ import type * as Evcloud from "../index.js";
 
 /**
  * Metadata envelope for a stored credentials token.
+ *
+ * When several operations of the workspace hold the value and the request named
+ * none, the rows answer together: `role`, the party fields and
+ * `partner_operation_id` are null where the rows differ.
  */
 export interface TokenLookupOut {
     token: string;
