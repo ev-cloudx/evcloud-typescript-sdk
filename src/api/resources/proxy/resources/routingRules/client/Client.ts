@@ -138,7 +138,7 @@ export class RoutingRulesClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Routes a charger to a backend; ``downlink_actions`` limits the CALLs that backend may send.
+     * Admin only. Routes a charger to a backend; ``downlink_actions`` limits the CALLs that backend may send.
      *
      * @param {Evcloud.proxy.RoutingRuleCreate} request
      * @param {RoutingRulesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -355,7 +355,7 @@ export class RoutingRulesClient {
     }
 
     /**
-     * Needs an SDK token or an admin login.
+     * Admin only.
      *
      * @param {Evcloud.proxy.DeleteRoutingRulesRequest} request
      * @param {RoutingRulesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -468,7 +468,7 @@ export class RoutingRulesClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+     * Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
      *
      * @param {Evcloud.proxy.RoutingRuleUpdate} request
      * @param {RoutingRulesClient.RequestOptions} requestOptions - Request-specific configuration.

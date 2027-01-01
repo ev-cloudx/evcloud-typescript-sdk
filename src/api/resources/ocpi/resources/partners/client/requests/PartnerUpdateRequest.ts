@@ -12,6 +12,8 @@ export interface PartnerUpdateRequest {
     partner_id: number;
     role?: string | null;
     ocpi_version?: PartnerUpdateRequest.OcpiVersion | null;
+    local_role?: string | null;
+    hub_open_routing?: boolean | null;
     roaming_partner_id?: number | null;
     partner_name?: string | null;
     description?: string | null;

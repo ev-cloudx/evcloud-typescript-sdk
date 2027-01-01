@@ -1323,7 +1323,7 @@ await client.booking.health.get();
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
+Admin only. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
 </dd>
 </dl>
 </dd>
@@ -1404,7 +1404,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
+Admin only. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
 </dd>
 </dl>
 </dd>
@@ -1472,7 +1472,7 @@ await client.cpo.authProviders.create({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. One partner by ``id``, soft-deleted included.
+Admin only. One partner by ``id``, soft-deleted included.
 </dd>
 </dl>
 </dd>
@@ -1537,7 +1537,7 @@ await client.cpo.authProviders.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Enable or disable it, change its ``realtime_url``, ``headers`` or secret ``auth_header`` (null removes it), or soft-delete it with ``deleted_at``, which unlinks its tokens. Tokens of a disabled partner answer Invalid.
+Admin only. Enable or disable it, change its ``realtime_url``, ``headers`` or secret ``auth_header`` (null removes it), or soft-delete it with ``deleted_at``, which unlinks its tokens. Tokens of a disabled partner answer Invalid.
 </dd>
 </dl>
 </dd>
@@ -1603,7 +1603,7 @@ await client.cpo.authProviders.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. The live tokens whose ``provider_id`` is this partner.
+Admin only. The live tokens whose ``provider_id`` is this partner.
 </dd>
 </dl>
 </dd>
@@ -2266,7 +2266,7 @@ await client.cpo.chargePoints.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
+Admin only. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
 </dd>
 </dl>
 </dd>
@@ -2342,7 +2342,7 @@ await client.cpo.chargePoints.save({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
+Admin only. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -2411,7 +2411,7 @@ await client.cpo.chargePoints.issueStationCertificate({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login, except that EV Cloud Studio may send it for any workspace member, who can edit chargers there. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
+Admin only, except that EV Cloud Studio may send it for any workspace member, who can edit chargers there. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
 </dd>
 </dl>
 </dd>
@@ -3962,7 +3962,7 @@ await client.cpo.locations.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+Admin only. Asks the session's charger for the schedule it applies over the next ``duration`` seconds (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
 </dd>
 </dl>
 </dd>
@@ -4029,7 +4029,7 @@ await client.cpo.ocpiChargingProfiles.getActive({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+Admin only. Sends the profile to the session's charger as ``SET_CHARGING_PROFILE`` (OCPI 2.2.1 and later). With ``ACCEPTED`` the answer's ``timeout`` is how many seconds the charger's result may take. Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
 </dd>
 </dl>
 </dd>
@@ -4103,7 +4103,7 @@ await client.cpo.ocpiChargingProfiles.set({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
+Admin only. Removes the profile from the session's charger as ``CLEAR_CHARGING_PROFILE`` (OCPI 2.2.1 and later). Answers the OCPI CommandResponse: ``ACCEPTED`` with the ``tracking_id`` to poll, or ``REJECTED``, ``NOT_SUPPORTED`` or ``UNKNOWN_SESSION`` as a 200.
 </dd>
 </dl>
 </dd>
@@ -4170,7 +4170,7 @@ await client.cpo.ocpiChargingProfiles.clear({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
+Admin only. Puts a refused note back on its object's inbox, where it is rebuilt from the current records and pushed again. 404 if the note was not refused, is gone, or belongs to another workspace. Send ``Idempotency-Key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -4235,7 +4235,7 @@ await client.cpo.pushNotes.resend({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
+Admin only. Removes a note from its queue (waiting) or archive (refused), so it is never pushed. 404 if the note is gone or belongs to another workspace.
 </dd>
 </dl>
 </dd>
@@ -5166,7 +5166,7 @@ await client.cpo.tariffs.unassign({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Adds a card or idTag the chargers of this workspace accept.
+Admin only. Adds a card or idTag the chargers of this workspace accept.
 </dd>
 </dl>
 </dd>
@@ -5233,7 +5233,7 @@ await client.cpo.tokens.create({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
+Admin only. One token by the idTag a charger logged or the printed card number. Give exactly one of ``id_token`` or ``card_number``.
 </dd>
 </dl>
 </dd>
@@ -5298,7 +5298,7 @@ await client.cpo.tokens.lookup({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. One card or idTag of this workspace.
+Admin only. One card or idTag of this workspace.
 </dd>
 </dl>
 </dd>
@@ -5363,7 +5363,7 @@ await client.cpo.tokens.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Soft-deletes the token, or removes it with ``hard=true``. Chargers that accepted the card are told to clear their cache.
+Admin only. Soft-deletes the token, or removes it with ``hard=true``. Chargers that accepted the card are told to clear their cache.
 </dd>
 </dl>
 </dd>
@@ -5428,7 +5428,7 @@ await client.cpo.tokens.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Changes only the fields sent.
+Admin only. Changes only the fields sent.
 </dd>
 </dl>
 </dd>
@@ -5496,7 +5496,7 @@ await client.cpo.tokens.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Makes an unused card usable, optionally until ``valid_until``.
+Admin only. Makes an unused card usable, optionally until ``valid_until``.
 </dd>
 </dl>
 </dd>
@@ -5562,7 +5562,7 @@ await client.cpo.tokens.activate({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Chargers refuse the card from now on; ``reason`` is recorded.
+Admin only. Chargers refuse the card from now on; ``reason`` is recorded.
 </dd>
 </dl>
 </dd>
@@ -5630,7 +5630,7 @@ await client.cpo.tokens.block({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Chargers accept the card again.
+Admin only. Chargers accept the card again.
 </dd>
 </dl>
 </dd>
@@ -5696,7 +5696,7 @@ await client.cpo.tokens.unblock({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Puts a new ``id_token`` on the same token, for a lost or reissued card.
+Admin only. Puts a new ``id_token`` on the same token, for a lost or reissued card.
 </dd>
 </dl>
 </dd>
@@ -9273,7 +9273,7 @@ await client.emsp.tokens.suspend({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Endpoints asked for a live verdict on the eMSP tokens linked to them. ``linking_enabled`` says whether tokens may be linked to one.
+Admin only. Endpoints asked for a live verdict on the eMSP tokens linked to them. ``linking_enabled`` says whether tokens may be linked to one.
 </dd>
 </dl>
 </dd>
@@ -9352,7 +9352,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. ``provider_slug`` is unique in the workspace, CPO providers included. ``auth_header`` is stored encrypted and never returned.
+Admin only. ``provider_slug`` is unique in the workspace, CPO providers included. ``auth_header`` is stored encrypted and never returned.
 </dd>
 </dl>
 </dd>
@@ -9424,7 +9424,7 @@ await client.emsp.authProviders.create({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. One provider by ``id``, soft-deleted included.
+Admin only. One provider by ``id``, soft-deleted included.
 </dd>
 </dl>
 </dd>
@@ -9489,7 +9489,7 @@ await client.emsp.authProviders.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Only the fields sent change; ``auth_header: null`` removes the secret header. ``deleted_at`` soft-deletes the provider: its tokens are unlinked and refused until linked to another one.
+Admin only. Only the fields sent change; ``auth_header: null`` removes the secret header. ``deleted_at`` soft-deletes the provider: its tokens are unlinked and refused until linked to another one.
 </dd>
 </dl>
 </dd>
@@ -9555,7 +9555,7 @@ await client.emsp.authProviders.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. The live tokens linked to the provider, lowest id first.
+Admin only. The live tokens linked to the provider, lowest id first.
 </dd>
 </dl>
 </dd>
@@ -10510,7 +10510,7 @@ await client.ocpi.invites.create({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Issues a new Token A for a pending invite and invalidates the old one; send the new token to the partner.
+Admin only. Issues a new Token A for a pending invite and invalidates the old one; send the new token to the partner.
 </dd>
 </dl>
 </dd>
@@ -10576,7 +10576,7 @@ await client.ocpi.invites.rotate({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Revokes a pending invite so its Token A can no longer start a credentials handshake.
+Admin only. Revokes a pending invite so its Token A can no longer start a credentials handshake.
 </dd>
 </dl>
 </dd>
@@ -10707,7 +10707,7 @@ await client.ocpi.partners.list({
 <dl>
 <dd>
 
-Registers a roaming partner role (country_code, party_id, role, OCPI version) for this workspace and links it to a ``roaming_partner_id``. Run the credentials handshake next with ``ocpi_start_credentials_handshake``.
+Registers a roaming partner role (country_code, party_id, role, OCPI version) for this workspace and links it to a ``roaming_partner_id``. Run the credentials handshake next with ``ocpi_start_credentials_handshake``. Takes an admin or SDK token; member logins get 403.
 </dd>
 </dl>
 </dd>
@@ -10841,7 +10841,7 @@ await client.ocpi.partners.get({
 <dl>
 <dd>
 
-Soft-deletes the partner; its OCPI traffic stops. Needs an SDK token or an admin login.
+Soft-deletes the partner; its OCPI traffic stops. Admin role required.
 </dd>
 </dl>
 </dd>
@@ -10906,7 +10906,7 @@ await client.ocpi.partners.remove({
 <dl>
 <dd>
 
-Updates a roaming partner's role, version, name or active flag. Only the fields sent change; send ``expected_revision`` to refuse the update if the row changed since you read it.
+Updates a roaming partner's role, version, name or active flag. Only the fields sent change; send ``expected_revision`` to refuse the update if the row changed since you read it. Takes an admin or SDK token; member logins get 403.
 </dd>
 </dl>
 </dd>
@@ -10973,7 +10973,7 @@ await client.ocpi.partners.update({
 <dl>
 <dd>
 
-Adds the party (``country_code`` + ``party_id``) to your workspace's roaming-partner catalog. A party whose catalog partner was removed is restored instead (same ``id``). 409 while the party already has a live catalog partner. File partner operations under it with ``roaming_partner_id`` in ``POST /ocpi/partners``.
+Adds the party (``country_code`` + ``party_id``) to your workspace's roaming-partner catalog, or restores a removed one (same ``id``). 409 while the party already has a live catalog partner. File partner operations under it with ``roaming_partner_id`` in ``POST /ocpi/partners``. Takes an admin or SDK token; member logins get 403.
 </dd>
 </dl>
 </dd>
@@ -11108,7 +11108,7 @@ await client.ocpi.roamingPartners.get({
 <dl>
 <dd>
 
-Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Needs an SDK token or an admin login.
+Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Admin role required.
 </dd>
 </dl>
 </dd>
@@ -11173,7 +11173,7 @@ await client.ocpi.roamingPartners.remove({
 <dl>
 <dd>
 
-Changes only the fields you send: ``name``, ``website_url`` (``null`` clears it), ``country_code`` / ``party_id``. 409 when the new party belongs to another live catalog partner, or while a partner operation is still filed under the old party.
+Changes only the fields you send: ``name``, ``website_url`` (``null`` clears it), ``country_code`` / ``party_id``. 409 when the new party belongs to another live catalog partner, or while a partner operation is still filed under the old party. Takes an admin or SDK token; member logins get 403.
 </dd>
 </dl>
 </dd>
@@ -11239,7 +11239,7 @@ await client.ocpi.roamingPartners.update({
 <dl>
 <dd>
 
-Deletes the target of your workspace with every row keyed to it, in one transaction; this cannot be undone. A ``partner`` (or a ``credentials`` row filed under one of its operations) takes all its operations; the last live ``operation`` of a partner takes the partner. 404 when the target is not in your workspace. 409 ``roaming_purge_connected`` while a target holds a live handshake (its operation ids follow the code): disconnect first, or send ``force`` for an ``operation`` after the partner was told. 409 ``roaming_purge_referenced`` while a row still references it; nothing is deleted. Needs an SDK token or an admin login.
+Deletes the target of your workspace with every row keyed to it, in one transaction; this cannot be undone. A ``partner`` (or a ``credentials`` row filed under one of its operations) takes all its operations; the last live ``operation`` of a partner takes the partner. 404 when the target is not in your workspace. 409 ``roaming_purge_connected`` while a target holds a live handshake (its operation ids follow the code): disconnect first, or send ``force`` for an ``operation`` after the partner was told. 409 ``roaming_purge_referenced`` while a row still references it; nothing is deleted. Admin role required.
 </dd>
 </dl>
 </dd>
@@ -19543,7 +19543,7 @@ await client.ocpi.authorize.authorizeTokenForVersion({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Sends one OCPP CALL (``command`` with payload ``msg``) to ``charger_id``. The payload is validated against the OCPP schema of ``ocpp_version``; the charger must be registered, enabled and connected (409 otherwise). ``results[0].status`` is ``sent``, or ``failed`` when it could not be queued. Follow the outcome with ``ocpp.commands.get`` using ``results[0].ocpp_message_id``. Reuse ``idempotency_key`` to retry safely.
+Admin only. Sends one OCPP CALL (``command`` with payload ``msg``) to ``charger_id``. The payload is validated against the OCPP schema of ``ocpp_version``; the charger must be registered, enabled and connected (409 otherwise). ``results[0].status`` is ``sent``, or ``failed`` when it could not be queued. Follow the outcome with ``ocpp.commands.get`` using ``results[0].ocpp_message_id``. Reuse ``idempotency_key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -19756,7 +19756,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
+Admin only. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
 </dd>
 </dl>
 </dd>
@@ -19958,7 +19958,7 @@ await client.proxy.backends.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login.
+Admin only.
 </dd>
 </dl>
 </dd>
@@ -20023,7 +20023,7 @@ await client.proxy.backends.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it. ``command_permissions`` and ``ocpp_versions`` set the CSMS's command categories and OCPP versions; the answer's ``owned_chargers`` counts the chargers this CSMS owns, which a wrong ``ocpp_versions`` disconnects.
+Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it. ``command_permissions`` and ``ocpp_versions`` set the CSMS's command categories and OCPP versions; the answer's ``owned_chargers`` counts the chargers this CSMS owns, which a wrong ``ocpp_versions`` disconnects.
 </dd>
 </dl>
 </dd>
@@ -20166,7 +20166,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Uplink policies set ``role`` (``owner`` answers the charger, ``mirror`` only receives); downlink policies set ``allowed``. The backend needs a routing rule for the charger.
+Admin only. Uplink policies set ``role`` (``owner`` answers the charger, ``mirror`` only receives); downlink policies set ``allowed``. The backend needs a routing rule for the charger.
 </dd>
 </dl>
 </dd>
@@ -20299,7 +20299,7 @@ await client.proxy.routingPolicies.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login.
+Admin only.
 </dd>
 </dl>
 </dd>
@@ -20364,7 +20364,7 @@ await client.proxy.routingPolicies.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -20506,7 +20506,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Routes a charger to a backend; ``downlink_actions`` limits the CALLs that backend may send.
+Admin only. Routes a charger to a backend; ``downlink_actions`` limits the CALLs that backend may send.
 </dd>
 </dl>
 </dd>
@@ -20637,7 +20637,7 @@ await client.proxy.routingRules.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login.
+Admin only.
 </dd>
 </dl>
 </dd>
@@ -20702,7 +20702,7 @@ await client.proxy.routingRules.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
+Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -20844,7 +20844,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
+Admin only. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
 </dd>
 </dl>
 </dd>
@@ -20975,7 +20975,7 @@ await client.proxy.chargerPoints.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login (Studio lets any workspace member delete a charger). Deletes the charger, its configuration keys, its routing rules and its id routes in one transaction; the proxy refuses its connection from now on. Session and log history is kept. Send ``Idempotency-Key`` to retry safely.
+Needs an admin token (Studio lets any workspace member delete a charger). Deletes the charger, its configuration keys, its routing rules and its id routes in one transaction; the proxy refuses its connection from now on. Session and log history is kept. Send ``Idempotency-Key`` to retry safely.
 </dd>
 </dl>
 </dd>
@@ -21040,7 +21040,7 @@ await client.proxy.chargerPoints.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
+Admin only. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -21236,7 +21236,7 @@ await client.proxy.chargerPoints.getSeccIdentity({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Replaces any earlier identity. The charger must be registered in the workspace; it need not have connected yet.
+Admin only. Replaces any earlier identity. The charger must be registered in the workspace; it need not have connected yet.
 </dd>
 </dl>
 </dd>
@@ -21303,7 +21303,7 @@ await client.proxy.chargerPoints.putSeccIdentity({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Answers the removed identity. The charger's V2G certificate requests are rejected from now on.
+Admin only. Answers the removed identity. The charger's V2G certificate requests are rejected from now on.
 </dd>
 </dl>
 </dd>
@@ -21424,7 +21424,7 @@ await client.proxy.chargerAdmission.get();
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
+Admin only. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
 </dd>
 </dl>
 </dd>
@@ -21489,7 +21489,7 @@ await client.proxy.chargerAdmission.setMode({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
+Admin only. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
 </dd>
 </dl>
 </dd>
@@ -21555,7 +21555,7 @@ await client.proxy.chargerAdmission.setIpAllowlist({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
+Admin only. Lets unknown chargers register for ``duration_seconds`` and sets the mode to ``registration_window``. On a window that is already open this extends it: ``opened_at`` is kept, it never closes earlier, and it keeps its group unless you send ``group_id``. 422 when ``group_id`` is not a group of your workspace.
 </dd>
 </dl>
 </dd>
@@ -21621,7 +21621,7 @@ await client.proxy.registrationWindow.open({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Stops letting unknown chargers register, now. Nothing is written when no window is open.
+Admin only. Stops letting unknown chargers register, now. Nothing is written when no window is open.
 </dd>
 </dl>
 </dd>
@@ -21684,7 +21684,7 @@ await client.proxy.registrationWindow.close();
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
+Admin only. Sets the group given to chargers that register in the window; ``group_id: null`` clears it.
 </dd>
 </dl>
 </dd>
@@ -21882,7 +21882,7 @@ await client.proxy.chargerRegistry.delete({
 <dl>
 <dd>
 
-Changes only the fields sent. Send ``expected_revision`` to refuse the write (409) if the entry changed since you read it. Needs an SDK token or an admin login; a Studio member may only set the security profile, password and OCPP version of an entry nobody has set up yet.
+Changes only the fields sent. Send ``expected_revision`` to refuse the write (409) if the entry changed since you read it. Needs an admin token; a Studio member may only set the security profile, password and OCPP version of an entry nobody has set up yet.
 </dd>
 </dl>
 </dd>
@@ -22340,7 +22340,7 @@ await client.proxy.chargerGroups.list();
 <dl>
 <dd>
 
-Needs an SDK token or an admin login (Studio lets any workspace member manage groups). Group names are unique in your workspace.
+Needs an admin token (Studio lets any workspace member manage groups). Group names are unique in your workspace.
 </dd>
 </dl>
 </dd>
@@ -22471,7 +22471,7 @@ await client.proxy.chargerGroups.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login (Studio lets any workspace member manage groups).
+Needs an admin token (Studio lets any workspace member manage groups).
 </dd>
 </dl>
 </dd>
@@ -22536,7 +22536,7 @@ await client.proxy.chargerGroups.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login (Studio lets any workspace member manage groups). Changes only the fields sent.
+Needs an admin token (Studio lets any workspace member manage groups). Changes only the fields sent.
 </dd>
 </dl>
 </dd>
@@ -23101,7 +23101,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Sets the value the proxy stores for one charger's key; ``value: null`` clears it.
+Admin only. Sets the value the proxy stores for one charger's key; ``value: null`` clears it.
 </dd>
 </dl>
 </dd>
@@ -23224,7 +23224,7 @@ await client.proxy.translationSettings.get();
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Changes only the fields sent, for the whole workspace. Before turning it off, give the chargers whose owner speaks another version another owner: they are disconnected once their open work is done.
+Admin only. Changes only the fields sent, for the whole workspace. Before turning it off, give the chargers whose owner speaks another version another owner: they are disconnected once their open work is done.
 </dd>
 </dl>
 </dd>
@@ -23290,7 +23290,7 @@ await client.proxy.translationSettings.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
+Admin only. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
 </dd>
 </dl>
 </dd>
@@ -23373,7 +23373,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
+Admin only. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
 </dd>
 </dl>
 </dd>
@@ -23440,7 +23440,7 @@ await client.proxy.tokens.create({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
+Admin only. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
 </dd>
 </dl>
 </dd>
@@ -23505,7 +23505,7 @@ await client.proxy.tokens.getByIdTag({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
+Admin only. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
 </dd>
 </dl>
 </dd>
@@ -23570,7 +23570,7 @@ await client.proxy.tokens.getByCardNumber({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
+Admin only. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
 </dd>
 </dl>
 </dd>
@@ -23635,7 +23635,7 @@ await client.proxy.tokens.get({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
+Admin only. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
 </dd>
 </dl>
 </dd>
@@ -23700,7 +23700,7 @@ await client.proxy.tokens.delete({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
+Admin only. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
 </dd>
 </dl>
 </dd>
@@ -23769,7 +23769,7 @@ await client.proxy.tokens.update({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
+Admin only. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
 </dd>
 </dl>
 </dd>
@@ -23837,7 +23837,7 @@ await client.proxy.tokens.activate({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Status becomes Blocked and ``reason`` is recorded.
+Admin only. Status becomes Blocked and ``reason`` is recorded.
 </dd>
 </dl>
 </dd>
@@ -23905,7 +23905,7 @@ await client.proxy.tokens.block({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. A Blocked token goes back to Accepted. The body is optional.
+Admin only. A Blocked token goes back to Accepted. The body is optional.
 </dd>
 </dl>
 </dd>
@@ -23971,7 +23971,7 @@ await client.proxy.tokens.unblock({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
+Admin only. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
 </dd>
 </dl>
 </dd>
@@ -24040,7 +24040,7 @@ await client.proxy.tokens.reprovision({
 <dl>
 <dd>
 
-Needs an SDK token or an admin login. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
+Admin only. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
 </dd>
 </dl>
 </dd>

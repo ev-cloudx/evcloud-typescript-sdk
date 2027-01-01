@@ -24,7 +24,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
+     * Admin only. Partners asked for a live verdict on every Authorize of the tokens that point at them. Soft-deleted ones are left out unless ``include_deleted``.
      *
      * @param {Evcloud.cpo.ListAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -145,7 +145,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
+     * Admin only. Registers a partner endpoint that authorizes tokens in real time. Its ``id`` is the ``provider_id`` you set on those tokens.
      *
      * @param {Evcloud.cpo.AuthProviderCreate} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -257,7 +257,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. One partner by ``id``, soft-deleted included.
+     * Admin only. One partner by ``id``, soft-deleted included.
      *
      * @param {Evcloud.cpo.GetAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -370,7 +370,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Enable or disable it, change its ``realtime_url``, ``headers`` or secret ``auth_header`` (null removes it), or soft-delete it with ``deleted_at``, which unlinks its tokens. Tokens of a disabled partner answer Invalid.
+     * Admin only. Enable or disable it, change its ``realtime_url``, ``headers`` or secret ``auth_header`` (null removes it), or soft-delete it with ``deleted_at``, which unlinks its tokens. Tokens of a disabled partner answer Invalid.
      *
      * @param {Evcloud.cpo.AuthProviderUpdate} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -488,7 +488,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. The live tokens whose ``provider_id`` is this partner.
+     * Admin only. The live tokens whose ``provider_id`` is this partner.
      *
      * @param {Evcloud.cpo.ListTokensAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.

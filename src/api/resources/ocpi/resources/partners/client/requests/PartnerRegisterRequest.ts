@@ -18,6 +18,8 @@ export interface PartnerRegisterRequest {
     /** e.g. CPO, EMSP. */
     role: string;
     ocpi_version: PartnerRegisterRequest.OcpiVersion;
+    /** HUB operations only, and required there: the role this platform plays on that Hub connection (e.g. CPO or EMSP). */
+    local_role?: string | null;
     roaming_partner_id?: number | null;
     partner_name?: string | null;
     description?: string | null;

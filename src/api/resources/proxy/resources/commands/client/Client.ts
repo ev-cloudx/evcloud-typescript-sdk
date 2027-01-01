@@ -24,7 +24,7 @@ export class CommandsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
+     * Admin only. Translates an OCPI command (START_SESSION, STOP_SESSION, …) into OCPP for the charger its ``location_id`` / ``evse_uid`` or ``session_id`` resolves to. ``result`` is the immediate OCPI CommandResponse; poll ``GET /proxy/ocpi/commands/{tracking_id}`` for the charger's answer. Reuse ``Idempotency-Key`` to retry without sending twice.
      *
      * @param {Evcloud.proxy.SendOcpiCommand} request
      * @param {CommandsClient.RequestOptions} requestOptions - Request-specific configuration.

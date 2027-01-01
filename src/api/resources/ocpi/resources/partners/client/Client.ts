@@ -127,13 +127,14 @@ export class PartnersClient {
     }
 
     /**
-     * Registers a roaming partner role (country_code, party_id, role, OCPI version) for this workspace and links it to a ``roaming_partner_id``. Run the credentials handshake next with ``ocpi_start_credentials_handshake``.
+     * Registers a roaming partner role (country_code, party_id, role, OCPI version) for this workspace and links it to a ``roaming_partner_id``. Run the credentials handshake next with ``ocpi_start_credentials_handshake``. Takes an admin or SDK token; member logins get 403.
      *
      * @param {Evcloud.ocpi.PartnerRegisterRequest} request
      * @param {PartnersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
      * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
@@ -202,6 +203,11 @@ export class PartnersClient {
                     );
                 case 401:
                     throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
@@ -342,7 +348,7 @@ export class PartnersClient {
     }
 
     /**
-     * Soft-deletes the partner; its OCPI traffic stops. Needs an SDK token or an admin login.
+     * Soft-deletes the partner; its OCPI traffic stops. Admin role required.
      *
      * @param {Evcloud.ocpi.RemovePartnersRequest} request
      * @param {PartnersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -455,12 +461,13 @@ export class PartnersClient {
     }
 
     /**
-     * Updates a roaming partner's role, version, name or active flag. Only the fields sent change; send ``expected_revision`` to refuse the update if the row changed since you read it.
+     * Updates a roaming partner's role, version, name or active flag. Only the fields sent change; send ``expected_revision`` to refuse the update if the row changed since you read it. Takes an admin or SDK token; member logins get 403.
      *
      * @param {Evcloud.ocpi.PartnerUpdateRequest} request
      * @param {PartnersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
      * @throws {@link Evcloud.NotFoundError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
@@ -520,6 +527,11 @@ export class PartnersClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );

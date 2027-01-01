@@ -255,7 +255,7 @@ export class ChargerRegistryClient {
     }
 
     /**
-     * Changes only the fields sent. Send ``expected_revision`` to refuse the write (409) if the entry changed since you read it. Needs an SDK token or an admin login; a Studio member may only set the security profile, password and OCPP version of an entry nobody has set up yet.
+     * Changes only the fields sent. Send ``expected_revision`` to refuse the write (409) if the entry changed since you read it. Needs an admin token; a Studio member may only set the security profile, password and OCPP version of an entry nobody has set up yet.
      *
      * @param {Evcloud.proxy.ChargerRegistryUpdate} request
      * @param {ChargerRegistryClient.RequestOptions} requestOptions - Request-specific configuration.

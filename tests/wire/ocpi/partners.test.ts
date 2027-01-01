@@ -195,6 +195,31 @@ describe("PartnersClient", () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { country_code: "xy", party_id: "foo", role: "x", ocpi_version: "2.1.1" };
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .post("/ocpi/partners")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.partners.register({
+                country_code: "xy",
+                party_id: "foo",
+                role: "x",
+                ocpi_version: "2.1.1",
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("register (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { country_code: "xy", party_id: "foo", role: "x", ocpi_version: "2.1.1" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -216,7 +241,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.ConflictError);
     });
 
-    test("register (5)", async () => {
+    test("register (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { country_code: "xy", party_id: "foo", role: "x", ocpi_version: "2.1.1" };
@@ -241,7 +266,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("register (6)", async () => {
+    test("register (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { country_code: "xy", party_id: "foo", role: "x", ocpi_version: "2.1.1" };
@@ -266,7 +291,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("register (7)", async () => {
+    test("register (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { country_code: "xy", party_id: "foo", role: "x", ocpi_version: "2.1.1" };
@@ -291,7 +316,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("register (8)", async () => {
+    test("register (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { country_code: "xy", party_id: "foo", role: "x", ocpi_version: "2.1.1" };
@@ -679,6 +704,28 @@ describe("PartnersClient", () => {
             .patch("/ocpi/partners/1")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ocpi.partners.update({
+                partner_id: 1,
+            });
+        }).rejects.toThrow(Evcloud.ForbiddenError);
+    });
+
+    test("update (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { detail: "detail" };
+
+        server
+            .mockEndpoint()
+            .patch("/ocpi/partners/1")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
@@ -690,7 +737,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.NotFoundError);
     });
 
-    test("update (4)", async () => {
+    test("update (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -712,7 +759,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.UnprocessableEntityError);
     });
 
-    test("update (5)", async () => {
+    test("update (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -734,7 +781,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.TooManyRequestsError);
     });
 
-    test("update (6)", async () => {
+    test("update (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -756,7 +803,7 @@ describe("PartnersClient", () => {
         }).rejects.toThrow(Evcloud.BadGatewayError);
     });
 
-    test("update (7)", async () => {
+    test("update (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new EvcloudClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};

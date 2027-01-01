@@ -10,6 +10,8 @@ export interface PartnerResponse {
     party_id: string;
     role: string;
     ocpi_version?: (PartnerResponse.OcpiVersion | null) | undefined;
+    local_role?: (string | null) | undefined;
+    hub_open_routing?: (boolean | null) | undefined;
     partner_name?: (string | null) | undefined;
     description?: (string | null) | undefined;
     slug?: (string | null) | undefined;

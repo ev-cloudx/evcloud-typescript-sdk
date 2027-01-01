@@ -24,7 +24,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
+     * Admin only. The workspace's tokens, optionally filtered by ``status``, ``id_token`` or ``card_number``. Soft-deleted tokens only with ``include_deleted=true``. Pass ``next_offset`` back as ``offset`` until it is null.
      *
      * @param {Evcloud.proxy.ListTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -156,7 +156,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
+     * Admin only. Registers an RFID card or idTag chargers can authorize. A card created with ``card_state`` Unused is refused until it is activated.
      *
      * @param {Evcloud.proxy.CreateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -264,7 +264,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
+     * Admin only. The idTag / IdToken a charger log shows, matched like Authorize: exact ``id_token_type``, then untyped, then any type.
      *
      * @param {Evcloud.proxy.GetByIdTagTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -385,7 +385,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
+     * Admin only. The token whose printed ``card_number`` matches. Soft-deleted tokens only with ``include_deleted=true``.
      *
      * @param {Evcloud.proxy.GetByCardNumberTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -505,7 +505,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
+     * Admin only. One token by its ``id``. Soft-deleted tokens only with ``include_deleted=true``.
      *
      * @param {Evcloud.proxy.GetTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -620,7 +620,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
+     * Admin only. Soft-deletes the token (still readable with ``include_deleted=true``); ``hard=true`` removes the row.
      *
      * @param {Evcloud.proxy.DeleteTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -736,7 +736,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
+     * Admin only. Only the fields sent change; prefer activate, block, unblock and reprovision for state changes. Send ``expected_revision`` to get a 409 if the token changed since you read it.
      *
      * @param {Evcloud.proxy.UpdateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -855,7 +855,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
+     * Admin only. Hands out a printed card: ``card_state`` goes Unused → Active, optionally until ``valid_until``. Until then the card is refused. The body is optional.
      *
      * @param {Evcloud.proxy.ActivateTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -978,7 +978,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Status becomes Blocked and ``reason`` is recorded.
+     * Admin only. Status becomes Blocked and ``reason`` is recorded.
      *
      * @param {Evcloud.proxy.BlockTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1101,7 +1101,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. A Blocked token goes back to Accepted. The body is optional.
+     * Admin only. A Blocked token goes back to Accepted. The body is optional.
      *
      * @param {Evcloud.proxy.UnblockTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1222,7 +1222,7 @@ export class TokensClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
+     * Admin only. Replaces the token's ``id_token`` (lost or broken chip) and keeps its card number, status, balance and history.
      *
      * @param {Evcloud.proxy.ReprovisionTokensRequest} request
      * @param {TokensClient.RequestOptions} requestOptions - Request-specific configuration.

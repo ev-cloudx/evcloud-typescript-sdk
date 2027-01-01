@@ -28,6 +28,5 @@ export interface RoamingPartnerCreateRequest {
     website_url?: string | null;
     /** Catalog slug; derived from the party when omitted. */
     slug?: string | null;
-    /** OCPI profile, stored verbatim. */
     partner_profile_ocpi?: Record<string, unknown> | null;
 }

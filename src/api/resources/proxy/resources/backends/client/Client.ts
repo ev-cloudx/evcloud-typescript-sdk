@@ -134,7 +134,7 @@ export class BackendsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
+     * Admin only. ``auth`` takes header values and TLS file paths; they are stored but never returned. TLS needs a ``wss://`` url.
      *
      * @param {Evcloud.proxy.BackendCreate} request
      * @param {BackendsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -459,7 +459,7 @@ export class BackendsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login.
+     * Admin only.
      *
      * @param {Evcloud.proxy.DeleteBackendsRequest} request
      * @param {BackendsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -572,7 +572,7 @@ export class BackendsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it. ``command_permissions`` and ``ocpp_versions`` set the CSMS's command categories and OCPP versions; the answer's ``owned_chargers`` counts the chargers this CSMS owns, which a wrong ``ocpp_versions`` disconnects.
+     * Admin only. Send ``expected_revision`` to refuse the write (409) if the row changed since you read it. ``command_permissions`` and ``ocpp_versions`` set the CSMS's command categories and OCPP versions; the answer's ``owned_chargers`` counts the chargers this CSMS owns, which a wrong ``ocpp_versions`` disconnects.
      *
      * @param {Evcloud.proxy.BackendUpdate} request
      * @param {BackendsClient.RequestOptions} requestOptions - Request-specific configuration.

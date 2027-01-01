@@ -1,6 +1,6 @@
 {
     "name": "evcloud",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "private": false,
     "repository": {
         "type": "git",
@@ -835,5 +835,15 @@
     "engines": {
         "node": ">=18.0.0"
     },
-    "sideEffects": false
+    "sideEffects": false,
+    "description": "Official TypeScript SDK for EV Cloud by OCPPLab: the OCPP and OCPI gateway for EV charging operators.",
+    "homepage": "https://ev-cloud.ai",
+    "keywords": [
+        "ev-charging",
+        "ocpp",
+        "ocpi",
+        "cpo",
+        "csms",
+        "sdk"
+    ]
 }

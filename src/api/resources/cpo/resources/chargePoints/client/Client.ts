@@ -715,7 +715,7 @@ export class ChargePointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
+     * Admin only. Applies the charger, its EVSEs and its connectors in one transaction, so a charger is published complete or not at all. Any failure leaves everything as it was.
      *
      * @param {Evcloud.cpo.SaveChargePointsRequest} request
      * @param {ChargePointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -846,7 +846,7 @@ export class ChargePointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
+     * Admin only. Signs a new client certificate for the charger with the station CA and pins it, moving the charger to security profile 3 (the entry is created if there is none). A re-issue replaces the previous pin. The private key is in the answer only: it is not stored. 503 when this deployment has no CA key. Send ``Idempotency-Key`` to retry safely.
      *
      * @param {Evcloud.cpo.IssueStationCertificateChargePointsRequest} request
      * @param {ChargePointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -964,7 +964,7 @@ export class ChargePointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login, except that EV Cloud Studio may send it for any workspace member, who can edit chargers there. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
+     * Admin only, except that EV Cloud Studio may send it for any workspace member, who can edit chargers there. Applies the charger, its EVSEs and its connectors in one transaction: any failure changes nothing. Each part takes the body of its own update and changes only the fields sent, so sending the same setup again leaves the same state. ``is_roaming`` is applied last, so its checks see the EVSEs and connectors of this request. 404 if an EVSE or connector is not this charger's.
      *
      * @param {Evcloud.cpo.SaveSetupChargePointsRequest} request
      * @param {ChargePointsClient.RequestOptions} requestOptions - Request-specific configuration.

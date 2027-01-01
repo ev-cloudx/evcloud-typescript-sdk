@@ -3,10 +3,11 @@
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fev-cloudx%2Fevcloud-typescript-sdk)
 [![npm shield](https://img.shields.io/npm/v/evcloud)](https://www.npmjs.com/package/evcloud)
 
-The EvCloud TypeScript library provides convenient access to the EvCloud APIs from TypeScript.
+[EV Cloud](https://ev-cloud.ai) by OCPPLab is an OCPP and OCPI gateway: chargers (OCPP 1.6, 2.0.1 and 2.1) and roaming partners (OCPI 2.1.1, 2.2.1 and 2.3.0) connect once, and each charger is routed to one backend, or to two while you migrate. Read the [documentation](https://docs.ev-cloud.ai).
 
 ## Table of Contents
 
+- [Documentation](#documentation)
 - [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
@@ -27,6 +28,10 @@ The EvCloud TypeScript library provides convenient access to the EvCloud APIs fr
   - [Custom Fetch](#custom-fetch)
   - [Runtime Compatibility](#runtime-compatibility)
 - [Contributing](#contributing)
+
+## Documentation
+
+API reference documentation is available [here](https://docs.ev-cloud.ai).
 
 ## Installation
 

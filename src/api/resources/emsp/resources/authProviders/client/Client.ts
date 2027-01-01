@@ -24,7 +24,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Endpoints asked for a live verdict on the eMSP tokens linked to them. ``linking_enabled`` says whether tokens may be linked to one.
+     * Admin only. Endpoints asked for a live verdict on the eMSP tokens linked to them. ``linking_enabled`` says whether tokens may be linked to one.
      *
      * @param {Evcloud.emsp.ListAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -144,7 +144,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. ``provider_slug`` is unique in the workspace, CPO providers included. ``auth_header`` is stored encrypted and never returned.
+     * Admin only. ``provider_slug`` is unique in the workspace, CPO providers included. ``auth_header`` is stored encrypted and never returned.
      *
      * @param {Evcloud.emsp.EmspAuthProviderCreate} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -261,7 +261,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. One provider by ``id``, soft-deleted included.
+     * Admin only. One provider by ``id``, soft-deleted included.
      *
      * @param {Evcloud.emsp.GetAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -374,7 +374,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Only the fields sent change; ``auth_header: null`` removes the secret header. ``deleted_at`` soft-deletes the provider: its tokens are unlinked and refused until linked to another one.
+     * Admin only. Only the fields sent change; ``auth_header: null`` removes the secret header. ``deleted_at`` soft-deletes the provider: its tokens are unlinked and refused until linked to another one.
      *
      * @param {Evcloud.emsp.EmspAuthProviderUpdate} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -497,7 +497,7 @@ export class AuthProvidersClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. The live tokens linked to the provider, lowest id first.
+     * Admin only. The live tokens linked to the provider, lowest id first.
      *
      * @param {Evcloud.emsp.ListTokensAuthProvidersRequest} request
      * @param {AuthProvidersClient.RequestOptions} requestOptions - Request-specific configuration.

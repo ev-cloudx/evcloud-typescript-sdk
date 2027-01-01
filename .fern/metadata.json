@@ -10,12 +10,17 @@
             "error": "EvcloudError",
             "timeoutError": "EvcloudTimeoutError",
             "environment": "EvcloudEnvironment"
+        },
+        "packageJson": {
+            "description": "Official TypeScript SDK for EV Cloud by OCPPLab: the OCPP and OCPI gateway for EV charging operators.",
+            "homepage": "https://ev-cloud.ai",
+            "keywords": ["ev-charging", "ocpp", "ocpi", "cpo", "csms", "sdk"]
         }
     },
-    "originGitCommit": "05ffc8fae2ca355216f17faee534ef877008a1a0",
+    "originGitCommit": "151125b3a6f6b0713d151fbf801942602788312e",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "0.5.1",
+    "requestedVersion": "0.5.2",
     "ciProvider": "github",
-    "sdkVersion": "0.5.1"
+    "sdkVersion": "0.5.2"
 }

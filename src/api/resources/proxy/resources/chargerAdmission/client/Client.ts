@@ -108,7 +108,7 @@ export class ChargerAdmissionClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
+     * Admin only. ``auto_register``: an unknown charger registers on first connect, and a registration window that is open is closed. ``registration_window``: it registers only while a window is open.
      *
      * @param {Evcloud.proxy.ChargerAdmissionModeUpdate} request
      * @param {ChargerAdmissionClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -212,7 +212,7 @@ export class ChargerAdmissionClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
+     * Admin only. Replaces the allowlist of client IP ranges (CIDR) the proxy accepts charger connections from. An empty list allows any address.
      *
      * @param {Evcloud.proxy.IpAllowlistUpdate} request
      * @param {ChargerAdmissionClient.RequestOptions} requestOptions - Request-specific configuration.

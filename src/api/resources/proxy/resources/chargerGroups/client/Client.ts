@@ -108,7 +108,7 @@ export class ChargerGroupsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login (Studio lets any workspace member manage groups). Group names are unique in your workspace.
+     * Needs an admin token (Studio lets any workspace member manage groups). Group names are unique in your workspace.
      *
      * @param {Evcloud.proxy.ChargerGroupCreate} request
      * @param {ChargerGroupsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -325,7 +325,7 @@ export class ChargerGroupsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login (Studio lets any workspace member manage groups).
+     * Needs an admin token (Studio lets any workspace member manage groups).
      *
      * @param {Evcloud.proxy.DeleteChargerGroupsRequest} request
      * @param {ChargerGroupsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -438,7 +438,7 @@ export class ChargerGroupsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login (Studio lets any workspace member manage groups). Changes only the fields sent.
+     * Needs an admin token (Studio lets any workspace member manage groups). Changes only the fields sent.
      *
      * @param {Evcloud.proxy.ChargerGroupUpdate} request
      * @param {ChargerGroupsClient.RequestOptions} requestOptions - Request-specific configuration.

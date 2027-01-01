@@ -138,7 +138,7 @@ export class ConfigurationClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Sets the value the proxy stores for one charger's key; ``value: null`` clears it.
+     * Admin only. Sets the value the proxy stores for one charger's key; ``value: null`` clears it.
      *
      * @param {Evcloud.proxy.ConfigurationUpdate} request
      * @param {ConfigurationClient.RequestOptions} requestOptions - Request-specific configuration.

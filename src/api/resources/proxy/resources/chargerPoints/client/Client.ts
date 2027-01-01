@@ -146,7 +146,7 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
+     * Admin only. Sets ``enabled`` and/or ``group_id`` (``null`` clears it) on up to 1000 chargers listed by ``charge_point_ids``. Ids that are not in your workspace are skipped; 404 when none matched.
      *
      * @param {Evcloud.proxy.ChargerBulkUpdate} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -364,7 +364,7 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login (Studio lets any workspace member delete a charger). Deletes the charger, its configuration keys, its routing rules and its id routes in one transaction; the proxy refuses its connection from now on. Session and log history is kept. Send ``Idempotency-Key`` to retry safely.
+     * Needs an admin token (Studio lets any workspace member delete a charger). Deletes the charger, its configuration keys, its routing rules and its id routes in one transaction; the proxy refuses its connection from now on. Session and log history is kept. Send ``Idempotency-Key`` to retry safely.
      *
      * @param {Evcloud.proxy.DeleteChargerPointsRequest} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -478,7 +478,7 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
+     * Admin only. Change its label, hardware details or metadata, or disable it (``enabled: false``: the proxy refuses its connection). Send ``expected_revision`` to refuse the write (409) if it changed since you read it.
      *
      * @param {Evcloud.proxy.ChargerPointUpdate} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -815,7 +815,7 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Replaces any earlier identity. The charger must be registered in the workspace; it need not have connected yet.
+     * Admin only. Replaces any earlier identity. The charger must be registered in the workspace; it need not have connected yet.
      *
      * @param {Evcloud.proxy.SeccIdentityUpdate} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -934,7 +934,7 @@ export class ChargerPointsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Answers the removed identity. The charger's V2G certificate requests are rejected from now on.
+     * Admin only. Answers the removed identity. The charger's V2G certificate requests are rejected from now on.
      *
      * @param {Evcloud.proxy.DeleteSeccIdentityChargerPointsRequest} request
      * @param {ChargerPointsClient.RequestOptions} requestOptions - Request-specific configuration.

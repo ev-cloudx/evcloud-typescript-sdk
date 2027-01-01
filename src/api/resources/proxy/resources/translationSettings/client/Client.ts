@@ -108,7 +108,7 @@ export class TranslationSettingsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Changes only the fields sent, for the whole workspace. Before turning it off, give the chargers whose owner speaks another version another owner: they are disconnected once their open work is done.
+     * Admin only. Changes only the fields sent, for the whole workspace. Before turning it off, give the chargers whose owner speaks another version another owner: they are disconnected once their open work is done.
      *
      * @param {Evcloud.proxy.TranslationSettingsUpdate} request
      * @param {TranslationSettingsClient.RequestOptions} requestOptions - Request-specific configuration.

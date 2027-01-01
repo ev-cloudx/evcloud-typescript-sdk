@@ -24,7 +24,7 @@ export class CommandsClient {
     }
 
     /**
-     * Needs an SDK token or an admin login. Sends one OCPP CALL (``command`` with payload ``msg``) to ``charger_id``. The payload is validated against the OCPP schema of ``ocpp_version``; the charger must be registered, enabled and connected (409 otherwise). ``results[0].status`` is ``sent``, or ``failed`` when it could not be queued. Follow the outcome with ``ocpp.commands.get`` using ``results[0].ocpp_message_id``. Reuse ``idempotency_key`` to retry safely.
+     * Admin only. Sends one OCPP CALL (``command`` with payload ``msg``) to ``charger_id``. The payload is validated against the OCPP schema of ``ocpp_version``; the charger must be registered, enabled and connected (409 otherwise). ``results[0].status`` is ``sent``, or ``failed`` when it could not be queued. Follow the outcome with ``ocpp.commands.get`` using ``results[0].ocpp_message_id``. Reuse ``idempotency_key`` to retry safely.
      *
      * @param {Evcloud.ocpp.OcppCommand} request
      * @param {CommandsClient.RequestOptions} requestOptions - Request-specific configuration.

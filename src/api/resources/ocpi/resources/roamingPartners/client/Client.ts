@@ -24,13 +24,14 @@ export class RoamingPartnersClient {
     }
 
     /**
-     * Adds the party (``country_code`` + ``party_id``) to your workspace's roaming-partner catalog. A party whose catalog partner was removed is restored instead (same ``id``). 409 while the party already has a live catalog partner. File partner operations under it with ``roaming_partner_id`` in ``POST /ocpi/partners``.
+     * Adds the party (``country_code`` + ``party_id``) to your workspace's roaming-partner catalog, or restores a removed one (same ``id``). 409 while the party already has a live catalog partner. File partner operations under it with ``roaming_partner_id`` in ``POST /ocpi/partners``. Takes an admin or SDK token; member logins get 403.
      *
      * @param {Evcloud.ocpi.RoamingPartnerCreateRequest} request
      * @param {RoamingPartnersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.BadRequestError}
      * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
      * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
      * @throws {@link Evcloud.TooManyRequestsError}
@@ -100,6 +101,11 @@ export class RoamingPartnersClient {
                     );
                 case 401:
                     throw new Evcloud.UnauthorizedError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
@@ -245,7 +251,7 @@ export class RoamingPartnersClient {
     }
 
     /**
-     * Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Needs an SDK token or an admin login.
+     * Soft-deletes the catalog partner and returns it with ``deleted_at`` set; ``POST /ocpi/roaming-partners`` of its party restores it. 409 while partner operations are still filed under it: remove them first with ``DELETE /ocpi/partners/{partner_id}``. Admin role required.
      *
      * @param {Evcloud.ocpi.RemoveRoamingPartnersRequest} request
      * @param {RoamingPartnersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -362,12 +368,13 @@ export class RoamingPartnersClient {
     }
 
     /**
-     * Changes only the fields you send: ``name``, ``website_url`` (``null`` clears it), ``country_code`` / ``party_id``. 409 when the new party belongs to another live catalog partner, or while a partner operation is still filed under the old party.
+     * Changes only the fields you send: ``name``, ``website_url`` (``null`` clears it), ``country_code`` / ``party_id``. 409 when the new party belongs to another live catalog partner, or while a partner operation is still filed under the old party. Takes an admin or SDK token; member logins get 403.
      *
      * @param {Evcloud.ocpi.RoamingPartnerUpdateRequest} request
      * @param {RoamingPartnersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Evcloud.UnauthorizedError}
+     * @throws {@link Evcloud.ForbiddenError}
      * @throws {@link Evcloud.NotFoundError}
      * @throws {@link Evcloud.ConflictError}
      * @throws {@link Evcloud.UnprocessableEntityError}
@@ -432,6 +439,11 @@ export class RoamingPartnersClient {
                         _response.error.body as Evcloud.HttpErrorResponse,
                         _response.rawResponse,
                     );
+                case 403:
+                    throw new Evcloud.ForbiddenError(
+                        _response.error.body as Evcloud.HttpErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
                     throw new Evcloud.NotFoundError(
                         _response.error.body as Evcloud.HttpErrorResponse,
@@ -477,7 +489,7 @@ export class RoamingPartnersClient {
     }
 
     /**
-     * Deletes the target of your workspace with every row keyed to it, in one transaction; this cannot be undone. A ``partner`` (or a ``credentials`` row filed under one of its operations) takes all its operations; the last live ``operation`` of a partner takes the partner. 404 when the target is not in your workspace. 409 ``roaming_purge_connected`` while a target holds a live handshake (its operation ids follow the code): disconnect first, or send ``force`` for an ``operation`` after the partner was told. 409 ``roaming_purge_referenced`` while a row still references it; nothing is deleted. Needs an SDK token or an admin login.
+     * Deletes the target of your workspace with every row keyed to it, in one transaction; this cannot be undone. A ``partner`` (or a ``credentials`` row filed under one of its operations) takes all its operations; the last live ``operation`` of a partner takes the partner. 404 when the target is not in your workspace. 409 ``roaming_purge_connected`` while a target holds a live handshake (its operation ids follow the code): disconnect first, or send ``force`` for an ``operation`` after the partner was told. 409 ``roaming_purge_referenced`` while a row still references it; nothing is deleted. Admin role required.
      *
      * @param {Evcloud.ocpi.RoamingPurgeRequest} request
      * @param {RoamingPartnersClient.RequestOptions} requestOptions - Request-specific configuration.
